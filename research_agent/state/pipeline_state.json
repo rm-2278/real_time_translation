@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 39,
-  "last_updated": "2026-11-28T12:07:39.618315+00:00",
+  "last_updated": "2026-11-29T00:10:25.045541+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3653,6 +3653,12 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2026-11-28T12:07:39.618286+00:00",
       "note": "READ_PAPERS done: InfiniSST (infinisst2025-unbounded-streaming-kv-window) marked read with final summary/key_findings. Cross-referenced against experiments/results.csv, experiments/*.json filenames, and git log -- found h-alternating-turn-context-format (cycle 79) already tested the turn-FORMAT question InfiniSST's dialogue-framing suggests (inconclusive/null), so a future hypothesis here should target the cache-management/window-SIZE policy angle instead, not repeat the format test. Backlog check: 4 queued + 1 proposed = 5, under the 6 cap."
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-11-29T00:10:25.045508+00:00",
+      "note": "cycle 104 GENERATE_HYPOTHESES complete: added h-context-window-size-retention-increase (grounded in infinisst2025-unbounded-streaming-kv-window, window-SIZE/retention gap vs h-alternating-turn-context-format's FORMAT-only test). Backlog now 6/6 (cap). HUMAN_APPROVAL still needs to process this one new proposed hypothesis next."
     }
   ]
 }
