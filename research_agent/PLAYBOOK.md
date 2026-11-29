@@ -153,6 +153,29 @@ human-facing; treat the JSON field as an internal
   unfinished HUMAN_APPROVAL work, not a reason to write more hypotheses --
   prioritize processing those existing ones (next state) over adding new
   ones on top of an already-full backlog.
+- **Weight heavily toward hypotheses that need ZERO live Deepgram-websocket
+  access (pure retroactive analysis over existing `experiments/*.json`, or a
+  Gemini/LLM-only replay of already-recorded source/translation text), not
+  just as a generic cost-preference, but because of this sandbox's
+  specific, long-running structural block** (found cycle 105, 2026-11-29:
+  the Deepgram listen-websocket upgrade handshake has returned the
+  identical `HTTP 400 "Connection header did not include 'upgrade'"`
+  failure on every live re-check since cycle 5, now 100 cycles running,
+  and api.openai.com has been CONNECT-rejected since cycle 72. At cycle
+  105 the entire backlog -- all 5 `queued` hypotheses -- needed either a
+  live Deepgram websocket run, live OpenAI access, or a human's own
+  viewing time, so NONE were runnable that cycle despite 2 of them having
+  been approved and queued specifically because they looked cheap
+  (`estimated_cost_usd` 0.05-0.15). Cheapness alone does not predict
+  runnability in this environment -- a hypothesis whose `required_changes`
+  calls for a fresh `video_segment.py`/`youtube_segment.py`/ASR-only-runner
+  pass is not actually testable here no matter how low its estimated cost
+  is, until a future session confirms that block has lifted. When writing
+  a new hypothesis, explicitly check whether `required_changes` needs a new
+  live ASR run or a new OpenAI call; if the existing backlog is already
+  full of hypotheses with this same need, treat that as itself a signal to
+  look harder for a genuinely $0/retroactive angle instead of adding
+  another one that will just sit queued-but-blocked.)
 - If a hypothesis's `required_changes` references a specific
   `TimedEvent`/experiment-JSON event field (e.g. `is_utterance_end`,
   `original_text`, anything under `results.events`), check the actual

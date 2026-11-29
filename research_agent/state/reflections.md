@@ -6970,3 +6970,75 @@ variant of the same analysis. `pipeline_state.json`'s own `cycle` JSON
 counter DOES increment on this transition (REFLECT -> SEARCH_PAPERS); the
 narrated cycle count for reports/commits advances to 104 on the next pass
 through any state.
+
+## Cycle 105 (2026-11-29, scheduled session)
+
+**What worked / didn't:** HUMAN_APPROVAL for the one fresh hypothesis
+(`h-context-window-size-retention-increase`, $0.15) went through cleanly
+with no permission-classifier denial -- a 4th consecutive clean data point
+(after cycles 101, 102, 103) confirming the WAITING_APPROVAL section's own
+distinction: the self-approval block keys on re-approving an
+already-`needs_human`-escalated entry, not on fresh `auto_approved`/
+`queued` writes in general. What didn't work: RUN_EXPERIMENTS found all 5
+`queued` hypotheses blocked -- 3 need a live Deepgram listen-websocket
+connection (still HTTP 400 "upgrade" handshake failure, identical
+signature since cycle 5, now live-reconfirmed past the 10-cycle tripwire),
+1 needs OpenAI (still CONNECT-rejected 403, identical since cycle 72, also
+live-reconfirmed), and 1 needs rm-2278's own ~20-30 min viewing time plus a
+still-missing local video file. Zero new experiments ran, zero new API
+spend, nothing fabricated -- passed straight through ANALYZE_RESULTS
+(nothing to analyze) to WRITE_REPORT per the playbook's established
+RUN_EXPERIMENTS-blocked procedure.
+
+**Was the hypothesis backlog well-calibrated?** No, and this cycle made a
+real calibration gap visible rather than just restating "still blocked":
+the backlog is now *entirely* environment/human blocked, including 2
+hypotheses added across the last two cycles (104's
+`h-context-window-size-retention-increase`, 98's
+`h-dictionary-demonstration-augmented-prompt`) that looked cheap
+($0.15 each) and therefore attractive to approve, but both actually need a
+fresh live Deepgram run -- the exact thing that has been broken in this
+sandbox for 100 cycles straight. Low `estimated_cost_usd` was treated as a
+proxy for "runnable soon" when it isn't; the real predictor is whether
+`required_changes` needs a new live ASR/OpenAI call at all. Backlog is at
+the ~6 cap (5 queued + 1 terminal needs_human), so the next
+GENERATE_HYPOTHESES pass should not add more on top -- and when it does
+get room to add, it should bias hard toward pure retroactive/$0 analysis
+over the existing 150+ experiment JSONs or LLM-only replays, not another
+live-ASR-dependent hypothesis that will just join the same blocked pile.
+Search queries for next SEARCH_PAPERS pass don't need to change on their
+own merits, but GENERATE_HYPOTHESES's selection filter does.
+
+**Is the auto-approval budget policy still right?** No change proposed.
+$0 spent this cycle (total still $4.29 of implied/actual spend plus this
+cycle's $0 log entry). Policy itself isn't the problem this cycle --
+approval worked fine; execution access is the bottleneck.
+
+**Should this playbook itself change?** Yes -- added a new dated bullet to
+the GENERATE_HYPOTHESES section (after the backlog-cap bullet) making the
+"prefer $0 retroactive-analysis hypotheses" guidance more pointed: it's
+not just a generic cost preference, it's a direct response to this
+sandbox's 100-cycle-long structural Deepgram-websocket block (and OpenAI's
+matching block since cycle 72). The existing RUN_EXPERIMENTS-time
+preference for $0/retroactive work was already right, but GENERATE_HYPOTHESES
+itself kept approving cheap-but-live-ASR-dependent hypotheses anyway
+(cycles 98, 104) because "cheap" and "runnable here" got conflated. The new
+bullet makes the actual filter ("does required_changes need a new live
+Deepgram/OpenAI call") explicit at generation time, before a hypothesis
+even reaches HUMAN_APPROVAL/RUN_EXPERIMENTS.
+
+**Next state:** Advancing `REFLECT -> SEARCH_PAPERS` is not clearly useful
+right now -- the backlog's problem isn't a lack of literature, it's that
+the 5 runnable-in-principle hypotheses sitting in `queued` are all
+execution-blocked, and the backlog is already at the ~6 cap so
+GENERATE_HYPOTHESES shouldn't add more yet either. Advancing to
+`GENERATE_HYPOTHESES` directly would violate the cap bullet's own
+"don't add on top of an already-full backlog" rule. The honest move is to
+advance to `SEARCH_PAPERS` anyway for the *next* scheduled session to use
+as a natural checkpoint (a fresh cycle's `SEARCH_PAPERS` pass can still run
+productively -- reading new literature doesn't require Deepgram/OpenAI
+access, and by the time it reaches GENERATE_HYPOTHESES some backlog slots
+may have cleared if a human has signaled on the pending approval or the
+environment block has lifted). `pipeline_state.json`'s own `cycle` JSON
+counter increments on this transition; the narrated cycle count for
+reports/commits advances to 106 on the next pass through any state.
