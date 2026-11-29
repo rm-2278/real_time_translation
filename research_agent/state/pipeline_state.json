@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 39,
-  "last_updated": "2026-11-29T00:10:25.045541+00:00",
+  "last_updated": "2026-11-29T12:07:54.584105+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3659,6 +3659,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-11-29T00:10:25.045508+00:00",
       "note": "cycle 104 GENERATE_HYPOTHESES complete: added h-context-window-size-retention-increase (grounded in infinisst2025-unbounded-streaming-kv-window, window-SIZE/retention gap vs h-alternating-turn-context-format's FORMAT-only test). Backlog now 6/6 (cap). HUMAN_APPROVAL still needs to process this one new proposed hypothesis next."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-11-29T12:07:54.584058+00:00",
+      "note": "cycle 105: h-context-window-size-retention-increase auto-approved (0.15<=cap), queued; h-judge-repeat-independent-batches-corrected-design remains needs_human/terminal"
     }
   ]
 }
