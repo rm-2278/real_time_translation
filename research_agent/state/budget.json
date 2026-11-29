@@ -389,6 +389,11 @@
       "at": "2026-11-27T00:10:33.852707+00:00",
       "amount_usd": 0.0,
       "note": "h-judge-pairwise-tie-decisive-aware-agreement-metric: judge_pairwise_tie_aware_agreement.py, pure retroactive re-analysis of experiments/judge_pairwise_comparison.json and experiments/20261126_h_judge_pairwise_swap_agreement_unbiased_check.json, zero new API calls"
+    },
+    {
+      "at": "2026-11-29T12:11:27.187103+00:00",
+      "amount_usd": 0.0,
+      "note": "cycle 105 RUN_EXPERIMENTS: fresh live re-check (last live check cycle 93/100, past 10-cycle tripwire) -- Deepgram listen-WS upgrade still HTTP 400 mangled, OpenAI still CONNECT-rejected 403; h-continuous-rating-cps-calibration still needs human viewing time + missing video file. All 5 queued hypotheses blocked, zero new API spend, no live experiment run."
     }
   ]
 }
