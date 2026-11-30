@@ -7114,3 +7114,85 @@ would just repeat this cycle's "don't add, backlog full" no-op. Advancing to
 doesn't need Deepgram/OpenAI access and gives the next session a natural
 checkpoint, by which point a human approval signal or a lifted environment
 block may have freed a backlog slot for GENERATE_HYPOTHESES to actually use.
+
+## Cycle 107 (2026-11-30, scheduled/unattended session)
+
+**What worked / didn't:** The full `SEARCH_PAPERS -> ... -> WRITE_REPORT`
+pipeline ran cleanly end to end again this cycle. Deliberately diversified
+the SEARCH_PAPERS queries away from the judge-reliability thread (which
+already got 2 new papers last cycle) toward cascade-vs-e2e, EN-JA
+disfluency-repair, and context-window-retention angles -- found exactly 1
+genuinely new paper (kumar2026-mind-the-pause-disfluency-aware-objective-
+tuning). What worked well: EXTRACT_PAPERS caught, via a second WebSearch
+pass, that the SEARCH_PAPERS stub's own speculation ("looks promptable")
+was wrong -- the actual method needs fine-tuning (tagger + instruction-
+tuning + contrastive loss) and was only tested on Hindi/Bengali/Marathi,
+not English/Japanese, and is an offline (non-streaming) task. This is
+exactly the "verify empirically, don't trust the first pass's framing"
+discipline PLAYBOOK.md already asks for, just applied to a found-note's own
+claim rather than to code/data -- worth remembering that a SEARCH_PAPERS
+stub's speculative applicability note is itself just a hypothesis to be
+checked, not a settled fact, even when I wrote it myself one state earlier.
+Corrected the record plainly in both the extraction and read notes rather
+than quietly softening the language, and flagged that two numeric figures
+(30% disfluency rate, 2-4.7 BLEU degradation) in the found-note could not be
+confirmed as belonging to this specific paper and should not be cited as
+such. RUN_EXPERIMENTS reconfirmed the same three-way block (2x Deepgram-WS,
+1x OpenAI, 1x human-viewing-time+missing-file) across all 5 queued
+hypotheses, same as cycles 105/106 -- re-probed live again (not cache-reused)
+because this session's proxy-injected-credentials notice again explicitly
+named api.deepgram.com, same category of signal that justified deviating
+from the reduced-cadence default in cycles 93/98/106.
+
+**Backlog calibration:** Still well-calibrated on content, still entirely
+blocked on execution -- unchanged from cycles 105/106's diagnosis. Unlike
+last cycle, this new paper is NOT strong candidate grounding for the next
+backlog slot (by its own extraction notes, it requires fine-tuning and
+targets the wrong languages) -- at most it's loose inspiration for a
+prompt-only "smooth disfluent source text before translating" instruction,
+distinct from the existing gate-based h-soft-anchor-disfluency-gate line.
+A future GENERATE_HYPOTHESES pass should frame any hypothesis grounded in
+it carefully as "inspired by," not "implements," per the extraction note's
+explicit caution -- the judge-calibration papers from cycle 106
+(rogan2026/fiedler2026) remain the stronger, more directly testable
+candidates once a slot opens. Search queries: diversifying away from the
+judge thread this cycle was the right call (avoids over-mining one vein)
+and should probably continue -- next cycle could either take one more pass
+at a fresh angle (e.g. ASR vendor latency updates, which hasn't been
+specifically re-queried in several cycles) or circle back to the
+judge-calibration thread now that it has 2 solid unprocessed papers waiting.
+
+**Budget policy:** No change proposed. $0 spent this cycle (total still
+$4.29). Policy isn't the bottleneck; execution access still is.
+
+**RUN_EXPERIMENTS:** Re-probed live (not cache-reused, despite being only 1
+cycle past the last live check) for the same proxy-credential-notice reason
+as cycle 106. Result unchanged: Deepgram REST and Gemini REST both 200, but
+the listen-websocket upgrade handshake still fails with the identical HTTP
+400 "Connection header did not include 'upgrade'" it has shown since cycle
+5 (now cycle 107, over 100 cycles). OpenAI still CONNECT-rejected 403
+(since cycle 72). All 5 queued hypotheses remain blocked for the same
+three reasons as cycles 105/106. This specific proxy-credential-notice
+signal continues to not be predictive of the WS-upgrade issue resolving --
+worth considering, if this exact pattern (notice present, re-probe, same
+failure) repeats a few more times, whether to fold this specific signal
+back into the reduced-cadence default rather than treating it as a standing
+exception indefinitely. Not changing the rule yet -- only 3 data points
+(93, 98, 106) plus this one, and the live check is cheap (a few seconds,
+zero API spend) regardless.
+
+**Should this playbook itself change?** No changes made this cycle.
+Nothing here required working around an unclear or wrong instruction --
+the backlog-cap rule, the duplicate-URL-check rule, the never-cited-papers
+testability bar (used this cycle to correctly down-weight the new paper's
+practical value), the reduced-cadence-with-override rule, and the
+RUN_EXPERIMENTS-blocked procedure all applied cleanly and as written.
+
+**Next state:** Backlog is still full (6/6) and still entirely execution-
+blocked, same as cycles 105/106. Advancing straight to `GENERATE_HYPOTHESES`
+would just repeat this cycle's "don't add, backlog full" no-op. Advancing to
+`SEARCH_PAPERS` instead, same reasoning as cycles 105/106: a fresh literature
+pass doesn't need Deepgram/OpenAI access and gives the next session a
+natural checkpoint, by which point a human approval signal or a lifted
+environment block may have freed a backlog slot for GENERATE_HYPOTHESES to
+actually use.
