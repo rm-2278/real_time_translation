@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 41,
-  "last_updated": "2026-11-30T00:14:26.832384+00:00",
+  "last_updated": "2026-11-30T12:09:40.919096+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3743,6 +3743,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-11-30T00:14:26.832346+00:00",
       "note": "cycle 106 REFLECT: backlog still full+blocked, advancing to SEARCH_PAPERS as a checkpoint (same reasoning as cycle 105)"
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-11-30T12:09:40.918633+00:00",
+      "note": "cycle 107: 1 new found-status paper (kumar2026-mind-the-pause-disfluency-aware-objective-tuning), ready for abstract extraction"
     }
   ]
 }
