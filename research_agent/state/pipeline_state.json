@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 40,
-  "last_updated": "2026-11-30T00:11:06.229527+00:00",
+  "last_updated": "2026-11-30T00:12:55.840758+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3719,6 +3719,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-11-30T00:11:06.229499+00:00",
       "note": "cycle 106: all 5 queued hypotheses already have approval set (3 approved_by_human, 2 auto_approved) from prior cycles; nothing unset to process this cycle"
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-11-30T00:12:55.840728+00:00",
+      "note": "cycle 106: nothing to analyze, all 5 queued hypotheses blocked at RUN_EXPERIMENTS, pass-through per playbook's established procedure"
     }
   ]
 }
