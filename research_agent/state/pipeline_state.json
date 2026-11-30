@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 40,
-  "last_updated": "2026-11-29T12:13:52.697880+00:00",
+  "last_updated": "2026-11-30T00:09:08.269200+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3689,6 +3689,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-11-29T12:13:52.697855+00:00",
       "note": "cycle 105 REFLECT: backlog full (5 queued + 1 needs_human) and entirely execution-blocked (Deepgram WS, OpenAI, human viewing time); advancing to SEARCH_PAPERS rather than GENERATE_HYPOTHESES since the cap bullet forbids adding to an already-full backlog"
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-11-30T00:09:08.269149+00:00",
+      "note": "cycle 106: stubbed rogan2026-llm-judge-sensitivity-specificity-correction and fiedler2026-judge-calibration-reuse-invariance, both already in papers.json as status=found"
     }
   ]
 }
