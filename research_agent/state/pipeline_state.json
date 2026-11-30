@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 41,
-  "last_updated": "2026-11-30T12:10:38.264911+00:00",
+  "last_updated": "2026-11-30T12:11:17.069261+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3755,6 +3755,12 @@
       "to": "READ_PAPERS",
       "at": "2026-11-30T12:10:38.264872+00:00",
       "note": "cycle 107: 1 paper extracted, pending summary/key_findings writeup"
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-11-30T12:11:17.069219+00:00",
+      "note": "cycle 107: 1 paper read (kumar2026 disfluency tag-then-rewrite, prompt-level inspiration only); backlog check pending"
     }
   ]
 }
