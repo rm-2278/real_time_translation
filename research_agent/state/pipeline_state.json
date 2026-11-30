@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 41,
-  "last_updated": "2026-11-30T12:09:40.919096+00:00",
+  "last_updated": "2026-11-30T12:10:38.264911+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3749,6 +3749,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-11-30T12:09:40.918633+00:00",
       "note": "cycle 107: 1 new found-status paper (kumar2026-mind-the-pause-disfluency-aware-objective-tuning), ready for abstract extraction"
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-11-30T12:10:38.264872+00:00",
+      "note": "cycle 107: 1 paper extracted, pending summary/key_findings writeup"
     }
   ]
 }
