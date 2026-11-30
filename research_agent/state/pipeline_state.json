@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 40,
-  "last_updated": "2026-11-30T00:11:01.507946+00:00",
+  "last_updated": "2026-11-30T00:11:06.229527+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3713,6 +3713,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-11-30T00:11:01.507912+00:00",
       "note": "cycle 106: backlog at ~6 cap (5 queued + 1 proposed/needs_human, already terminal per WAITING_APPROVAL precedent) -- wrote zero new hypotheses this cycle per the backlog-cap rule; the 2 new judge-calibration papers are logged for a future cycle once the backlog clears"
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-11-30T00:11:06.229499+00:00",
+      "note": "cycle 106: all 5 queued hypotheses already have approval set (3 approved_by_human, 2 auto_approved) from prior cycles; nothing unset to process this cycle"
     }
   ]
 }
