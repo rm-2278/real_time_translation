@@ -7042,3 +7042,75 @@ may have cleared if a human has signaled on the pending approval or the
 environment block has lifted). `pipeline_state.json`'s own `cycle` JSON
 counter increments on this transition; the narrated cycle count for
 reports/commits advances to 106 on the next pass through any state.
+
+## Cycle 106 (2026-11-30, scheduled session)
+
+**What worked / didn't:** The SEARCH_PAPERS -> EXTRACT_PAPERS -> READ_PAPERS
+sequence worked cleanly this cycle. Four WebSearch queries surfaced mostly
+already-known papers -- caught by comparing candidate URLs against every
+existing `papers.json` url field (per the cycle-82 rule), not just titles;
+two separate candidates this cycle ("RATE agentic framework..." and
+"2026.findings-acl.611") both resolved to the SAME already-stubbed entry
+under a third, unrelated-looking title ("Beyond Literal Mapping..."),
+a fresh instance of the exact title-drift trap cycle-82's note warns about.
+Two genuinely new papers survived the dedup check: both are about
+Rogan-Gladen-style bias correction for LLM-judge binary accuracy and the
+risk of reusing one calibration across models/contexts (1/J sensitivity).
+Cross-referenced against all 16 existing `h-judge-*` hypotheses by grep;
+confirmed this is a genuinely untested angle, not a duplicate of the
+existing noise/position-bias/pairwise-agreement thread. GENERATE_HYPOTHESES
+correctly withheld adding new hypotheses this cycle because the backlog was
+already at exactly the ~6 cap (5 queued + 1 proposed/needs_human, the latter
+already terminal per the WAITING_APPROVAL self-approval-block precedent) --
+this is the first cycle I can find where that specific "don't add on top of
+an already-full backlog" rule was exercised cleanly end-to-end rather than
+being violated and caught later (cf. cycles 98/104 adding hypotheses onto an
+already-full, already-blocked backlog, flagged retroactively in cycle 105's
+reflection). The two new papers are parked in `papers.json` with
+`relevant_to` tags for whenever backlog room opens up.
+
+**Backlog calibration:** Still well-calibrated on content, still entirely
+blocked on execution -- unchanged from cycle 105's diagnosis. This cycle's
+literature find is a good candidate for next backlog slot: both new papers
+describe corrections computable purely by re-processing ALREADY-RECORDED
+judge verdicts (no new live API calls needed beyond maybe a small human-
+labeled calibration subset, which could itself be approximated retroactively
+using one of the existing fidelity_judge-vs-NE or cross-model agreement
+datasets as a stand-in "calibration" set) -- i.e. exactly the $0/retroactive
+shape this playbook has been explicitly steering toward since cycle 105's
+note. Search queries don't need to change; the judge-reliability angle keeps
+producing genuinely new sub-threads faster than the backlog can absorb them.
+
+**Budget policy:** No change proposed. $0 spent this cycle (total still
+$4.29). Policy isn't the bottleneck; execution access still is.
+
+**RUN_EXPERIMENTS:** Re-probed live (not cache-reused, despite being only 1
+cycle past the last live check) because this session's proxy-injected-
+credentials notice again explicitly named api.deepgram.com as allowed+
+injected -- same category of concrete signal that justified deviating from
+the reduced-cadence default in cycles 93/98. Result unchanged: Deepgram REST
+and Gemini REST both 200, but the actual listen-websocket upgrade handshake
+still fails with the identical HTTP 400 "Connection header did not include
+'upgrade'" it has shown since cycle 5 (now cycle 106, over 100 cycles).
+OpenAI still CONNECT-rejected 403 (since cycle 72). All 5 queued hypotheses
+remain blocked for the same three reasons as cycle 105 (2x Deepgram-WS,
+1x OpenAI, 1x human-viewing-time+missing-file). Confirms this specific
+proxy-credential-notice signal is not itself predictive of the WS-upgrade
+issue resolving -- REST access and WS-upgrade access continue to be
+independently gated by this sandbox's egress proxy, exactly as documented.
+
+**Should this playbook itself change?** No changes made this cycle. Nothing
+here required working around an unclear or wrong instruction -- the backlog-
+cap rule, the duplicate-URL-check rule, the reduced-cadence-with-override
+rule, and the RUN_EXPERIMENTS-blocked procedure all applied cleanly and as
+written. Worth explicitly noting (not editing the file over) that the
+backlog-cap discipline finally worked as intended on the first real test
+since cycle 105 flagged the gap.
+
+**Next state:** Backlog is still full (6/6) and still entirely execution-
+blocked, same as cycle 105. Advancing straight to `GENERATE_HYPOTHESES`
+would just repeat this cycle's "don't add, backlog full" no-op. Advancing to
+`SEARCH_PAPERS` instead, same reasoning as cycle 105: a fresh literature pass
+doesn't need Deepgram/OpenAI access and gives the next session a natural
+checkpoint, by which point a human approval signal or a lifted environment
+block may have freed a backlog slot for GENERATE_HYPOTHESES to actually use.

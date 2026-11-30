@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "REFLECT",
-  "cycle": 40,
-  "last_updated": "2026-11-30T00:13:52.582375+00:00",
+  "current_state": "SEARCH_PAPERS",
+  "cycle": 41,
+  "last_updated": "2026-11-30T00:14:26.832384+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3737,6 +3737,12 @@
       "to": "REFLECT",
       "at": "2026-11-30T00:13:52.582333+00:00",
       "note": "cycle 106: report written"
+    },
+    {
+      "from": "REFLECT",
+      "to": "SEARCH_PAPERS",
+      "at": "2026-11-30T00:14:26.832346+00:00",
+      "note": "cycle 106 REFLECT: backlog still full+blocked, advancing to SEARCH_PAPERS as a checkpoint (same reasoning as cycle 105)"
     }
   ]
 }
