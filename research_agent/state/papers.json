@@ -2470,10 +2470,19 @@
       "venue": "arXiv:2511.21140",
       "url": "https://arxiv.org/abs/2511.21140",
       "source": "websearch",
-      "status": "extracted",
-      "summary": "",
-      "key_findings": [],
-      "relevant_to": [],
+      "status": "read",
+      "summary": "Argues that reporting the raw fraction of LLM-judge verdicts labeled 'correct' is a biased estimator of true accuracy whenever the judge itself has imperfect sensitivity/specificity: it overestimates true accuracy when true accuracy is low and underestimates it when true accuracy is high. Proposes a Rogan-Gladen-style plug-in correction, theta_hat = (p_hat + q0_hat - 1) / (q0_hat + q1_hat - 1), where p_hat is the raw judged-correct rate and q0_hat/q1_hat are the judge's specificity/sensitivity estimated from a small human-labeled calibration set, plus a confidence interval that propagates uncertainty from both the test set and the calibration set.",
+      "key_findings": [
+        "Raw judge-accuracy rate is a biased point estimate of true accuracy whenever judge sensitivity != specificity != 1.",
+        "Bias-corrected plug-in estimator: theta_hat = (p_hat + q0_hat - 1) / (q0_hat + q1_hat - 1).",
+        "Derives a CI accounting for calibration-set sampling noise in addition to test-set noise (not just test-set CI), plus an adaptive calibration-budget allocation scheme.",
+        "Claims the estimator stays unbiased under distribution shift between calibration and test sets.",
+        "Open-source plug-in implementation available (github.com/UW-Madison-Lee-Lab/LLM-judge-reporting)."
+      ],
+      "relevant_to": [
+        "h-judge-cross-model-agreement-check",
+        "h-judge-pairwise-tie-decisive-aware-agreement-metric"
+      ],
       "_found_note_cycle106": "Found via SEARCH_PAPERS cycle 106 WebSearch (queries: 'simultaneous speech translation streaming LLM 2026 new stability policy flicker reduction', 'English Japanese simultaneous translation LLM cascade end-to-end comparison 2026', 'streaming ASR latency benchmark 2026 Deepgram Nova vs competitors word error rate', 'LLM-as-judge translation evaluation calibration retroactive analysis new technique 2026'). Checked every candidate URL against every existing papers.json url field before stubbing, per this playbook's cycle-82 duplicate-checking rule -- most candidates from these searches were already present (2606.03967, 2606.17255, 2607.13158, 2509.21740, 2605.31432, 2601.11002/2026.findings-acl.611, 2603.11578, 2510.20780, the artificialanalysis.ai AA-WER-streaming article) despite titles drifting between searches (e.g. 'RATE agentic framework translation evaluation' and '2026.acl-long.205' both resolved to the already-stubbed rate2026-beyond-literal-mapping-nontransliteval, arXiv:2601.07338, not a new paper). Two genuinely new entries, both directly relevant to this backlog's existing judge-reliability/calibration thread (h-judge-pairwise-*, h-judge-cross-model-agreement-check, h-judge-pairwise-tie-decisive-aware-agreement-metric) and both describe correction methods applicable to ALREADY-RECORDED judge scores sitting in existing experiment JSONs -- i.e. plausible $0 retroactive-reanalysis hypothesis material, matching this playbook's cycle-105 bias toward zero-live-API hypotheses given the long-running Deepgram-WS/OpenAI sandbox blocks.",
       "extraction_method": "websearch_fallback",
       "extracted_claims": [
@@ -2485,7 +2494,8 @@
         "Code: github.com/UW-Madison-Lee-Lab/LLM-judge-reporting (plug-in Python implementation).",
         "No numeric worked example (e.g. 'raw X% -> corrected Y%') was recoverable from search snippets alone; would need the full PDF (unreachable) to pull specific numbers."
       ],
-      "_extract_note_cycle106": "EXTRACT_PAPERS cycle 106: WebFetch to arxiv.org failed with ENOTFOUND (same host-block class as prior cycles), fell back to WebSearch per PLAYBOOK.md fallback instructions."
+      "_extract_note_cycle106": "EXTRACT_PAPERS cycle 106: WebFetch to arxiv.org failed with ENOTFOUND (same host-block class as prior cycles), fell back to WebSearch per PLAYBOOK.md fallback instructions.",
+      "_read_cross_reference_note_cycle106": "READ_PAPERS cycle 106: grepped hypotheses.json (case-insensitive) for 'sensitivity|specificity|Rogan|calibrat' and reviewed every hypothesis id containing 'judge' (16 total: noise-repeats-power-check, verbosity-length-bias-retroactive, cross-model-agreement-check, rubric-decomposition-schematic-adherence, schematic-adherence-knowncost-resample, schematic-adherence-sliding-context-windows, reasoning-before-score-noise, repeat-count-diminishing-returns, repeat-independent-batches-corrected-design, block-order-position-bias, holistic-vs-decomposed-repeat-noise, cross-gemini-model-agreement-check, pairwise-anchored-comparison-sensitivity, pairwise-swap-agreement-mitigation-retroactive, pairwise-swap-agreement-unbiased-check, pairwise-tie-decisive-aware-agreement-metric). None of these apply a Rogan-Gladen-style sensitivity/specificity bias correction to a BINARY judge correct/incorrect rate using a human-labeled calibration subset -- the existing thread covers continuous-score noise decomposition, pairwise swap-agreement/tie-handling, and position/verbosity bias, but not this specific prevalence-correction angle. h-continuous-rating-cps-calibration is unrelated (CPS reading-speed calibration, not judge-accuracy calibration). Genuinely untested angle, not a duplicate."
     },
     {
       "id": "fiedler2026-judge-calibration-reuse-invariance",
@@ -2495,10 +2505,19 @@
       "venue": "arXiv:2605.06939",
       "url": "https://arxiv.org/abs/2605.06939",
       "source": "websearch",
-      "status": "extracted",
-      "summary": "",
-      "key_findings": [],
-      "relevant_to": [],
+      "status": "read",
+      "summary": "Extends the Rogan-Gladen-style correction line (directly citing/responding to the arXiv:2511.21140 paper above) to the specific risk of reusing one judge calibration (sensitivity/specificity estimate) across multiple models or evaluation contexts. Shows that a shared calibration makes the resulting corrected estimate sensitive to calibration mismatch at a rate of 1/J (J = number of models/contexts sharing that one calibration), and that this can severely amplify systematic bias for the Rogan-Gladen correction specifically when J is small. Introduces a cross-model stability diagnostic (Delta_J) to check, rather than assume, whether a shared calibration is actually safe to reuse.",
+      "key_findings": [
+        "Naming the risk 'shared calibration': reusing one sensitivity/specificity estimate across J models/contexts induces 1/J sensitivity to calibration mismatch in the corrected estimate.",
+        "For the Rogan-Gladen correction specifically, shared calibration can produce severely amplified systematic bias when J is small (few models/contexts sharing the calibration).",
+        "Claims PPI++ degrades more gracefully than the RG estimator as judge quality falls -- RG's fragility traces to its own formula, not to the estimation problem being inherently hard.",
+        "Proposes Delta_J, a cross-model stability measure, as a checkable diagnostic criterion for whether a given calibration is safe to reuse across models, instead of assuming invariance.",
+        "Framing emphasis is correctness of the uncertainty statement (does the CI actually cover the intended quantity), not just estimator efficiency."
+      ],
+      "relevant_to": [
+        "h-judge-cross-model-agreement-check",
+        "h-judge-pairwise-tie-decisive-aware-agreement-metric"
+      ],
       "_found_note_cycle106": "Found via SEARCH_PAPERS cycle 106 WebSearch (queries: 'simultaneous speech translation streaming LLM 2026 new stability policy flicker reduction', 'English Japanese simultaneous translation LLM cascade end-to-end comparison 2026', 'streaming ASR latency benchmark 2026 Deepgram Nova vs competitors word error rate', 'LLM-as-judge translation evaluation calibration retroactive analysis new technique 2026'). Checked every candidate URL against every existing papers.json url field before stubbing, per this playbook's cycle-82 duplicate-checking rule -- most candidates from these searches were already present (2606.03967, 2606.17255, 2607.13158, 2509.21740, 2605.31432, 2601.11002/2026.findings-acl.611, 2603.11578, 2510.20780, the artificialanalysis.ai AA-WER-streaming article) despite titles drifting between searches (e.g. 'RATE agentic framework translation evaluation' and '2026.acl-long.205' both resolved to the already-stubbed rate2026-beyond-literal-mapping-nontransliteval, arXiv:2601.07338, not a new paper). Two genuinely new entries, both directly relevant to this backlog's existing judge-reliability/calibration thread (h-judge-pairwise-*, h-judge-cross-model-agreement-check, h-judge-pairwise-tie-decisive-aware-agreement-metric) and both describe correction methods applicable to ALREADY-RECORDED judge scores sitting in existing experiment JSONs -- i.e. plausible $0 retroactive-reanalysis hypothesis material, matching this playbook's cycle-105 bias toward zero-live-API hypotheses given the long-running Deepgram-WS/OpenAI sandbox blocks.",
       "extraction_method": "websearch_fallback",
       "extracted_claims": [
@@ -2511,7 +2530,8 @@
         "Framing emphasis: whether the point estimate AND its stated uncertainty correspond to the intended quantity, not just estimator efficiency.",
         "No numeric drift example (e.g. a concrete bias magnitude for a specific J) was recoverable from search snippets alone; would need the full PDF (unreachable) to pull specific numbers."
       ],
-      "_extract_note_cycle106": "EXTRACT_PAPERS cycle 106: WebFetch to arxiv.org failed with ENOTFOUND (same host-block class as prior cycles), fell back to WebSearch per PLAYBOOK.md fallback instructions."
+      "_extract_note_cycle106": "EXTRACT_PAPERS cycle 106: WebFetch to arxiv.org failed with ENOTFOUND (same host-block class as prior cycles), fell back to WebSearch per PLAYBOOK.md fallback instructions.",
+      "_read_cross_reference_note_cycle106": "READ_PAPERS cycle 106: grepped hypotheses.json (case-insensitive) for 'sensitivity|specificity|Rogan|calibrat' and reviewed every hypothesis id containing 'judge' (16 total: noise-repeats-power-check, verbosity-length-bias-retroactive, cross-model-agreement-check, rubric-decomposition-schematic-adherence, schematic-adherence-knowncost-resample, schematic-adherence-sliding-context-windows, reasoning-before-score-noise, repeat-count-diminishing-returns, repeat-independent-batches-corrected-design, block-order-position-bias, holistic-vs-decomposed-repeat-noise, cross-gemini-model-agreement-check, pairwise-anchored-comparison-sensitivity, pairwise-swap-agreement-mitigation-retroactive, pairwise-swap-agreement-unbiased-check, pairwise-tie-decisive-aware-agreement-metric). None of these apply a Rogan-Gladen-style sensitivity/specificity bias correction to a BINARY judge correct/incorrect rate using a human-labeled calibration subset -- the existing thread covers continuous-score noise decomposition, pairwise swap-agreement/tie-handling, and position/verbosity bias, but not this specific prevalence-correction angle. h-continuous-rating-cps-calibration is unrelated (CPS reading-speed calibration, not judge-accuracy calibration). Genuinely untested angle, not a duplicate."
     }
   ],
   "_websearch_note_cycle92": "Cycle 92 SEARCH_PAPERS pass (2026-11-15, scheduled/unattended session): ran 2 WebSearch queries per cycle-91 reflection's suggestion to take one more pass at the caption-display/latency angle and the stability/flicker-policy angle. Query 1 ('live caption display latency reading speed simultaneous translation 2026 arxiv') surfaced karakanta2021-delay-to-display-subtitling (arXiv:2107.08807, pre-2026 but newly found, a distinct display-MODE comparison not duplicating the existing reading-speed-norms/flicker-parameter papers) plus re-confirmed podziubanchuk2026-eacl-estonian-simulst-demo (already in corpus, not re-added) and a vendor latency-budget blog post (not peer-reviewed, not stubbed). Query 2 ('streaming machine translation stability flicker policy 2026 arxiv new method') surfaced ernesti2026-ijcai-deepl-voice-finalize-policy (IJCAI 2026 demo, genuinely new, on the same finalize/stability-policy axis as this repo's soft-anchor line) and re-confirmed zoom2025-self-speculative-retranslation and hoang2026-dynamic-lagging/stable-prefix-dynamic-lagging-2026 (both already in corpus by URL, not re-added -- checked via grep per the cycle-82 dedup rule before stubbing anything). Both new candidates' URLs (arxiv.org/abs/2107.08807, ijcai.org/proceedings/2026/962) were absent from every existing papers.json url field. Did not attempt the never-cited-paper-mining technique this cycle (that is a GENERATE_HYPOTHESES-stage move per PLAYBOOK.md, not a SEARCH_PAPERS one, and the backlog is still at the 6/6 queued+proposed cap -- see hypotheses.json, unchanged since cycle ~86 -- so no new hypothesis writing is due regardless). Advancing to EXTRACT_PAPERS for these 2 new stubs.",
