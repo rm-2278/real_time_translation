@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 40,
-  "last_updated": "2026-11-30T00:10:45.755543+00:00",
+  "last_updated": "2026-11-30T00:11:01.507946+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3707,6 +3707,12 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2026-11-30T00:10:45.755511+00:00",
       "note": "cycle 106: read 2 new judge-calibration papers (rogan2026-llm-judge-sensitivity-specificity-correction, fiedler2026-judge-calibration-reuse-invariance), tagged relevant_to existing judge hypotheses for a future cycle"
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-11-30T00:11:01.507912+00:00",
+      "note": "cycle 106: backlog at ~6 cap (5 queued + 1 proposed/needs_human, already terminal per WAITING_APPROVAL precedent) -- wrote zero new hypotheses this cycle per the backlog-cap rule; the 2 new judge-calibration papers are logged for a future cycle once the backlog clears"
     }
   ]
 }
