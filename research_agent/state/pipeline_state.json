@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 42,
-  "last_updated": "2026-12-01T00:12:02.908883+00:00",
+  "last_updated": "2026-12-01T00:13:19.363369+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3827,6 +3827,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-12-01T00:12:02.908829+00:00",
       "note": "cycle 108: 5 hypotheses queued with approval!=needs_human, proceeding to environment check"
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-12-01T00:13:19.363339+00:00",
+      "note": "cycle 108: nothing to analyze, all 5 queued hypotheses blocked (env/human-time), pass-through per RUN_EXPERIMENTS-blocked procedure"
     }
   ]
 }
