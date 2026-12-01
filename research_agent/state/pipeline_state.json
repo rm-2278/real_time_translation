@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 43,
-  "last_updated": "2026-12-01T12:12:19.295480+00:00",
+  "last_updated": "2026-12-01T12:12:56.130827+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3881,6 +3881,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-12-01T12:12:19.295444+00:00",
       "note": "cycle 109 HUMAN_APPROVAL: all 5 queued hypotheses already have approval resolved (approved_by_human/auto_approved) from prior cycles; the 1 proposed/needs_human entry remains correctly held as terminal per the cycle-36 self-approval-block precedent -- not touched. Advancing to RUN_EXPERIMENTS."
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-12-01T12:12:56.130796+00:00",
+      "note": "cycle 109: nothing to analyze -- no live experiment ran (reduced-cadence skip), zero new data. Pass through per playbook (RUN_EXPERIMENTS -> WRITE_REPORT is not a legal direct transition)."
     }
   ]
 }
