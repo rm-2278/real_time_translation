@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 43,
-  "last_updated": "2026-12-01T12:12:13.035103+00:00",
+  "last_updated": "2026-12-01T12:12:19.295480+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3875,6 +3875,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-01T12:12:13.035066+00:00",
       "note": "cycle 109: backlog unchanged, no new hypotheses to approve this cycle."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-01T12:12:19.295444+00:00",
+      "note": "cycle 109 HUMAN_APPROVAL: all 5 queued hypotheses already have approval resolved (approved_by_human/auto_approved) from prior cycles; the 1 proposed/needs_human entry remains correctly held as terminal per the cycle-36 self-approval-block precedent -- not touched. Advancing to RUN_EXPERIMENTS."
     }
   ]
 }
