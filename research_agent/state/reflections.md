@@ -7267,3 +7267,75 @@ literature pass doesn't need Deepgram/OpenAI access and gives the next
 session a natural checkpoint, by which point a human approval signal or a
 lifted environment block may have freed a backlog slot for
 GENERATE_HYPOTHESES to actually use.
+
+## Cycle 109 (2026-12-01, scheduled session)
+
+**What worked:** The cycle-108 playbook fix (narrowing the reduced-cadence
+rule so the api.deepgram.com proxy-credentials notice no longer counts as a
+human environment-change signal) worked exactly as intended on its first
+real use: RUN_EXPERIMENTS this cycle skipped the live Deepgram-WS/OpenAI
+probe entirely (only 1 cycle since the last live check at cycle 108, well
+inside the 10-cycle tripwire, no human signal), reused cycle 108's
+last-confirmed blocked result, and moved straight to logging $0 cost and
+writing the report. This saved a probe that, per the 5/5 track record, was
+never going to teach anything new. Literature search also went cleanly:
+5 WebSearch queries, 3 of which (flicker/stability, LLM prompting, vendor
+ASR latency) resurfaced only already-catalogued entries -- an honest
+"confirmed, nothing new" outcome -- while 2 queries on cascade-vs-e2e and
+EN-JA word order surfaced two genuinely new, concretely relevant papers
+(Simul-COMET, EviSI), both checked against every existing papers.json url
+field before stubbing per the cycle-82 dedup rule.
+
+**What didn't / calibration note for next GENERATE_HYPOTHESES pass:** All
+5 queued hypotheses remain blocked, and on inspection none of them are the
+"Gemini/LLM-only replay of already-recorded source/translation text" kind
+that PLAYBOOK.md's cycle-105 bias rule explicitly calls out as runnable
+even while Deepgram-WS/OpenAI stay blocked (confirmed runnable as recently
+as cycle 100's Gemini-only judge replay). Two of the five
+(h-dictionary-demonstration-augmented-prompt,
+h-context-window-size-retention-increase) actually need a *new* live
+Deepgram ASR run, not just a new Gemini call on existing audio/text --
+exactly the kind of hypothesis cycle 105's note warned against adding more
+of. This cycle's two new reads (Simul-COMET, EviSI) are both naturally
+Gemini-only-replay-shaped: a Simul-COMET-inspired check would re-score
+already-recorded monotonic-vs-offline-style translation pairs with the
+existing judge() for an offline-reordering-bias check (zero new ASR, new
+Gemini calls only), and an EviSI-inspired error-dedup check would extend
+judge_decomposed() on an already-read source file the same way
+h-judge-rubric-decomposition-schematic-adherence's line already did. When
+a backlog slot opens, these should be prioritized over writing another
+hypothesis that (like the two 0.15-cost ones currently stuck) turns out to
+need a fresh Deepgram run. The existing playbook rule (cycle 105) already
+says this correctly -- this is a "follow it better," not a "fix the text"
+finding, so no PLAYBOOK.md edit this cycle.
+
+**Backlog calibration:** Unchanged from cycles 105-108: well-calibrated on
+content, still entirely blocked on execution, still at the 6/6 cap (5
+queued, 1 proposed/needs_human held correctly as terminal per the
+cycle-36 precedent).
+
+**Budget policy:** No change proposed. $0 spent this cycle (total
+unchanged). Policy isn't the bottleneck; execution access still is.
+
+**Should this playbook itself change?** No edit this cycle. The one
+candidate finding (backlog drifting away from the Gemini-only-replay bias)
+is a backlog-calibration lesson to apply at the next GENERATE_HYPOTHESES
+opportunity, not a gap in the playbook's own text -- the relevant rule
+already exists and is correctly worded (cycle 105's note). Flagging here
+rather than editing anything, consistent with this section's own
+discipline of only editing the playbook when working around an unclear or
+wrong instruction, not a case of simply not having followed a clear one
+yet.
+
+**Next state:** Backlog is still full (6/6) and still entirely execution-
+blocked for 4 of 5 queued entries (the 5th, h-continuous-rating-cps-
+calibration, is blocked on human time/file, not network). Advancing to
+`GENERATE_HYPOTHESES` would just repeat this cycle's "don't add, backlog
+full" no-op. Advancing to `SEARCH_PAPERS` instead, same reasoning as
+cycles 105-108: a fresh literature pass doesn't need Deepgram/OpenAI
+access and gives the next session a natural checkpoint, by which point a
+human approval/environment-block change may free a backlog slot -- at
+which point the calibration note above should steer GENERATE_HYPOTHESES
+toward the two new Gemini-only-replay-shaped angles (Simul-COMET
+offline-reordering-bias check, EviSI error-dedup check) rather than
+another network-dependent hypothesis.
