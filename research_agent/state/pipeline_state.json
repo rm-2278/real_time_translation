@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 42,
-  "last_updated": "2026-12-01T00:11:36.845348+00:00",
+  "last_updated": "2026-12-01T00:12:02.908883+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3815,6 +3815,18 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2026-12-01T00:11:36.845311+00:00",
       "note": "cycle 108: AliBaStr-MT confirmed not a fresh commit-timing angle (needs model-internal attention access this repo lacks; same question already covered by h-asr-confidence-early-commit/h-soft-anchor-gate-*)"
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-01T00:11:58.271619+00:00",
+      "note": "cycle 108: backlog full (5 queued + 1 proposed/needs_human), no new hypotheses written (AliBaStr-MT not a fresh angle). No new unset/proposed approvals to process -- h-judge-repeat-independent-batches-corrected-design remains needs_human/terminal per the self-approval-block precedent (reflections cycle 36), not re-attempted. 5 hypotheses already queued with approval != needs_human."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-01T00:12:02.908829+00:00",
+      "note": "cycle 108: 5 hypotheses queued with approval!=needs_human, proceeding to environment check"
     }
   ]
 }
