@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 43,
-  "last_updated": "2026-12-01T12:12:08.428295+00:00",
+  "last_updated": "2026-12-01T12:12:13.035103+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3869,6 +3869,12 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2026-12-01T12:12:08.428264+00:00",
       "note": "cycle 109 READ_PAPERS done. GENERATE_HYPOTHESES no-op: backlog already at 6/6 cap (5 queued, 1 proposed/needs_human) -- not writing new hypotheses per playbook cap rule. Simul-COMET/EviSI are grounding material for a future cycle once a slot opens."
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-01T12:12:13.035066+00:00",
+      "note": "cycle 109: backlog unchanged, no new hypotheses to approve this cycle."
     }
   ]
 }
