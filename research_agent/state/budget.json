@@ -409,6 +409,11 @@
       "at": "2026-12-01T00:13:10.555400+00:00",
       "amount_usd": 0.0,
       "note": "cycle 108 RUN_EXPERIMENTS: fresh live re-check of all 5 queued hypotheses (proxy-injected-credentials notice again named api.deepgram.com, 5th consecutive cycle) -- Deepgram listen-WS upgrade still HTTP 400 mangled, OpenAI still CONNECT-rejected 403, h-continuous-rating-cps-calibration still needs human viewing time + missing video file. All 5 blocked, zero new API spend, no live experiment run."
+    },
+    {
+      "at": "2026-12-01T12:12:45.988625+00:00",
+      "amount_usd": 0.0,
+      "note": "cycle 109 RUN_EXPERIMENTS: skipped live Deepgram-WS/OpenAI reachability probes per the cycle-108 reduced-cadence playbook fix (5+ consecutive identical blocks, only 1 cycle since last live check, proxy-injected-credentials notice does not count as a human environment-change signal) -- reused cycle 108's last-confirmed blocked result for all 5 queued hypotheses. h-continuous-rating-cps-calibration remains blocked on human viewing time, unaffected by probe cadence. Zero new API spend, no live experiment run."
     }
   ]
 }
