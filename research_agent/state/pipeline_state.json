@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 43,
-  "last_updated": "2026-12-01T12:10:39.783952+00:00",
+  "last_updated": "2026-12-01T12:12:08.428295+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3863,6 +3863,12 @@
       "to": "READ_PAPERS",
       "at": "2026-12-01T12:10:39.783913+00:00",
       "note": "cycle 109 EXTRACT_PAPERS: pulled claims for Simul-COMET and EviSI via WebSearch fallback (aclanthology.org/arxiv.org both EGRESS_BLOCKED this session, consistent with prior cycles)."
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-01T12:12:08.428264+00:00",
+      "note": "cycle 109 READ_PAPERS done. GENERATE_HYPOTHESES no-op: backlog already at 6/6 cap (5 queued, 1 proposed/needs_human) -- not writing new hypotheses per playbook cap rule. Simul-COMET/EviSI are grounding material for a future cycle once a slot opens."
     }
   ]
 }
