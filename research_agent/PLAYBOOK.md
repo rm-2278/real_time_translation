@@ -596,6 +596,29 @@ asyncio.run(main())
   budget-check step, or how a genuinely new or not-yet-checked
   hypothesis's environment needs are verified (those are still checked
   fresh every time, per the rest of this section).
+  **The "proxy-injected-credentials notice names api.deepgram.com" signal is
+  NOT a valid override of the reduced-cadence rule above** (decided cycle
+  108, 2026-12-01, closing out an open question cycle 107's reflection
+  explicitly flagged): cycles 93, 98, 106, 107, and 108 each treated this
+  session-level notice (a line in the environment's tool/host listing
+  saying api.deepgram.com credentials are allowed+injected) as condition
+  (b) above -- "a human has signaled the environment may have changed" --
+  and did a fresh live Deepgram-WS re-check on that basis alone. All 5
+  re-checks reproduced the IDENTICAL `HTTP 400 "Connection header did not
+  include 'upgrade'"` failure. This notice appears to describe routine,
+  static session configuration (which hosts this sandbox's proxy allows
+  and auto-authenticates), not a signal that anything changed -- it was
+  never actually accompanied by a human statement that the environment
+  changed, and 5/5 re-checks confirm it carries no predictive value for
+  whether the WS-upgrade mangling has cleared. From a future cycle onward:
+  do NOT treat this notice, by itself, as condition (b) or as any other
+  override of the reduced-cadence rule. Reuse the last-confirmed result
+  under the normal 5-consecutive-identical / 10-cycle-tripwire logic
+  exactly as for any other (host, check-type) pair. Condition (b) still
+  applies to a genuine human statement (a report comment, a live session
+  message, an edit to `pending_approval.json`/`hypotheses.json`) that the
+  environment may have changed -- this fix narrows what counts as such a
+  statement, it does not remove condition (b) itself.
   **A queued hypothesis can also be blocked by model retirement, not just
   key/network reachability** (found cycle 97, 2026-11-22,
   h-soft-anchor-gate-exempt-utterance-end): the soft-anchor-gate replay

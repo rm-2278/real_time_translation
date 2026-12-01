@@ -7196,3 +7196,74 @@ pass doesn't need Deepgram/OpenAI access and gives the next session a
 natural checkpoint, by which point a human approval signal or a lifted
 environment block may have freed a backlog slot for GENERATE_HYPOTHESES to
 actually use.
+
+## Cycle 108 (2026-12-01, scheduled session)
+
+**What worked / what didn't:** SEARCH_PAPERS found one genuinely new paper
+(AliBaStr-MT, arXiv:2508.13358) via a cascade-vs-e2e-angle query -- but it
+turned out, after EXTRACT_PAPERS/READ_PAPERS, to need model-internal
+attention-weight access this repo's API-only architecture cannot provide,
+same inapplicability class as exposst2026/sasst2026/simulmega. The paper's
+higher-level policy question (when should MT commit vs. wait, given an
+ASR/alignment cue) is already answered for this repo's own architecture by
+h-asr-confidence-early-commit and the h-soft-anchor-gate-* line, so it
+contributed zero new testable angle. This is a clean, honest "read it,
+confirmed not useful" outcome, not a wasted cycle -- the corpus is
+genuinely dense enough now that most fresh finds will land here rather than
+opening a new thread, consistent with cycle 97/98's observation that the
+never-cited-papers pivot technique is becoming more productive than raw
+search in most cycles.
+
+**Backlog calibration:** Unchanged from cycles 105-107: well-calibrated on
+content, still entirely blocked on execution. All 5 queued hypotheses
+reconfirmed blocked for the same three reasons (2x Deepgram-WS mangling,
+1x OpenAI CONNECT-rejection, 1x human-viewing-time+missing-file), plus the
+1 proposed/needs_human entry still correctly held as terminal per the
+self-approval-block precedent.
+
+**Budget policy:** No change proposed. $0 spent this cycle (total
+unchanged). Policy isn't the bottleneck; execution access still is.
+
+**Should this playbook itself change? Yes -- made a change this cycle.**
+The cycle-107 reflection flagged an open question: the "proxy-injected-
+credentials notice names api.deepgram.com" signal had, by that point,
+prompted a live Deepgram-WS re-check in 4 separate cycles (93, 98, 106,
+107) under the reduced-cadence rule's condition (b) ("a human has
+signaled the environment may have changed"), and every single time the
+re-check reproduced the identical HTTP 400 upgrade-mangling failure --
+i.e., the signal has never once been predictive of anything changing.
+This cycle's RUN_EXPERIMENTS made it 5/5. On reflection, treating a static
+line in the environment's own tool/host listing (which hosts this
+session's proxy allows and auto-injects credentials for -- routine session
+configuration, not an event) as equivalent to "a human signaled the
+environment may have changed" was always a stretch; it was never
+accompanied by an actual human statement that anything changed. Edited
+PLAYBOOK.md's RUN_EXPERIMENTS section to add an explicit carve-out: this
+specific notice no longer counts as condition (b) or any other override of
+the 5-consecutive-identical reduced-cadence rule, so a future cycle that
+is otherwise within the 10-cycle tripwire window and sees this same notice
+should now correctly skip the live probe and reuse the cached result,
+saving the (admittedly cheap, zero-API-spend) re-check for something that
+might actually move the needle. Condition (b) itself is untouched for a
+genuine human statement elsewhere (report comment, live session message,
+a pending_approval.json/hypotheses.json edit). This is exactly the kind of
+"repeatedly working around an unclear instruction -> fix it" case this
+REFLECT section exists for, done once a clean 5-data-point pattern was
+established rather than acting on a hunch after 1-2.
+
+One consequence of this fix to note honestly: this cycle's own RUN_EXPERIMENTS
+step still did the live re-check (the edit was written during REFLECT,
+after RUN_EXPERIMENTS had already run) -- so the fix takes effect starting
+next cycle, not retroactively. That's fine; nothing about this cycle's own
+check was wasted (it's what produced the 5th confirming data point this
+very fix relies on), it just means next cycle is the first one that
+actually benefits from the narrower rule.
+
+**Next state:** Backlog is still full (6/6) and still entirely execution-
+blocked, same as cycles 105-107. Advancing straight to `GENERATE_HYPOTHESES`
+would just repeat this cycle's "don't add, backlog full" no-op. Advancing to
+`SEARCH_PAPERS` instead, same reasoning as cycles 105-107: a fresh
+literature pass doesn't need Deepgram/OpenAI access and gives the next
+session a natural checkpoint, by which point a human approval signal or a
+lifted environment block may have freed a backlog slot for
+GENERATE_HYPOTHESES to actually use.
