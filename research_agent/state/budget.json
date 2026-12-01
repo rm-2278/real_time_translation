@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "spent_today_usd": 0.0,
   "daily_cap_usd": 7.0,
   "per_batch_cap_usd": 3.0,
@@ -404,6 +404,11 @@
       "at": "2026-11-30T12:13:39.810065+00:00",
       "amount_usd": 0.0,
       "note": "cycle 107 RUN_EXPERIMENTS: fresh live re-check of all 5 queued hypotheses (proxy-injected-credentials notice again named api.deepgram.com) -- Deepgram listen-WS upgrade still HTTP 400 mangled, OpenAI still CONNECT-rejected 403, h-continuous-rating-cps-calibration still needs human viewing time + missing video file. All 5 blocked, zero new API spend, no live experiment run."
+    },
+    {
+      "at": "2026-12-01T00:13:10.555400+00:00",
+      "amount_usd": 0.0,
+      "note": "cycle 108 RUN_EXPERIMENTS: fresh live re-check of all 5 queued hypotheses (proxy-injected-credentials notice again named api.deepgram.com, 5th consecutive cycle) -- Deepgram listen-WS upgrade still HTTP 400 mangled, OpenAI still CONNECT-rejected 403, h-continuous-rating-cps-calibration still needs human viewing time + missing video file. All 5 blocked, zero new API spend, no live experiment run."
     }
   ]
 }
