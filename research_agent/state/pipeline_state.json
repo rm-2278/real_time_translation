@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 43,
-  "last_updated": "2026-12-01T00:15:07.230216+00:00",
+  "last_updated": "2026-12-01T12:09:47.153068+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3851,6 +3851,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-01T00:15:07.230177+00:00",
       "note": "cycle 107 -> 108 loop closed; next session resumes fresh literature search"
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-01T12:09:47.153036+00:00",
+      "note": "cycle 109 SEARCH_PAPERS: WebSearch pass (5 queries) targeting playbook gaps -- found 2 new papers (Simul-COMET for En-Ja word-order quality; EviSI evidence-based MQM evaluation agent), all other candidates were already-catalogued dups. Backlog still at 6/6 cap, no new hypotheses written this cycle."
     }
   ]
 }
