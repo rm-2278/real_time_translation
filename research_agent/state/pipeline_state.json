@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "ANALYZE_RESULTS",
+  "current_state": "WRITE_REPORT",
   "cycle": 43,
-  "last_updated": "2026-12-01T12:12:56.130827+00:00",
+  "last_updated": "2026-12-01T12:13:00.024418+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3887,6 +3887,12 @@
       "to": "ANALYZE_RESULTS",
       "at": "2026-12-01T12:12:56.130796+00:00",
       "note": "cycle 109: nothing to analyze -- no live experiment ran (reduced-cadence skip), zero new data. Pass through per playbook (RUN_EXPERIMENTS -> WRITE_REPORT is not a legal direct transition)."
+    },
+    {
+      "from": "ANALYZE_RESULTS",
+      "to": "WRITE_REPORT",
+      "at": "2026-12-01T12:13:00.024377+00:00",
+      "note": "cycle 109 ANALYZE_RESULTS: nothing to analyze (no live run this cycle)."
     }
   ]
 }
