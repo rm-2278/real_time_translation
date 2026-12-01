@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 42,
-  "last_updated": "2026-12-01T00:09:47.045170+00:00",
+  "last_updated": "2026-12-01T00:11:36.845348+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3803,6 +3803,18 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-01T00:09:47.045141+00:00",
       "note": "cycle 108: 1 new found-status stub (AliBaStr-MT, arXiv:2508.13358) added via WebSearch; backlog remains at 6/6 queued+proposed cap, all blocked on human/environment per cycles 105-107"
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-01T00:11:36.786904+00:00",
+      "note": "cycle 108: extracted + read AliBaStr-MT (arXiv:2508.13358) via WebSearch fallback"
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-01T00:11:36.845311+00:00",
+      "note": "cycle 108: AliBaStr-MT confirmed not a fresh commit-timing angle (needs model-internal attention access this repo lacks; same question already covered by h-asr-confidence-early-commit/h-soft-anchor-gate-*)"
     }
   ]
 }
