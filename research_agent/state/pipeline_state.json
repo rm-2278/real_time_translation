@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 43,
-  "last_updated": "2026-12-01T12:09:47.153068+00:00",
+  "last_updated": "2026-12-01T12:10:39.783952+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3857,6 +3857,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-01T12:09:47.153036+00:00",
       "note": "cycle 109 SEARCH_PAPERS: WebSearch pass (5 queries) targeting playbook gaps -- found 2 new papers (Simul-COMET for En-Ja word-order quality; EviSI evidence-based MQM evaluation agent), all other candidates were already-catalogued dups. Backlog still at 6/6 cap, no new hypotheses written this cycle."
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-01T12:10:39.783913+00:00",
+      "note": "cycle 109 EXTRACT_PAPERS: pulled claims for Simul-COMET and EviSI via WebSearch fallback (aclanthology.org/arxiv.org both EGRESS_BLOCKED this session, consistent with prior cycles)."
     }
   ]
 }
