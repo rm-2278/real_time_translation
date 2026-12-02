@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "spent_today_usd": 0.0,
   "daily_cap_usd": 7.0,
   "per_batch_cap_usd": 3.0,
@@ -414,6 +414,11 @@
       "at": "2026-12-01T12:12:45.988625+00:00",
       "amount_usd": 0.0,
       "note": "cycle 109 RUN_EXPERIMENTS: skipped live Deepgram-WS/OpenAI reachability probes per the cycle-108 reduced-cadence playbook fix (5+ consecutive identical blocks, only 1 cycle since last live check, proxy-injected-credentials notice does not count as a human environment-change signal) -- reused cycle 108's last-confirmed blocked result for all 5 queued hypotheses. h-continuous-rating-cps-calibration remains blocked on human viewing time, unaffected by probe cadence. Zero new API spend, no live experiment run."
+    },
+    {
+      "at": "2026-12-02T12:09:09.379512+00:00",
+      "amount_usd": 0.0,
+      "note": "cycle 110 RUN_EXPERIMENTS: zero new experiments run (all 4 network-blocked hypotheses reused cycle-108 cached reachability results per reduced-cadence rule; h-continuous-rating-cps-calibration still blocked on human viewing time + missing source file). Zero spend."
     }
   ]
 }
