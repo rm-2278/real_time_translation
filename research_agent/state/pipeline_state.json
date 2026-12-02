@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 44,
-  "last_updated": "2026-12-02T00:08:29.758105+00:00",
+  "last_updated": "2026-12-02T12:08:37.220384+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3911,6 +3911,30 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-02T00:08:29.758080+00:00",
       "note": "cycle 110: SEARCH_PAPERS found zero new candidates (literature base saturated, 5 queries across all playbook-suggested gap areas); advancing to EXTRACT_PAPERS as a pass-through since there are no found-status papers to extract."
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-02T12:08:26.874606+00:00",
+      "note": "cycle 110: 0 papers at status=found (prior SEARCH_PAPERS pass this cycle found zero new candidates, literature base saturated per that transition's own note). Nothing to extract. Pass-through."
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-02T12:08:29.834752+00:00",
+      "note": "cycle 110: 0 papers at status=extracted. Nothing to turn into a read summary this cycle. Pass-through."
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-02T12:08:33.595182+00:00",
+      "note": "cycle 110: backlog already at the 6/6 cap (5 queued with approval resolved + 1 proposed/needs_human held terminal per cycle-36 precedent). No new hypotheses added this cycle (no new papers to ground them in either). Advancing without writing new hypotheses, per PLAYBOOK's backlog-cap rule."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-02T12:08:37.220359+00:00",
+      "note": "cycle 110 HUMAN_APPROVAL: all 5 queued hypotheses already have approval resolved (approved_by_human/auto_approved) from prior cycles; the 1 proposed/needs_human entry remains correctly held as terminal per the cycle-36 self-approval-block precedent -- not touched. Advancing to RUN_EXPERIMENTS."
     }
   ]
 }
