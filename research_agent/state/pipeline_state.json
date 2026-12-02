@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 44,
-  "last_updated": "2026-12-01T12:14:59.283185+00:00",
+  "last_updated": "2026-12-02T00:08:29.758105+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3905,6 +3905,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-01T12:14:59.283153+00:00",
       "note": "cycle 109 REFLECT: close cycle, advance to SEARCH_PAPERS (narrated cycle counter -> 110). Backlog still full/blocked; no playbook edit this cycle (calibration note only: steer next GENERATE_HYPOTHESES toward Gemini-only-replay-shaped angles from Simul-COMET/EviSI reads, per reflections.md)."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-02T00:08:29.758080+00:00",
+      "note": "cycle 110: SEARCH_PAPERS found zero new candidates (literature base saturated, 5 queries across all playbook-suggested gap areas); advancing to EXTRACT_PAPERS as a pass-through since there are no found-status papers to extract."
     }
   ]
 }
