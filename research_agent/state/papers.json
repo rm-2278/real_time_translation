@@ -17,7 +17,21 @@
       "hypothesis ids this could ground, filled in during GENERATE_HYPOTHESES"
     ]
   },
+  "_websearch_note_cycle112": "cycle 112 SEARCH_PAPERS: ran 4 WebSearch queries (cascade-vs-e2e latency 2026, LLM simultaneous-translation flicker/stability policy arXiv 2026, a dedicated lookup on a candidate title surfaced by that second query, and a vendor streaming-ASR-latency refresh). The cascade-vs-e2e query resurfaced only already-catalogued entries (xing2026-iwslt-test-time-adaptation-offline-mfm-simulst / 2026.iwslt-1.27, nemo-iwslt2026-cascade / 2026.iwslt-1.23, alibastr2025-cascaded-alignment-streaming-mt-ondevice / 2508.13358). The flicker/stability query resurfaced alignatt4llm-iwslt2026 (2606.03967) and papi2026-doa-decoder-only-attention-policy (2605.31432) plus east-simultaneous-translation-2025 (2504.09570) as dupes, and one genuinely new hit: SnakeTranslate (arXiv:2611.28055, Nov 2026), added below as a 'found' stub -- not yet extracted, abstract text didn't come through the search snippet (only a results-table fragment), needs a real WebFetch pass in EXTRACT_PAPERS. Two other titles surfaced in the same pass (LSG / arXiv:2501.00868, predates the 2026-09-08 survey cutoff by a wide margin and conceptually close to the already-well-covered localagreement/soft-anchor-gate read/write-policy line; and an EASiST/SSAST AAAI pairing whose arXiv ids weren't resolved from the snippets) were deliberately NOT added as stubs this cycle -- backlog-adjacent judgment call, not a dedup miss: LSG is 2025-era background already superseded in relevance by papers already read, and the AAAI pair needs a follow-up search just to pin down stable arXiv ids before a stub is even actionable, which didn't feel worth a second search round given the hypothesis backlog is already at its 6/6 cap (see hypotheses.json) and GENERATE_HYPOTHESES would be a no-op either way this cycle. The vendor-ASR query resurfaced only aa-wer-streaming-2026 (already catalogued) plus one new numeric claim (AssemblyAI Universal-3.6 Pro Realtime at 14.4% streaming-voice-agent entity error vs. Deepgram Nova-3 at 26.1%, citing pipecat-ai/stt-benchmark, read 2026-09-28) that is vendor-sourced and unverified independently -- not added as a new paper stub (it is a blog claim, not a paper, and the existing aa-wer-streaming-2026/vendor-benchmarks-2026-hamming-livelingo entries already cover this space), but worth a human-facing mention in this cycle's report as a possible future ASR-vendor-switch signal if independently corroborated. Advancing to EXTRACT_PAPERS with exactly one found-status paper to process (SnakeTranslate).",
   "papers": [
+    {
+      "id": "snaketranslate2026-weakly-supervised-offline-parallel-policy",
+      "title": "SnakeTranslate: Weakly Supervised Policy Learning from Offline Parallel Text for Simultaneous Translation",
+      "authors": "unknown (not yet extracted)",
+      "year": 2026,
+      "venue": "arXiv:2611.28055 (submitted 2026-11)",
+      "url": "https://arxiv.org/abs/2611.28055",
+      "source": "websearch",
+      "status": "found",
+      "summary": "",
+      "key_findings": [],
+      "relevant_to": []
+    },
     {
       "id": "papi2025-howreal",
       "title": "How 'Real' is Your Real-Time Simultaneous Speech-to-Text Translation System?",
