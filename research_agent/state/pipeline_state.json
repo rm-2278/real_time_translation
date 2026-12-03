@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 46,
-  "last_updated": "2026-12-03T00:11:36.518251+00:00",
+  "last_updated": "2026-12-03T12:09:33.867735+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4013,6 +4013,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-03T00:11:36.518216+00:00",
       "note": "cycle 111 REFLECT: close cycle, advance to SEARCH_PAPERS (narrated cycle counter -> 112). Backlog still full/blocked; no playbook edit this cycle (clean application of existing rules, nothing unclear). Flagged a SEARCH_PAPERS reduced-cadence watch-item in reflections.md but not acting on it yet (3 consecutive zero-new-candidate cycles, not analogous enough to the network-block case to write a rule from yet)."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-03T12:09:33.867705+00:00",
+      "note": "cycle 112: found 1 new paper (SnakeTranslate, arXiv:2611.28055) via WebSearch; all other hits were dupes by URL (checked against papers.json). Proceeding to extract its abstract."
     }
   ]
 }
