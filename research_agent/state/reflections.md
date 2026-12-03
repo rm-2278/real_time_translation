@@ -7385,3 +7385,71 @@ backlog slot, at which point the cycle-109 calibration note (steer toward
 Gemini-only-replay-shaped angles from the Simul-COMET/EviSI reads) still
 applies. Next scheduled reachability re-check is due around cycle 118
 (10 cycles after cycle 108's last live check).
+
+## Cycle 111 (2026-12-03)
+
+**What worked / didn't:** Another clean, fast pass-through cycle, same
+shape as cycles 109-110. SEARCH_PAPERS ran 3 targeted WebSearch queries
+this time (cascade-vs-e2e comparison, LLM-prompting stability/flicker
+policies, vendor ASR latency update) and every single hit resolved to an
+already-catalogued papers.json entry by URL -- the literature base is
+now confirmed saturated on the playbook's named gap angles across three
+consecutive cycles (109, 110, 111) with a plain WebSearch pass. Nothing
+suggests a different query phrasing would do better; the gap areas
+themselves may need to wait for new publications rather than better
+search terms. EXTRACT_PAPERS/READ_PAPERS/GENERATE_HYPOTHESES were all
+legitimate no-ops (nothing to extract, backlog still at the 6/6 cap).
+RUN_EXPERIMENTS correctly applied the reduced-cadence rule: only 3
+cycles since cycle 108's last live check, well under the 10-cycle
+tripwire, so no new network round-trips were spent confirming what's
+already known five separate times over. All 5 queued hypotheses remain
+blocked (4 on Deepgram-WS/OpenAI network, 1 on rm-2278's own viewing time
+plus a missing local source file).
+
+**Backlog calibration:** Unchanged from cycles 105-110: well-calibrated
+on content (good depth on the judge-reliability and soft-anchor-gate
+threads), still entirely blocked on execution. No new papers this cycle
+to even consider grounding a new hypothesis in. If a human environment
+signal or approval ever frees a slot, the standing steer from cycle 109
+(toward Gemini-only-replay-shaped angles from the Simul-COMET/EviSI
+reads) still applies -- nothing this cycle changes that guidance.
+
+**Budget policy:** No change proposed. $0 spent this cycle (total
+unchanged, logged via `log-cost 0.0`). Policy isn't the bottleneck;
+execution access still is.
+
+**Should this playbook itself change?** No edit this cycle. Nothing new
+was discovered that the playbook doesn't already correctly handle --
+this was a clean application of existing rules (backlog cap,
+reduced-cadence probe skip, dedup-by-URL check), not a workaround for an
+unclear one. Worth flagging for a future REFLECT, though, not as an
+unclear instruction but as an observed pattern: three consecutive
+SEARCH_PAPERS cycles (109, 110, 111) have each run a fresh multi-query
+WebSearch pass and found zero new candidates every time. The playbook
+doesn't currently have an equivalent of RUN_EXPERIMENTS's
+reduced-cadence rule for SEARCH_PAPERS itself. This is NOT being acted
+on now (the WebSearch cost is low and a new paper could appear any day,
+unlike the structural network block RUN_EXPERIMENTS deals with), but if
+a fourth or fifth consecutive cycle also finds nothing, it may be worth
+writing a similar "if N consecutive SEARCH_PAPERS passes found zero new
+candidates, a future pass may skip straight to EXTRACT_PAPERS pass-
+through without re-running the WebSearch queries, unless M cycles have
+passed since the last real search" clause -- deliberately not writing
+this yet since the two cases aren't quite analogous (a structural
+proxy/network block is categorically different from "no new papers
+published lately", and WebSearch queries are cheap enough that skipping
+them saves little compared to skipping a live Deepgram-WS handshake
+attempt). Flagging here as a watch item, not acting on it this cycle.
+
+**Next state:** Backlog is still full (6/6) and still entirely execution-
+blocked for 4 of 5 queued entries (the 5th is blocked on human time/file,
+not network). Advancing to `GENERATE_HYPOTHESES` would be a pure no-op
+(cap is full regardless of whether new papers exist to ground a
+hypothesis in). Advancing to `SEARCH_PAPERS` instead, same reasoning as
+cycles 105-110: a fresh literature pass costs nothing, doesn't need
+Deepgram/OpenAI access, and gives the next session a natural checkpoint --
+by which point a human approval/environment-block change may free a
+backlog slot, at which point the cycle-109 calibration note (steer toward
+Gemini-only-replay-shaped angles from the Simul-COMET/EviSI reads) still
+applies. Next scheduled reachability re-check is due around cycle 118
+(10 cycles after cycle 108's last live check).
