@@ -22,14 +22,20 @@
     {
       "id": "snaketranslate2026-weakly-supervised-offline-parallel-policy",
       "title": "SnakeTranslate: Weakly Supervised Policy Learning from Offline Parallel Text for Simultaneous Translation",
-      "authors": "unknown (not yet extracted)",
+      "authors": "unknown (not resolved from available snippets)",
       "year": 2026,
       "venue": "arXiv:2611.28055 (submitted 2026-11)",
       "url": "https://arxiv.org/abs/2611.28055",
       "source": "websearch",
-      "status": "found",
+      "status": "extracted",
+      "extraction_method_cycle112": "arxiv.org WebFetch returned ENOTFOUND (EGRESS_BLOCKED per PLAYBOOK.md EXTRACT_PAPERS note) -- fell back to WebSearch with the exact-title+abstract query, which surfaced the arXiv listing text plus secondary-coverage summaries (devfeed.tech, digestai.news), not the primary PDF/HTML. Treat the claims below as extracted-via-secondary-summary, not verified against the primary text.",
       "summary": "",
-      "key_findings": [],
+      "key_findings": [
+        "Core data-gap framing: ordinary offline parallel corpora have no READ/WRITE action annotations, so adaptive simultaneous-translation policies normally can't be supervised directly from them -- SnakeTranslate's contribution is a way to derive policy supervision from offline parallel text anyway, by adapting loss-derived alignment to sampled causal (prefix) histories, learning prefix translation and READ/WRITE timing jointly rather than as a separately-trained policy module.",
+        "Two-stage training: (1) supervised fine-tuning on parallel text, (2) on-policy distillation using reverse-KL divergence against the student model's own translations.",
+        "Per secondary-summary claims (not yet confirmed against primary text): a 4B model reportedly improves the quality-latency trade-off over streaming-policy baselines on the same offline-tuned backbone, with further gains from the distillation stage, evaluated on FLEURS, NTREX128, and WMT24++; quality gaps reportedly remain on WMT24++ at higher latency settings.",
+        "Likely NOT directly applicable to this repo's architecture as-is: like AlignAtt4LLM/DOA (already read), this is a train-time method for a self-hosted translation model (fine-tuning + distillation against the model's own logits/translations), not something that can be bolted onto this repo's black-box Gemini/OpenAI API translator -- needs confirmation during READ_PAPERS by checking whether any part of the policy (not just the trained weights) is usable purely at inference/prompting time against an API model."
+      ],
       "relevant_to": []
     },
     {
