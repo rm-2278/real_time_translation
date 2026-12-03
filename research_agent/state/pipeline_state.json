@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 45,
-  "last_updated": "2026-12-03T00:08:51.825727+00:00",
+  "last_updated": "2026-12-03T00:09:00.488768+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3983,6 +3983,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-03T00:08:51.825697+00:00",
       "note": "cycle 111: backlog remains at 6/6 cap (5 queued, 1 proposed/needs_human); no new papers this cycle to ground a new hypothesis in anyway. No-op, per depth-over-breadth + cap discipline."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-03T00:09:00.488721+00:00",
+      "note": "cycle 111 HUMAN_APPROVAL: all 5 queued hypotheses already have approval resolved (auto_approved/approved_by_human) from prior cycles; the 1 proposed/needs_human entry (h-judge-repeat-independent-batches-corrected-design) remains correctly held terminal per cycle-36 self-approval-block precedent -- not re-attempted. Advancing since 5 queued+approved entries exist."
     }
   ]
 }
