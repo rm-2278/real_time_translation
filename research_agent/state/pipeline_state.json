@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 45,
-  "last_updated": "2026-12-02T12:10:28.247463+00:00",
+  "last_updated": "2026-12-03T00:08:19.360239+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3959,6 +3959,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-02T12:10:28.247432+00:00",
       "note": "cycle 110 REFLECT: close cycle, advance to SEARCH_PAPERS (narrated cycle counter -> 111). Backlog still full/blocked; no playbook edit this cycle (clean application of existing rules, nothing unclear to work around)."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-03T00:08:19.360214+00:00",
+      "note": "cycle 111: no found-status papers to extract (0 new candidates this SEARCH_PAPERS pass). Pass-through."
     }
   ]
 }
