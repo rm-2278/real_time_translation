@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 45,
-  "last_updated": "2026-12-03T00:08:19.360239+00:00",
+  "last_updated": "2026-12-03T00:08:51.825727+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -3965,6 +3965,24 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-03T00:08:19.360214+00:00",
       "note": "cycle 111: no found-status papers to extract (0 new candidates this SEARCH_PAPERS pass). Pass-through."
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-03T00:08:47.850349+00:00",
+      "note": "cycle 111: no extracted papers (pass-through)"
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-03T00:08:47.890357+00:00",
+      "note": "cycle 111: no read papers to cross-reference (pass-through)"
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-03T00:08:51.825697+00:00",
+      "note": "cycle 111: backlog remains at 6/6 cap (5 queued, 1 proposed/needs_human); no new papers this cycle to ground a new hypothesis in anyway. No-op, per depth-over-breadth + cap discipline."
     }
   ]
 }
