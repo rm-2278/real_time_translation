@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 46,
-  "last_updated": "2026-12-03T12:09:33.867735+00:00",
+  "last_updated": "2026-12-04T00:07:55.584252+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4019,6 +4019,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-03T12:09:33.867705+00:00",
       "note": "cycle 112: found 1 new paper (SnakeTranslate, arXiv:2611.28055) via WebSearch; all other hits were dupes by URL (checked against papers.json). Proceeding to extract its abstract."
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-04T00:07:55.584220+00:00",
+      "note": "Completing interrupted transition: extraction work for SnakeTranslate was already done and committed last session (commit 6c65a36) but advance was never called. Then did this cycle's READ_PAPERS work: wrote summary + cross-referenced experiments/results.csv and experiments/*.json for policy/prefix/distillation keywords (no matches, confirms paper is train-time-only / not applicable to this repo's API-only architecture)."
     }
   ]
 }
