@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "ANALYZE_RESULTS",
+  "current_state": "WRITE_REPORT",
   "cycle": 46,
-  "last_updated": "2026-12-04T00:08:39.867894+00:00",
+  "last_updated": "2026-12-04T00:08:39.986780+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4049,6 +4049,12 @@
       "to": "ANALYZE_RESULTS",
       "at": "2026-12-04T00:08:39.867866+00:00",
       "note": "No new experiments run this cycle (all 5 queued hypotheses blocked); nothing to analyze, pass-through per playbook."
+    },
+    {
+      "from": "ANALYZE_RESULTS",
+      "to": "WRITE_REPORT",
+      "at": "2026-12-04T00:08:39.986751+00:00",
+      "note": "Nothing to analyze this cycle; proceeding straight to the Japanese results report."
     }
   ]
 }
