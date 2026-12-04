@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "REFLECT",
-  "cycle": 46,
-  "last_updated": "2026-12-04T00:09:16.595221+00:00",
+  "current_state": "SEARCH_PAPERS",
+  "cycle": 47,
+  "last_updated": "2026-12-04T00:09:41.777367+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4061,6 +4061,12 @@
       "to": "REFLECT",
       "at": "2026-12-04T00:09:16.595190+00:00",
       "note": "Japanese report written for cycle 112."
+    },
+    {
+      "from": "REFLECT",
+      "to": "SEARCH_PAPERS",
+      "at": "2026-12-04T00:09:41.777337+00:00",
+      "note": "Cycle 112 REFLECT complete; backlog still full, still execution-blocked. Advancing to SEARCH_PAPERS for cycle 113 per cycle-105-111 precedent."
     }
   ]
 }
