@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 46,
-  "last_updated": "2026-12-04T00:07:55.584252+00:00",
+  "last_updated": "2026-12-04T00:07:59.189111+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4025,6 +4025,12 @@
       "to": "READ_PAPERS",
       "at": "2026-12-04T00:07:55.584220+00:00",
       "note": "Completing interrupted transition: extraction work for SnakeTranslate was already done and committed last session (commit 6c65a36) but advance was never called. Then did this cycle's READ_PAPERS work: wrote summary + cross-referenced experiments/results.csv and experiments/*.json for policy/prefix/distillation keywords (no matches, confirms paper is train-time-only / not applicable to this repo's API-only architecture)."
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-04T00:07:59.189081+00:00",
+      "note": "Backlog is at the 6/6 queued+proposed cap (5 queued, 1 proposed/needs_human) -- no new hypothesis written this cycle, per playbook rule to process existing backlog before adding more. SnakeTranslate (just read) confirmed not groundable into a new hypothesis anyway (train-time method, no inference-only hook for this repo's API-only architecture)."
     }
   ]
 }
