@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 46,
-  "last_updated": "2026-12-04T00:08:02.946061+00:00",
+  "last_updated": "2026-12-04T00:08:06.665631+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4037,6 +4037,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-04T00:08:02.946024+00:00",
       "note": "All 6 backlog hypotheses already have approval resolved from prior cycles (5 approved: 2 auto_approved, 3 approved_by_human, all status=queued; 1 needs_human/proposed, terminal per WAITING_APPROVAL self-approval-block rule until rm-2278 signals). Nothing new to process."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-04T00:08:06.665603+00:00",
+      "note": "5 hypotheses queued with approval != needs_human (h-judge-cross-model-agreement-check, h-review-short-acronym-keyterm-false-positive, h-continuous-rating-cps-calibration, h-dictionary-demonstration-augmented-prompt, h-context-window-size-retention-increase)."
     }
   ]
 }
