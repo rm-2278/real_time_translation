@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 46,
-  "last_updated": "2026-12-04T00:08:06.665631+00:00",
+  "last_updated": "2026-12-04T00:08:39.867894+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4043,6 +4043,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-12-04T00:08:06.665603+00:00",
       "note": "5 hypotheses queued with approval != needs_human (h-judge-cross-model-agreement-check, h-review-short-acronym-keyterm-false-positive, h-continuous-rating-cps-calibration, h-dictionary-demonstration-augmented-prompt, h-context-window-size-retention-increase)."
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-12-04T00:08:39.867866+00:00",
+      "note": "No new experiments run this cycle (all 5 queued hypotheses blocked); nothing to analyze, pass-through per playbook."
     }
   ]
 }
