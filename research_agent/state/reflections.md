@@ -7453,3 +7453,59 @@ backlog slot, at which point the cycle-109 calibration note (steer toward
 Gemini-only-replay-shaped angles from the Simul-COMET/EviSI reads) still
 applies. Next scheduled reachability re-check is due around cycle 118
 (10 cycles after cycle 108's last live check).
+
+## Cycle 112 (2026-12-04)
+
+**What worked / didn't:** This cycle started mid-interrupted: `current_state`
+was still `EXTRACT_PAPERS` even though the prior session had already finished
+and committed the actual extraction work for SnakeTranslate (arXiv:2611.28055,
+status already `"extracted"`), just without calling `orchestrator.py advance`.
+Same failure mode as the REFLECT->advance gap documented in cycles 68/69, just
+hitting a different state transition this time -- worth noting that this class
+of bug (do the work, commit it, then get interrupted before the one-line
+`advance` call) isn't unique to REFLECT, so Step 0's orientation check (compare
+`current_state` against what the latest commits actually narrate) earned its
+keep again here. Completing that one missed transition, then doing the real
+READ_PAPERS work (summary + keyword cross-reference against
+experiments/results.csv and experiments/*.json, confirming zero overlap, as
+expected for a train-time-only method) and passing cleanly through
+GENERATE_HYPOTHESES (backlog still at the 6/6 cap, SnakeTranslate itself not
+groundable into a new hypothesis) and HUMAN_APPROVAL (nothing unresolved) took
+the rest of the cycle to RUN_EXPERIMENTS, where the reduced-cadence rule
+correctly applied again (4 cycles since cycle 108's last live check, well
+under the 10-cycle tripwire) -- no new network round-trips spent re-confirming
+the Deepgram-WS/OpenAI blocks a 6th-16th time.
+
+**Backlog calibration:** Unchanged from cycles 105-111: well-calibrated on
+content, still entirely blocked on execution, still at the 6/6 cap. The one
+new paper read this cycle (SnakeTranslate) doesn't change this -- it's a
+train-time policy-learning method with no inference-only hook for this repo's
+black-box-API architecture, same category as AlignAtt4LLM/DOA/exposst2026/
+sasst2026 already in papers.json, so it adds no new groundable angle even
+if a backlog slot were to open.
+
+**Budget policy:** No change proposed. $0 spent this cycle (total unchanged,
+logged via `log-cost 0.0`). Policy isn't the bottleneck; execution access
+still is.
+
+**Should this playbook itself change?** No edit this cycle. The interrupted-
+transition issue encountered at Step 0 is already fully covered by the
+existing Step 0 orientation instructions (compare `current_state` to the
+latest commits) and the REFLECT section's own cycle-68/69 note about this
+general failure mode (do the work, commit, then miss the one-line `advance`
+call) -- it doesn't need a new, EXTRACT_PAPERS-specific carve-out, since the
+fix (just finish the missed transition, don't redo the work) is already the
+generic right move and applied cleanly here. Nothing else new was discovered
+that the playbook doesn't already correctly handle.
+
+**Next state:** Backlog is still full (6/6) and still entirely execution-
+blocked for 4 of 5 queued entries (the 5th is blocked on human time/file, not
+network). Advancing to `GENERATE_HYPOTHESES` would be a pure no-op (cap is
+full regardless of whether new papers exist to ground a hypothesis in).
+Advancing to `SEARCH_PAPERS` instead, same reasoning as cycles 105-111: a
+fresh literature pass costs nothing, doesn't need Deepgram/OpenAI access, and
+gives the next session a natural checkpoint -- by which point a human
+approval/environment-block change may free a backlog slot. Next scheduled
+reachability re-check is still due around cycle 118 (10 cycles after cycle
+108's last live check; this cycle did not live-check, so the counter is
+unchanged).
