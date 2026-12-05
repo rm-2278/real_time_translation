@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 47,
-  "last_updated": "2026-12-04T12:09:15.733494+00:00",
+  "last_updated": "2026-12-05T00:07:54.192595+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4073,6 +4073,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-04T12:09:15.733465+00:00",
       "note": "cycle 113 SEARCH_PAPERS complete: 6 WebSearch queries, 1 new found-status stub (CMU IWSLT 2025 SimulST, arXiv:2506.13143), everything else deduped against existing papers.json entries by URL/arXiv id"
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-05T00:07:54.192575+00:00",
+      "note": "cycle 113: extracted CMU IWSLT 2025 InfiniSST/Qwen2.5-7B SimulST system (arXiv:2506.13143) via WebSearch fallback (arxiv.org WebFetch blocked); likely non-applicable train-time method, same category as InfiniSST/SASST/exposst2026/SnakeTranslate -- final applicability check deferred to READ_PAPERS"
     }
   ]
 }
