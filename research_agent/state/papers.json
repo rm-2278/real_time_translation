@@ -28,9 +28,15 @@
       "venue": "IWSLT 2025 (ACL Anthology 2025.iwslt-1.31); arXiv:2506.13143",
       "url": "https://arxiv.org/abs/2506.13143",
       "source": "websearch",
-      "status": "found",
+      "status": "extracted",
+      "extraction_method_cycle113": "arxiv.org WebFetch returned ENOTFOUND (EGRESS_BLOCKED, same block as every prior cycle per PLAYBOOK.md's EXTRACT_PAPERS note) -- fell back to WebSearch with an exact-title query, which surfaced the arxiv.org/html and arxiv.org/pdf listing pages plus the ACL Anthology entry and a concrete numeric abstract summary (not the primary PDF/HTML text itself, abstract-level only).",
       "summary": "",
-      "key_findings": [],
+      "key_findings": [
+        "End-to-end streaming English->{Chinese,German} text system built on the InfiniSST framework (InfiniSST itself already read as infinisst2025-unbounded-streaming-kv-window): a chunkwise-causal Wav2Vec2 speech encoder plus adapter feeding Qwen2.5-7B-Instruct as the decoder/LLM, i.e. one jointly fine-tuned speech-to-text model, not a cascade of a separate off-the-shelf ASR engine and a separate black-box translation LLM.",
+        "Two-stage simultaneous training procedure (standard cross-entropy loss) on speech segments from LibriSpeech, CommonVoice, and VoxPopuli -- this is a train-time method requiring full access to update the Wav2Vec2 encoder + adapter + Qwen2.5-7B-Instruct decoder end-to-end, not a prompting/decoding-time technique layered on top of a frozen model.",
+        "Reported dev-set numbers (ACL60/60): 44.3 BLEU en->zh, 25.1 BLEU en->de; computation-aware latency 2.7s (en->zh) / 2.3s (en->de); theoretical latency 2.2s / 1.7s. A 'configurable latency multiplier' (per the cycle-113 found-note) lets the same trained model trade latency for quality at inference time, but that knob only exists because the model itself was trained end-to-end for it -- it is not something addable to an already-trained black-box API model.",
+        "Likely NOT directly applicable to this repo's architecture, same category as InfiniSST/SASST/exposst2026/SnakeTranslate already in papers.json: this repo's pipeline calls a separate off-the-shelf Deepgram ASR API and a separate black-box Gemini/OpenAI LLM for translation, with no way to jointly fine-tune an encoder+decoder or even touch either model's weights -- needs final confirmation during READ_PAPERS (checking for any inference-only sub-idea, e.g. the latency-multiplier *concept* re-expressed as a prompting/chunking knob) but the core training-time result is not transferable as-is."
+      ],
       "relevant_to": []
     },
     {
