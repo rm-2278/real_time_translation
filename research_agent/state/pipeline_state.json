@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 47,
-  "last_updated": "2026-12-05T00:07:54.192595+00:00",
+  "last_updated": "2026-12-05T12:08:04.715943+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4079,6 +4079,12 @@
       "to": "READ_PAPERS",
       "at": "2026-12-05T00:07:54.192575+00:00",
       "note": "cycle 113: extracted CMU IWSLT 2025 InfiniSST/Qwen2.5-7B SimulST system (arXiv:2506.13143) via WebSearch fallback (arxiv.org WebFetch blocked); likely non-applicable train-time method, same category as InfiniSST/SASST/exposst2026/SnakeTranslate -- final applicability check deferred to READ_PAPERS"
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-05T12:08:04.715921+00:00",
+      "note": "cycle 113: READ_PAPERS done - CMU IWSLT InfiniSST/Qwen2.5 paper summarized, confirmed non-transferable (train-time joint fine-tuning, no inference-only hook), zero experiment overlap confirmed via grep + git log cross-reference"
     }
   ]
 }
