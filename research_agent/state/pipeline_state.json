@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "ANALYZE_RESULTS",
+  "current_state": "WRITE_REPORT",
   "cycle": 47,
-  "last_updated": "2026-12-06T00:08:48.539324+00:00",
+  "last_updated": "2026-12-06T00:08:54.455220+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4103,6 +4103,12 @@
       "to": "ANALYZE_RESULTS",
       "at": "2026-12-06T00:08:48.539306+00:00",
       "note": "cycle 113: pass-through, nothing to analyze (zero new experiments this cycle per RUN_EXPERIMENTS reduced-cadence skip). All 5 queued hypotheses remain blocked (4 network, 1 human-time/missing-file)."
+    },
+    {
+      "from": "ANALYZE_RESULTS",
+      "to": "WRITE_REPORT",
+      "at": "2026-12-06T00:08:54.455200+00:00",
+      "note": "cycle 113: moving to write the Japanese per-cycle report (nothing analyzed, zero new experiments)."
     }
   ]
 }
