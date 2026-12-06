@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 47,
-  "last_updated": "2026-12-06T00:07:30.241923+00:00",
+  "last_updated": "2026-12-06T00:07:37.946735+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4091,6 +4091,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-06T00:07:30.241899+00:00",
       "note": "cycle 113 GENERATE_HYPOTHESES: no new hypothesis added -- backlog already at the 6/6 cap (5 queued + 1 proposed/needs_human), all with approval already decided (no null-approval entries). Checked grounded_in never-cited-paper angle: the one paper read this cycle (CMU IWSLT InfiniSST/Qwen, per the latest READ_PAPERS commit) is a train-time/fine-tuning system with zero inference-only hook for this repo's black-box-API architecture (same category as SnakeTranslate/AlignAtt4LLM/DOA/exposst2026/sasst2026 already excluded), so no groundable new angle even if a slot were open. No-op by design per playbook's backlog cap."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-06T00:07:37.946715+00:00",
+      "note": "cycle 113 HUMAN_APPROVAL: nothing unresolved -- all 5 queued hypotheses already have approval set (approved_by_human x3, auto_approved x2), and the 1 proposed/needs_human entry (h-judge-repeat-independent-batches-corrected-design) is already correctly sitting in pending_approval.json per the documented self-approval block (WAITING_APPROVAL section) -- not retried. At least one queued hypothesis has approval != needs_human, so advancing to RUN_EXPERIMENTS per playbook."
     }
   ]
 }
