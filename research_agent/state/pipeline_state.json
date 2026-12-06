@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 47,
-  "last_updated": "2026-12-06T00:07:37.946735+00:00",
+  "last_updated": "2026-12-06T00:08:48.539324+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4097,6 +4097,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-12-06T00:07:37.946715+00:00",
       "note": "cycle 113 HUMAN_APPROVAL: nothing unresolved -- all 5 queued hypotheses already have approval set (approved_by_human x3, auto_approved x2), and the 1 proposed/needs_human entry (h-judge-repeat-independent-batches-corrected-design) is already correctly sitting in pending_approval.json per the documented self-approval block (WAITING_APPROVAL section) -- not retried. At least one queued hypothesis has approval != needs_human, so advancing to RUN_EXPERIMENTS per playbook."
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-12-06T00:08:48.539306+00:00",
+      "note": "cycle 113: pass-through, nothing to analyze (zero new experiments this cycle per RUN_EXPERIMENTS reduced-cadence skip). All 5 queued hypotheses remain blocked (4 network, 1 human-time/missing-file)."
     }
   ]
 }
