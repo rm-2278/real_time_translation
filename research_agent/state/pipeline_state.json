@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "WRITE_REPORT",
-  "cycle": 47,
-  "last_updated": "2026-12-06T00:08:54.455220+00:00",
+  "current_state": "SEARCH_PAPERS",
+  "cycle": 48,
+  "last_updated": "2026-12-06T00:10:06.085194+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4109,6 +4109,18 @@
       "to": "WRITE_REPORT",
       "at": "2026-12-06T00:08:54.455200+00:00",
       "note": "cycle 113: moving to write the Japanese per-cycle report (nothing analyzed, zero new experiments)."
+    },
+    {
+      "from": "WRITE_REPORT",
+      "to": "REFLECT",
+      "at": "2026-12-06T00:10:06.034873+00:00",
+      "note": "cycle 113: WRITE_REPORT done, moving to REFLECT to record this cycle's self-review."
+    },
+    {
+      "from": "REFLECT",
+      "to": "SEARCH_PAPERS",
+      "at": "2026-12-06T00:10:06.085170+00:00",
+      "note": "cycle 113 REFLECT -> cycle 114 SEARCH_PAPERS: clean pass-through cycle, backlog still 6/6 cap and fully execution-blocked (4 network, 1 human-time/missing-file), zero spend. Fresh literature pass costs nothing and gives next session a natural checkpoint; next live reachability re-check still due ~cycle 118."
     }
   ]
 }

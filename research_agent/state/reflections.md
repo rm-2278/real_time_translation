@@ -7509,3 +7509,54 @@ approval/environment-block change may free a backlog slot. Next scheduled
 reachability re-check is still due around cycle 118 (10 cycles after cycle
 108's last live check; this cycle did not live-check, so the counter is
 unchanged).
+
+## Cycle 113 (2026-12-06, scheduled session)
+
+**What worked / didn't:** This cycle resumed cleanly at `current_state:
+GENERATE_HYPOTHESES` with no interrupted-transition gap at Step 0 (unlike
+cycle 112) -- the prior session's SEARCH_PAPERS->EXTRACT_PAPERS->READ_PAPERS
+work for the CMU IWSLT 2025 SimulST paper (arXiv:2506.13143) was already fully
+committed and advanced. From there the whole cycle was a straightforward
+pass-through: GENERATE_HYPOTHESES (no-op, backlog already at the 6/6 cap, the
+new paper is a fine-tuning/train-time system with no inference-only hook),
+HUMAN_APPROVAL (no-op, all 5 queued hypotheses already have an approval
+decision, the 1 proposed/needs_human entry already correctly parked in
+pending_approval.json per the self-approval-block precedent), RUN_EXPERIMENTS
+(reduced-cadence skip -- 5 cycles since cycle 108's last live check, still
+under the 10-cycle tripwire, so reused the cached Deepgram-WS/OpenAI block
+results rather than re-probing; DEEPGRAM_API_KEY/GOOGLE_API_KEY/OPENAI_API_KEY
+were all set and ffmpeg present this session, same as most recent cycles --
+confirms the bottleneck is still host-level network policy, not credentials),
+ANALYZE_RESULTS (pass-through, nothing to analyze), WRITE_REPORT (Japanese
+report written). Nothing unexpected happened; this was a clean, fast cycle.
+
+**Backlog calibration:** Unchanged from cycles 105-112: well-calibrated on
+content, still entirely blocked on execution, still at the 6/6 cap. No new
+groundable angle surfaced this cycle (no new paper was read in
+GENERATE_HYPOTHESES itself; that happens in READ_PAPERS, already done last
+cycle for CMU IWSLT 2025, which was excluded for the same train-time-only
+reason as every other excluded paper in this line).
+
+**Budget policy:** No change proposed. $0 spent this cycle (logged via
+`log-cost 0.0`). Policy isn't the bottleneck; execution access still is. This
+is now 9+ consecutive cycles (105-113) with essentially the same story: the
+backlog is approval-complete and cost-cheap, but structurally un-runnable in
+this sandbox. If this pattern continues much longer, a future REFLECT might
+consider proposing to the human (via the next report, not a silent change)
+that the backlog cap itself is the wrong lever to optimize right now --
+widening it wouldn't help since the blocker is network/human-time access, not
+a shortage of approved ideas.
+
+**Should this playbook itself change?** No edit this cycle. The reduced-cadence
+rule, the self-approval-block handling, and the missing-video-file note for
+`h-continuous-rating-cps-calibration` all worked exactly as documented, with
+no new edge case encountered. Nothing to fix.
+
+**Next state:** Backlog is still full (6/6) and still entirely execution-
+blocked for 4 of 5 queued entries (the 5th is blocked on human time/file, not
+network). Advancing to `GENERATE_HYPOTHESES` would again be a pure no-op.
+Advancing to `SEARCH_PAPERS` instead, same reasoning as cycles 105-112: a
+fresh literature pass costs nothing, doesn't need Deepgram/OpenAI access, and
+gives the next session a natural checkpoint. Next scheduled reachability
+re-check is still due around cycle 118 (10 cycles after cycle 108's last live
+check; this cycle did not live-check, so the counter is unchanged at 5).
