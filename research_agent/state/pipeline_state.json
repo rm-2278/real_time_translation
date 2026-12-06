@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 48,
-  "last_updated": "2026-12-06T00:10:06.085194+00:00",
+  "last_updated": "2026-12-06T12:08:02.310169+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4121,6 +4121,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-06T00:10:06.085170+00:00",
       "note": "cycle 113 REFLECT -> cycle 114 SEARCH_PAPERS: clean pass-through cycle, backlog still 6/6 cap and fully execution-blocked (4 network, 1 human-time/missing-file), zero spend. Fresh literature pass costs nothing and gives next session a natural checkpoint; next live reachability re-check still due ~cycle 118."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-06T12:08:02.310157+00:00",
+      "note": "cycle 114: 1 found-status paper (FiRE, arXiv:2611.30168) to process"
     }
   ]
 }
