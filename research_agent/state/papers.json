@@ -2698,7 +2698,7 @@
       "venue": "ICML 2026 (PMLR 306:33750-33774); arXiv:2611.30168",
       "url": "https://arxiv.org/pdf/2611.30168",
       "source": "websearch",
-      "status": "extracted",
+      "status": "read",
       "extraction_method": "websearch_fallback",
       "extracted_claims": [
         "WebFetch to arxiv.org failed with ENOTFOUND (same EGRESS_BLOCKED class as every other arxiv-host attempt this session) -- fell back to WebSearch per PLAYBOOK.md's documented fallback. Verbatim abstract not recovered; details below come from the ICML 2026 virtual-poster page and the PMLR v306 proceedings listing surfaced in the search results, not a direct arXiv fetch.",
@@ -2708,6 +2708,14 @@
         "The paper explicitly studies LLM-evaluator biases, including POSITION bias (which side of a pair is listed first) and SELF-ENHANCEMENT bias (a judge favoring output from its own model family) -- directly on-topic for this repo's existing h-judge-pairwise-tie-decisive-aware-agreement-metric / h-judge-cross-gemini-model-agreement-check / h-judge-block-order-position-bias line, which has already found and worked around related position-bias and tie-hedging artifacts in its own pairwise-swap judge checks.",
         "Code + benchmark released at github.com/wygao8/FiRE-MT (per search snippet, not independently verified by direct fetch).",
         "No EN-JA evaluation anywhere in the paper -- any relevance to this repo's EN-JA domain is by analogy (methodology), not by the paper's own reported numbers."
+      ],
+      "summary": "FiRE (ICML 2026 / PMLR v306; arXiv:2611.30168) proposes a reference-free, criterion-driven PAIRWISE MT evaluation method: an off-the-shelf LLM judge compares two translations of the same source along three separate criteria (faithfulness, fluency, style consistency) and combines them into one overall pairwise verdict. The authors build a new human-annotated EN->ZH / RU->EN benchmark (6 systems, WMT23 sources) and show FiRE tracks human pairwise preference better than regression-style metrics (COMET-like) and error-analysis metrics. A core secondary contribution is explicitly measuring two LLM-judge failure modes via pair-order swapping: POSITION bias (does the verdict change when the two translations swap slots) and SELF-ENHANCEMENT bias (does a judge favor output from its own model family). No EN-JA pair is in the paper; relevance to this repo is by methodology, not by its reported numbers.",
+      "key_findings": [
+        "Pairwise, criterion-decomposed (faithfulness/fluency/style) LLM judging beats reference-based regression metrics at matching human pairwise preference on their EN<->ZH/RU<->EN benchmark.",
+        "Explicitly quantifies position bias (verdict flip on pair-order swap) and self-enhancement bias (judge favors same-family model output) as distinct, named failure modes, each measured via swap-and-compare designs.",
+        "No English-Japanese evaluation in the paper at all -- any applicability to this repo is methodological analogy only, not borrowed numbers.",
+        "Cross-reference against this repo’s own backlog (grepped experiments/*.json and hypotheses.json result_summary fields, cycle 114 READ_PAPERS): this repo has already run closely analogous checks on both of FiRE’s named bias axes -- h-judge-block-order-position-bias (translation_first vs source_first swap, 34 zero-effect groups: no systematic directional position bias, delta/SE~=0.63, but translation_first is noisier) and h-judge-cross-gemini-model-agreement-check (gemini-3.1-flash-lite vs gemini-3.6-flash, 27 pairs: no self-enhancement-style extra disagreement beyond same-model repeat noise, but a real +6pt systematic leniency offset between the two models). The tie-vs-reversed swap-and-agree refinement in h-judge-pairwise-tie-decisive-aware-agreement-metric (cycle 103) already goes a step past FiRE’s own binary swap-agreement framing by separating hedged ties from genuine content-blind reversals.",
+        "FiRE’s one genuinely not-yet-tried angle for this repo: judging the three criteria (faithfulness/fluency/style) as SEPARATE pairwise sub-verdicts combined into one score, rather than one holistic pairwise call -- distinct from h-judge-rubric-decomposition-schematic-adherence (which decomposed a POINTWISE/absolute score into sub-criteria, not a pairwise comparison, and was inconclusive due to a ceiling effect on converged final-text samples). A pairwise criterion-decomposition replay would need to sample spans with a documented fidelity/style difference (same ceiling-effect lesson as that hypothesis) to be informative."
       ]
     }
   ],
