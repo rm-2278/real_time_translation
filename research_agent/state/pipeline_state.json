@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 48,
-  "last_updated": "2026-12-06T12:08:02.310169+00:00",
+  "last_updated": "2026-12-07T00:08:01.625157+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4127,6 +4127,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-06T12:08:02.310157+00:00",
       "note": "cycle 114: 1 found-status paper (FiRE, arXiv:2611.30168) to process"
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-07T00:08:01.625139+00:00",
+      "note": "cycle 114 EXTRACT_PAPERS done: extracted FiRE (arXiv:2611.30168) claims via WebSearch fallback (arxiv.org ENOTFOUND). status->extracted. Advancing to READ_PAPERS."
     }
   ]
 }
