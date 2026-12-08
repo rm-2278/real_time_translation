@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 48,
-  "last_updated": "2026-12-08T00:07:34.139616+00:00",
+  "last_updated": "2026-12-08T00:07:44.970362+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4145,6 +4145,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-08T00:07:34.139601+00:00",
       "note": "cycle 114 GENERATE_HYPOTHESES: no new hypothesis added -- backlog already at the 6/6 cap (5 queued + 1 proposed/needs_human), all with approval already decided (no null-approval entries). The residual pairwise-criterion-decomposition angle noted during this cycle's READ_PAPERS (FiRE paper) was NOT written up, since the cap is full; deferred to a future cycle once a queued slot frees up. No-op by design per playbook's backlog cap, same reasoning as cycle 113."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-08T00:07:44.970348+00:00",
+      "note": "cycle 114 HUMAN_APPROVAL: nothing unresolved -- all 5 queued hypotheses already have approval set (approved_by_human x3, auto_approved x2), and the 1 proposed/needs_human entry (h-judge-repeat-independent-batches-corrected-design) remains correctly parked in pending_approval.json per the self-approval block precedent -- not retried. Advancing to RUN_EXPERIMENTS."
     }
   ]
 }
