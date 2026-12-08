@@ -2724,8 +2724,16 @@
       "url": "https://arxiv.org/pdf/2610.02612",
       "venue": "arXiv preprint",
       "year": 2026,
-      "status": "found",
-      "source": "websearch_cycle115"
+      "status": "read",
+      "source": "websearch_cycle115",
+      "extraction_method": "websearch_fallback_arxiv_blocked",
+      "summary": "Hoang & Axelrod study when an E2E SimulST model should commit (irrevocably emit) target text from partial speech, for EN->DE/JA/ZH. They define a commit-decision context (audio so far + already-committed text + causal history) and train with multi-turn, append-only decoding so the model learns calibrated commit confidence across partial prefixes, not just full utterances.",
+      "key_findings": [
+        "Multi-turn append-only training cuts commit-calibration error 63-68% overall and 68-80% at early (short) prefixes, vs modest gains from single-turn training.",
+        "Multi-turn decoding is reported stronger specifically at low latency operating points.",
+        "Synthesis/output density creates a non-monotonic quality-latency trade-off (more aggressive commit is not monotonically better).",
+        "No BLEU/AL numeric table surfaced via WebSearch fallback (arxiv.org WebFetch blocked this cycle) -- only the calibration-error percentages and qualitative conclusions above are confirmed; treat absolute translation-quality numbers as unverified until a future cycle can WebFetch the PDF directly."
+      ]
     },
     {
       "id": "confucius4-r2t2-2611-stable-prefix-streaming-asr",
@@ -2733,8 +2741,16 @@
       "url": "https://arxiv.org/pdf/2611.06043",
       "venue": "arXiv preprint",
       "year": 2026,
-      "status": "found",
-      "source": "websearch_cycle115"
+      "status": "read",
+      "source": "websearch_cycle115",
+      "extraction_method": "websearch_fallback_arxiv_blocked",
+      "summary": "NetEase Youdao propose R2T2, a streaming ASR model post-trained (from Qwen3-ASR-1.7B per third-party coverage) to never revise previously emitted text, via a new Longest Stable Prefix (LSP) training label that converts a full-context model into a stable-prefix streaming one without architecture changes.",
+      "key_findings": [
+        "Claims streaming recognition quality close to the full-context (offline) base model while guaranteeing earlier tokens are never revised -- a hard stability guarantee, not just a lower revision rate (contrast with this repo papers.json entries on stable-prefix dynamic lagging / causal-alignment which reduce but do not eliminate revisions).",
+        "Reports low emission lag alongside the stability guarantee; gains reported to extend beyond the languages used in LSP post-training.",
+        "Third-party coverage (not the abstract itself) cites 2.13% WER on LibriSpeech test-clean at 160ms latency -- unverified vendor/model-card figure, flagged as such, not from the paper abstract directly.",
+        "Directly relevant to this repo own flicker/stability problem on the ASR side (upstream of the LLM translation step) -- a genuinely new angle vs. existing papers.json entries, which are mostly about MT-side stability (flicker metric, masking, revision-controllable decoding) rather than the ASR transcript itself never being revised."
+      ]
     },
     {
       "id": "lengthbias2510-qe-llmjudge-overprediction",
@@ -2742,8 +2758,16 @@
       "url": "https://arxiv.org/html/2510.22028v3",
       "venue": "arXiv preprint",
       "year": 2026,
-      "status": "found",
-      "source": "websearch_cycle115"
+      "status": "read",
+      "source": "websearch_cycle115",
+      "extraction_method": "websearch_fallback_arxiv_blocked",
+      "summary": "Penalizing Length: Uncovering Systematic Bias in Quality Estimation Metrics audits both regression-based and LLM-as-a-judge QE metrics across 10 language pairs and finds two distinct length biases: QE scores over-predict errors as translation length grows (even for error-free long translations), and judges prefer shorter candidate translations of the same source when given multiple candidates to compare. Authors attribute it to skewed length distributions in training supervision and test length normalization as a partial fix.",
+      "key_findings": [
+        "Error over-prediction grows with translation length even when the long translation is actually error-free -- a direct confound for any hypothesis using this repo own fidelity judge() scores against long output spans.",
+        "Separately, judges prefer shorter candidates in pairwise/multi-candidate comparisons of the same source -- relevant to this repo existing pairwise-judge-agreement hypothesis line (h-judge-pairwise-tie-decisive-aware-agreement-metric and related), since EN->JA translations vary noticeably in length across conditions (e.g. budget/compression prompting).",
+        "Proposed mitigation (length normalization during training) is not applicable to this repo use of an off-the-shelf Gemini judge via prompting, not a trained QE model -- but the finding itself motivates a retroactive, $0 check: does this repo own judge() show a length-vs-score correlation across already-recorded experiment JSONs, independent of any training fix.",
+        "A never-cited-paper candidate for a future GENERATE_HYPOTHESES pass once a backlog slot frees: a retroactive length-vs-fidelity-score correlation check over existing experiments/*.json would be a $0, pure-analysis hypothesis, fitting the backlog stated preference for zero-live-API-access angles."
+      ]
     }
   ],
   "_websearch_note_cycle107": "SEARCH_PAPERS cycle 107 (2026-11-30, scheduled run): ran 3 WebSearch queries on fresh angles (cascade-vs-e2e update, EN-JA disfluency repair via LLM prompting, context-window-retention follow-up to InfiniSST) rather than another judge-pairwise-noise variant, since the judge-reliability thread already got 2 new papers last cycle (rogan2026/fiedler2026) and the backlog is capped at 6/6 anyway. 1 genuinely new stub added: kumar2026-mind-the-pause-disfluency-aware-objective-tuning (see its own _found_note_cycle107 for the full reasoning and the 2 candidates deliberately NOT stubbed). All other candidates confirmed as pre-existing duplicates by URL/arXiv id, not just title, per the cycle-82 lesson. Advancing to EXTRACT_PAPERS for this 1 new stub.",

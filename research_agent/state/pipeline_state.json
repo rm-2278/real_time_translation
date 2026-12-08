@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 49,
-  "last_updated": "2026-12-08T12:07:32.698616+00:00",
+  "last_updated": "2026-12-08T12:09:14.489161+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4181,6 +4181,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-08T12:07:32.698595+00:00",
       "note": "cycle 115 SEARCH_PAPERS: 3 new URL-confirmed-unique paper stubs added (stable-prefix streaming ASR, append-only commit policy for E2E SimulST, QE/LLM-judge length-bias audit); backlog still 6/6 so no hypothesis push yet"
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-08T12:09:14.489147+00:00",
+      "note": "cycle 115 EXTRACT_PAPERS: pulled abstract-level claims for all 3 new stubs via WebSearch fallback (arxiv.org WebFetch EGRESS_BLOCKED this session, same as prior cycles) -- status extracted"
     }
   ]
 }
