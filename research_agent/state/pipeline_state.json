@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 49,
-  "last_updated": "2026-12-08T00:09:54.609696+00:00",
+  "last_updated": "2026-12-08T12:07:32.698616+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4175,6 +4175,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-08T00:09:54.609681+00:00",
       "note": "cycle 114 REFLECT -> cycle 115 SEARCH_PAPERS: clean pass-through cycle, backlog still 6/6 cap and fully execution-blocked (4 network, 1 human-time/missing-file), zero spend. Fresh literature pass costs nothing and gives next session a natural checkpoint; next live reachability re-check still due ~cycle 118 (counter now at 6 cycles since cycle 108)."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-08T12:07:32.698595+00:00",
+      "note": "cycle 115 SEARCH_PAPERS: 3 new URL-confirmed-unique paper stubs added (stable-prefix streaming ASR, append-only commit policy for E2E SimulST, QE/LLM-judge length-bias audit); backlog still 6/6 so no hypothesis push yet"
     }
   ]
 }
