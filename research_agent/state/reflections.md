@@ -7560,3 +7560,69 @@ fresh literature pass costs nothing, doesn't need Deepgram/OpenAI access, and
 gives the next session a natural checkpoint. Next scheduled reachability
 re-check is still due around cycle 118 (10 cycles after cycle 108's last live
 check; this cycle did not live-check, so the counter is unchanged at 5).
+
+## Cycle 114 (2026-12-08)
+
+**What worked / what didn't:** A clean, fast, no-op-heavy cycle, same shape
+as cycles 109-113. GENERATE_HYPOTHESES correctly stayed a no-op: the FiRE
+paper read last cycle (READ_PAPERS) turned out to be mostly redundant with
+already-grounded hypotheses (h-judge-block-order-position-bias,
+h-judge-cross-gemini-model-agreement-check), and the backlog is still
+pinned at the 6/6 cap anyway, so even a genuinely novel angle (the
+pairwise-criterion-decomposition idea noted this cycle) correctly waited
+rather than being written up into an already-full backlog. HUMAN_APPROVAL
+was a pure pass-through (nothing unresolved). RUN_EXPERIMENTS correctly
+applied the reduced-cadence rule: last live check was cycle 108, this cycle
+is 6 cycles later, still under the 10-cycle tripwire (due ~118), so no fresh
+probe was run and the cached blocked results were reused with a dated
+re-note appended to each of the 5 affected hypotheses individually (not just
+a single shared sentence) -- this is the first cycle naming cycle 114 that
+also explicitly recorded "6 cycles since last check" per hypothesis, which
+keeps the tripwire countdown auditable from any single hypothesis's own
+blocked_reason field without needing to cross-reference pipeline_state.json.
+ANALYZE_RESULTS/WRITE_REPORT were straightforward pass-throughs.
+
+**Backlog calibration:** Unchanged from cycles 105-113: well-calibrated on
+content (6/6, all previously vetted), still entirely blocked on execution
+(4 network, 1 human-time/missing-file). No new groundable angle was added
+this cycle even though one was identified (pairwise-criterion-decomposition
+from FiRE) -- correctly deferred rather than exceeding the cap. Once a slot
+frees up (most likely when h-judge-repeat-independent-batches-corrected-
+design finally gets a human approval signal, or when any queued entry
+finishes testing after the Deepgram/OpenAI block clears), that angle is the
+natural next GENERATE_HYPOTHESES candidate -- worth a quick note for
+whichever future session has an open slot, so it isn't re-discovered from
+scratch.
+
+**Budget policy:** No change proposed. $0 spent this cycle (logged via
+`log-cost 0.0`). Same as every recent cycle, policy isn't the bottleneck;
+execution access still is. This is now 10 consecutive cycles (105-114) with
+essentially the same story: approval-complete, cost-cheap backlog,
+structurally un-runnable in this sandbox. Still not recommending a cap
+change -- widening it would not help since the blocker is network/human-time
+access, not a shortage of approved ideas.
+
+**Should this playbook itself change?** No edit this cycle. The
+reduced-cadence rule, the self-approval-block handling, and the
+per-hypothesis dated re-note pattern all worked exactly as documented, with
+no new edge case encountered. One minor process observation worth keeping
+in mind (not yet worth a playbook edit, since it hasn't caused an actual
+mistake): the per-hypothesis blocked_reason fields are growing very long
+(multiple KB of cumulative history per entry after ~10+ re-notes). If a
+future cycle hits a JSON-editing or context-budget problem specifically
+attributable to this growth, consider proposing (to the human, via a report,
+per the standing rule against silently changing policy) a periodic
+truncation/archival scheme for the oldest re-notes in a hypothesis's
+blocked_reason once it has been reconfirmed blocked 10+ times with no
+state change. Not acting on this now since it is speculative, not an
+observed problem.
+
+**Next state:** Backlog is still full (6/6) and still entirely execution-
+blocked for 4 of 5 queued entries (the 5th is blocked on human time/file,
+not network). Advancing to `GENERATE_HYPOTHESES` would again be a pure
+no-op. Advancing to `SEARCH_PAPERS` instead, same reasoning as cycles
+105-113: a fresh literature pass costs nothing, doesn't need Deepgram/
+OpenAI access, and gives the next session a natural checkpoint. Next
+scheduled reachability re-check is still due around cycle 118 (10 cycles
+after cycle 108's last live check; this cycle did not live-check, so the
+counter is now at 6).
