@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 48,
-  "last_updated": "2026-12-07T12:08:08.127903+00:00",
+  "last_updated": "2026-12-08T00:07:34.139616+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4139,6 +4139,12 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2026-12-07T12:08:08.127880+00:00",
       "note": "cycle 114 READ_PAPERS done: wrote FiRE's summary/key_findings, status->read. Cross-referenced against experiments/*.json and hypotheses.json result_summary fields: position-bias and self-enhancement-bias are already covered by h-judge-block-order-position-bias and h-judge-cross-gemini-model-agreement-check; the tie-vs-reversed swap-and-agree refinement already exceeds FiRE's own framing. One residual angle noted (pairwise criterion-decomposition, distinct from existing pointwise rubric-decomposition hypothesis) for a future cycle, subject to backlog cap. Advancing to GENERATE_HYPOTHESES."
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-08T00:07:34.139601+00:00",
+      "note": "cycle 114 GENERATE_HYPOTHESES: no new hypothesis added -- backlog already at the 6/6 cap (5 queued + 1 proposed/needs_human), all with approval already decided (no null-approval entries). The residual pairwise-criterion-decomposition angle noted during this cycle's READ_PAPERS (FiRE paper) was NOT written up, since the cap is full; deferred to a future cycle once a queued slot frees up. No-op by design per playbook's backlog cap, same reasoning as cycle 113."
     }
   ]
 }
