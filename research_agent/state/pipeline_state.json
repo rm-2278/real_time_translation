@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 49,
-  "last_updated": "2026-12-08T12:09:14.489161+00:00",
+  "last_updated": "2026-12-08T12:10:05.222543+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4187,6 +4187,18 @@
       "to": "READ_PAPERS",
       "at": "2026-12-08T12:09:14.489147+00:00",
       "note": "cycle 115 EXTRACT_PAPERS: pulled abstract-level claims for all 3 new stubs via WebSearch fallback (arxiv.org WebFetch EGRESS_BLOCKED this session, same as prior cycles) -- status extracted"
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-08T12:09:59.106991+00:00",
+      "note": "cycle 115: backlog already at cap (6/6 queued+proposed, confirmed by literal count); no new hypothesis written this cycle. lengthbias2510 angle noted as the next candidate once a slot frees"
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-08T12:10:05.222528+00:00",
+      "note": "cycle 115 GENERATE_HYPOTHESES: no-op, backlog at 6/6 cap (5 queued + 1 proposed/needs_human), new lengthbias2510 angle deferred per playbook"
     }
   ]
 }
