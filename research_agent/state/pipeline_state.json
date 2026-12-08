@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "REFLECT",
-  "cycle": 49,
-  "last_updated": "2026-12-08T12:11:37.553895+00:00",
+  "current_state": "SEARCH_PAPERS",
+  "cycle": 50,
+  "last_updated": "2026-12-08T12:12:12.246168+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4223,6 +4223,12 @@
       "to": "REFLECT",
       "at": "2026-12-08T12:11:37.553881+00:00",
       "note": "cycle 115 WRITE_REPORT: Japanese report written (20261208_cycle115_report.md) covering 3 new paper stubs, GENERATE_HYPOTHESES no-op, RUN_EXPERIMENTS reduced-cadence reuse"
+    },
+    {
+      "from": "REFLECT",
+      "to": "SEARCH_PAPERS",
+      "at": "2026-12-08T12:12:12.246149+00:00",
+      "note": "cycle 115 REFLECT: backlog still 6/6 full, still execution-blocked (4 network, 1 human-time/file); advancing to SEARCH_PAPERS for cycle 116 since it costs nothing and GENERATE_HYPOTHESES would be a no-op"
     }
   ]
 }

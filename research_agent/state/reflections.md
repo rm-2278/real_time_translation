@@ -7626,3 +7626,52 @@ OpenAI access, and gives the next session a natural checkpoint. Next
 scheduled reachability re-check is still due around cycle 118 (10 cycles
 after cycle 108's last live check; this cycle did not live-check, so the
 counter is now at 6).
+
+## Cycle 115 (2026-12-08, scheduled session)
+
+1. **What worked / didn't:** A full SEARCH_PAPERS -> ... -> REFLECT pass
+   completed in one session, same shape as recent cycles. SEARCH_PAPERS
+   found 3 genuinely new, URL-confirmed-unique papers this time (checked
+   every candidate's arXiv id against every existing `papers[].url` via
+   grep, not just title match, per the cycle-82 lesson -- none were
+   near-misses this time, a clean pass). EXTRACT_PAPERS/READ_PAPERS used
+   the WebSearch fallback again (arxiv.org WebFetch still EGRESS_BLOCKED,
+   unchanged from every prior cycle that's checked it) and got usable
+   abstract-level claims for 2 of 3 papers; the third
+   (`commit-partial-speech2610-end2end-simulst`) only yielded qualitative
+   claims and calibration-error percentages, no BLEU/AL table -- flagged
+   plainly in its `key_findings` as unverified rather than guessed at.
+2. **Backlog calibration:** Still well-calibrated on content, still fully
+   blocked on execution (unchanged from cycles 105-114). Correctly did NOT
+   write up `lengthbias2510-qe-llmjudge-overprediction` into a new
+   hypothesis despite it being a clean, genuinely novel, $0/retroactive
+   angle (confirmed via grep against `experiments/results.csv` and
+   `experiments/*.json` filenames plus `git log --oneline -- experiments/
+   src/` -- no existing analysis tests judge-score-vs-translation-length
+   correlation) -- the backlog cap rule correctly took priority over
+   "this is cheap and novel, why not add it now". Worth flagging explicitly
+   for whichever future session gets a backlog slot: `lengthbias2510` is
+   the next natural GENERATE_HYPOTHESES candidate, ahead of re-deriving a
+   fresh angle from scratch, since this cycle's read-through already did
+   the cross-reference work.
+3. **Budget policy:** No change proposed. $0 spent this cycle. Same story
+   as the last 10 cycles -- not the bottleneck.
+4. **Should this playbook itself change?** No edit this cycle. One thing
+   worth naming for a future reflection, not acted on now since it's still
+   speculative: this is the second new paper in a row
+   (`confucius4-r2t2-2611-stable-prefix-streaming-asr`, following
+   `fire2026` last cycle) whose single most relevant angle is on the ASR
+   side of the pipeline (upstream of translation) rather than the MT/judge
+   side this backlog has been dominated by for ~20+ cycles. If a backlog
+   slot frees before the Deepgram-WS block itself clears, it may be worth
+   deliberately pivoting GENERATE_HYPOTHESES toward an ASR-stability angle
+   over yet another judge-reliability variant, purely for backlog
+   diversity -- not a playbook rule change, just a note to self.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `GENERATE_HYPOTHESES` would again
+be a pure no-op this cycle. Advancing to `SEARCH_PAPERS` instead, same
+reasoning as cycles 105-114: costs nothing, doesn't need Deepgram/OpenAI
+access. Next scheduled reachability re-check is still due around cycle 118
+(10 cycles after cycle 108's last live check; this cycle did not live-check,
+so the counter is now at 7).
