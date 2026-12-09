@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 50,
-  "last_updated": "2026-12-09T00:08:32.357061+00:00",
+  "last_updated": "2026-12-09T00:09:21.579796+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4235,6 +4235,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-09T00:08:32.357039+00:00",
       "note": "cycle 116 SEARCH_PAPERS complete: 5 WebSearch passes, 1 genuinely new stub added (dibjudge2603-translationese-preference-bias), rest confirmed dupes via URL check"
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-09T00:09:21.579776+00:00",
+      "note": "cycle 116 EXTRACT_PAPERS: dibjudge2603 extracted via WebSearch fallback, arxiv.org EGRESS_BLOCKED confirmed again"
     }
   ]
 }
