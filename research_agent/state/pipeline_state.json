@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 51,
-  "last_updated": "2026-12-09T12:08:35.281963+00:00",
+  "last_updated": "2026-12-09T12:09:47.510646+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4313,6 +4313,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-12-09T12:08:35.281940+00:00",
       "note": "cycle 117 HUMAN_APPROVAL: all 5 queued hypotheses already have approval set (auto_approved/approved_by_human) from prior cycles; the 1 proposed entry (needs_human) was already escalated to pending_approval.json in cycle ~56-60 and remains terminal per WAITING_APPROVAL precedent. Nothing new to process. At least one queued hypothesis has approval != needs_human, so advancing to RUN_EXPERIMENTS."
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-12-09T12:09:47.510623+00:00",
+      "note": "cycle 117 RUN_EXPERIMENTS: no new experiment run (all 5 queued hypotheses blocked, see result_summary/blocked_reason re-notes). Nothing to analyze, pass-through per playbook's documented RUN_EXPERIMENTS->ANALYZE_RESULTS->WRITE_REPORT path (direct RUN_EXPERIMENTS->WRITE_REPORT is illegal)."
     }
   ]
 }
