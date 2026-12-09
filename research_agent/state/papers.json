@@ -2771,13 +2771,14 @@
     },
     {
       "id": "dibjudge2603-translationese-preference-bias",
-      "title": "Translationese preference bias in LLM-as-a-judge MT evaluation (DIBJudge)",
+      "title": "Mitigating Translationese Bias in Multilingual LLM-as-a-Judge via Disentangled Information Bottleneck (DIBJudge)",
       "url": "https://arxiv.org/html/2603.10351",
-      "venue": "arXiv preprint",
+      "venue": "ICML 2026",
       "year": 2026,
-      "status": "found",
+      "status": "extracted",
       "source": "websearch_cycle116",
-      "summary_snippet": "WebSearch snippet only so far (not yet extracted): describes a bias where LLM judges favor machine-translated ('translationese') candidate text over a human-authored reference even when the MT candidate is semantically flawed, and proposes a mitigation method (DIBJudge) that the search summary says substantially reduces this bias. Potentially relevant to this repo's existing translation_fidelity_judge.judge() thread (same family as lengthbias2510, vardasbi2025, xu2026 already in this backlog) -- needs EXTRACT_PAPERS pass to confirm the actual claims before use."
+      "extraction_method": "websearch_fallback_arxiv_blocked",
+      "extracted_claims": "Judges (multilingual LLM-as-a-judge reward/preference models) systematically prefer machine-translated ('translationese') candidate text over a human-authored reference in a pairwise BELEBELE-derived setup (human response vs. back-translated machine variant of the same response), and the bias is especially pronounced for low-resource languages. Authors attribute it to two spurious correlations: (i) latent manifold alignment with English, (ii) cross-lingual predictability of the MT-like variant. Proposed fix DIBJudge is a disentangled-information-bottleneck training method that isolates these spurious signals into a separate 'bias branch' and penalizes mutual dependence between that branch and the judgment-relevant representation -- i.e. it requires fine-tuning the judge model itself, not a prompting-only intervention. Reports gains on M-RewardBench and MM-Eval multilingual reward-modeling benchmarks plus reduced bias on their own dedicated translationese-bias test suite; exact numeric deltas not found via WebSearch snippets (would need the full paper, which WebFetch cannot reach -- arxiv.org EGRESS_BLOCKED, confirmed again this cycle, unchanged since every prior check)."
     }
   ],
   "_websearch_note_cycle107": "SEARCH_PAPERS cycle 107 (2026-11-30, scheduled run): ran 3 WebSearch queries on fresh angles (cascade-vs-e2e update, EN-JA disfluency repair via LLM prompting, context-window-retention follow-up to InfiniSST) rather than another judge-pairwise-noise variant, since the judge-reliability thread already got 2 new papers last cycle (rogan2026/fiedler2026) and the backlog is capped at 6/6 anyway. 1 genuinely new stub added: kumar2026-mind-the-pause-disfluency-aware-objective-tuning (see its own _found_note_cycle107 for the full reasoning and the 2 candidates deliberately NOT stubbed). All other candidates confirmed as pre-existing duplicates by URL/arXiv id, not just title, per the cycle-82 lesson. Advancing to EXTRACT_PAPERS for this 1 new stub.",
