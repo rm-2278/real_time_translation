@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 51,
-  "last_updated": "2026-12-09T00:13:08.487742+00:00",
+  "last_updated": "2026-12-09T12:07:55.879460+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4283,6 +4283,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-09T00:13:08.487723+00:00",
       "note": "cycle 116 REFLECT: backlog still 6/6 full, still execution-blocked (4 network, 1 human-time/file); advancing to SEARCH_PAPERS for cycle 117 since it costs nothing and GENERATE_HYPOTHESES would be a no-op"
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-09T12:07:55.879433+00:00",
+      "note": "cycle 117 SEARCH_PAPERS complete: 5 WebSearch passes, 0 new papers (all candidates matched existing papers[].url entries). Nothing to extract this cycle."
     }
   ]
 }
