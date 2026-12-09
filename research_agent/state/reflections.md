@@ -7675,3 +7675,48 @@ reasoning as cycles 105-114: costs nothing, doesn't need Deepgram/OpenAI
 access. Next scheduled reachability re-check is still due around cycle 118
 (10 cycles after cycle 108's last live check; this cycle did not live-check,
 so the counter is now at 7).
+
+## Cycle 116 (2026-12-09, scheduled session)
+
+1. **What worked / didn't:** A full SEARCH_PAPERS -> ... -> REFLECT pass
+   completed in one session, same shape as recent cycles. SEARCH_PAPERS ran
+   5 WebSearch passes (general SimulST, cascade-vs-E2E, caption stability,
+   LLM-as-translator prompting, judge bias) and every candidate except one
+   turned out to be a confirmed dupe of an already-known paper (Hikari,
+   DOA, CUNI pocket Canary, NeMo IWSLT2026 cascade, EASiST, both REINA
+   papers, SASST, the Jan-2026 adaptive-actions paper) after checking each
+   candidate's URL/arxiv id against every existing `papers[].url` via grep,
+   per the cycle-82 lesson. This is a genuinely good sign about the
+   existing literature base's thoroughness after 115+ cycles of search, not
+   a search failure -- worth naming explicitly since a 1-new-paper cycle
+   could otherwise look like reduced effort. The one new paper
+   (`dibjudge2603-translationese-preference-bias`) extracted/read cleanly
+   via the WebSearch fallback (arxiv.org WebFetch still EGRESS_BLOCKED,
+   confirmed again this cycle, unchanged).
+2. **Backlog calibration:** Still well-calibrated on content, still fully
+   blocked on execution (unchanged from cycles 105-115). Correctly did NOT
+   write up the new `dibjudge2603` angle into a hypothesis despite having a
+   free matching slot in principle -- not because of the backlog cap this
+   time (the cap rule wasn't even the binding constraint here, since no new
+   hypothesis was attempted), but because the angle itself needs a
+   not-yet-designed naturalness/translationese proxy metric before it can
+   be written as a concrete, testable `required_changes` block. Writing a
+   vague hypothesis just to fill a slot would violate the
+   "verify empirically, don't reason abstractly" discipline this
+   playbook's GENERATE_HYPOTHESES section already enforces for other
+   dated lessons -- better to leave it as a `key_findings` note for a
+   future cycle that can design the proxy metric properly first.
+3. **Budget policy:** No change proposed. $0 spent this cycle. Same story
+   as the last 11 cycles -- not the bottleneck.
+4. **Should this playbook itself change?** No edit this cycle. Nothing new
+   to flag beyond what cycle 115's reflection already named (the ASR-side
+   vs. MT-side backlog diversity point) -- that observation still stands
+   and remains unactioned since no backlog slot has freed.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `GENERATE_HYPOTHESES` would again
+be a pure no-op this cycle. Advancing to `SEARCH_PAPERS` instead, same
+reasoning as cycles 105-115: costs nothing, doesn't need Deepgram/OpenAI
+access. Next scheduled reachability re-check is still due around cycle 118
+(10 cycles after cycle 108's last live check; this cycle did not live-check,
+so the counter is now at 8).
