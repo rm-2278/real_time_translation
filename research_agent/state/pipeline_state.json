@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 51,
-  "last_updated": "2026-12-09T12:08:12.592637+00:00",
+  "last_updated": "2026-12-09T12:08:25.390947+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4301,6 +4301,12 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2026-12-09T12:08:12.592615+00:00",
       "note": "cycle 117 READ_PAPERS: 0 papers with status=extracted, nothing to read. Pass-through."
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-09T12:08:25.390930+00:00",
+      "note": "cycle 117 GENERATE_HYPOTHESES: no new hypothesis written. Backlog already at cap (6: 5 queued + 1 proposed/needs_human already escalated in pending_approval.json). No proposed-with-null-approval entries found. Pass-through."
     }
   ]
 }
