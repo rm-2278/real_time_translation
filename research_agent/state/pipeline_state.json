@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 51,
-  "last_updated": "2026-12-09T12:08:25.390947+00:00",
+  "last_updated": "2026-12-09T12:08:35.281963+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4307,6 +4307,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-09T12:08:25.390930+00:00",
       "note": "cycle 117 GENERATE_HYPOTHESES: no new hypothesis written. Backlog already at cap (6: 5 queued + 1 proposed/needs_human already escalated in pending_approval.json). No proposed-with-null-approval entries found. Pass-through."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-09T12:08:35.281940+00:00",
+      "note": "cycle 117 HUMAN_APPROVAL: all 5 queued hypotheses already have approval set (auto_approved/approved_by_human) from prior cycles; the 1 proposed entry (needs_human) was already escalated to pending_approval.json in cycle ~56-60 and remains terminal per WAITING_APPROVAL precedent. Nothing new to process. At least one queued hypothesis has approval != needs_human, so advancing to RUN_EXPERIMENTS."
     }
   ]
 }
