@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 50,
-  "last_updated": "2026-12-08T12:12:12.246168+00:00",
+  "last_updated": "2026-12-09T00:08:32.357061+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4229,6 +4229,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-08T12:12:12.246149+00:00",
       "note": "cycle 115 REFLECT: backlog still 6/6 full, still execution-blocked (4 network, 1 human-time/file); advancing to SEARCH_PAPERS for cycle 116 since it costs nothing and GENERATE_HYPOTHESES would be a no-op"
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-09T00:08:32.357039+00:00",
+      "note": "cycle 116 SEARCH_PAPERS complete: 5 WebSearch passes, 1 genuinely new stub added (dibjudge2603-translationese-preference-bias), rest confirmed dupes via URL check"
     }
   ]
 }
