@@ -7720,3 +7720,50 @@ reasoning as cycles 105-115: costs nothing, doesn't need Deepgram/OpenAI
 access. Next scheduled reachability re-check is still due around cycle 118
 (10 cycles after cycle 108's last live check; this cycle did not live-check,
 so the counter is now at 8).
+
+## Cycle 117 (2026-12-09, scheduled session)
+
+1. **What worked / didn't:** Full `SEARCH_PAPERS` -> ... -> `REFLECT` pass
+   completed in one session, same shape as recent cycles. This session
+   started detached at `main` HEAD (`14eb4f7`) with no `research_agent/`
+   directory visible at all -- per PLAYBOOK.md's own Step 0 note, the
+   pipeline lives on `feat/rm2278/async-containers`, not `main`, so the
+   first real action was `git fetch`/`git checkout` to that branch before
+   anything else was possible. Worth flagging as a reminder that a fresh
+   scheduled container's default checkout is not a safe assumption to make
+   silently -- `git branch -a`/`git log --oneline` must be checked first,
+   exactly as the playbook already says, and this cycle did that correctly
+   before touching any state file. `SEARCH_PAPERS` ran 5 WebSearch passes
+   (cascade-vs-e2e 2026, streaming-MT stability/flicker 2026, LLM-as-
+   simultaneous-MT prompting 2026, Deepgram/vendor ASR streaming latency
+   2026, EN-JA live-subtitle/SI research 2026) and EVERY candidate matched
+   an existing `papers[].url` exactly (checked by direct grep, not title
+   comparison) -- zero new papers, a second consecutive 0/low-yield cycle
+   after cycle 116's single new paper. Logged plainly in
+   `_websearch_note_cycle117` rather than papering over it; this is a good
+   sign about the 123-paper base's thoroughness on these specific gap
+   angles, not reduced search effort (same framing cycle 116 used for its
+   own 1-new-paper result).
+2. **Backlog calibration:** Unchanged from cycles 105-116 -- well-
+   calibrated on content, fully blocked on execution. `EXTRACT_PAPERS`/
+   `READ_PAPERS`/`GENERATE_HYPOTHESES` were all legitimate no-op pass-
+   throughs this cycle (0 found-status papers, 0 extracted-status papers,
+   backlog already at the 6-item cap with no unprocessed `proposed`+null-
+   approval entries). Nothing to recalibrate.
+3. **Budget policy:** No change proposed. $0 spent this cycle, same as
+   every cycle since the backlog became fully network-blocked.
+4. **Should this playbook itself change?** No edit this cycle. The
+   environment-detection step at Step 0 (checking which branch actually
+   holds `research_agent/`) worked exactly as documented and did not need
+   clarification -- this cycle is evidence the existing instruction is
+   sufficient, not a case needing a playbook fix.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `GENERATE_HYPOTHESES` would again
+be a pure no-op this cycle (no new paper this cycle to ground a fresh
+hypothesis in anyway). Advancing to `SEARCH_PAPERS` instead, same reasoning
+as cycles 105-116: costs nothing, doesn't need Deepgram/OpenAI access. Next
+scheduled reachability re-check is still due around cycle 118 (10 cycles
+after cycle 108's last live check; this cycle did not live-check, so the
+counter is now at 9 -- the very next cycle should do a fresh live probe
+per the tripwire).
