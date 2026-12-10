@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 52,
-  "last_updated": "2026-12-09T12:11:10.947069+00:00",
+  "last_updated": "2026-12-10T00:08:45.508644+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4337,6 +4337,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-09T12:11:10.947048+00:00",
       "note": "cycle 117 REFLECT: backlog full (6/6), all 5 queued still blocked (4 network reduced-cadence reuse, 1 human-time/file). Advancing to SEARCH_PAPERS (cycle 118) -- free, no network dependency; reachability tripwire due next cycle (9 cycles since cycle 108's last live check)."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-10T00:08:45.508631+00:00",
+      "note": "cycle 118 SEARCH_PAPERS: 3 WebSearch passes, 3 new paper stubs added (hibiki-zero S2S, FACET-WMT26 judge, DiscoX/Metric-S judge). See _websearch_note_cycle118 in papers.json for full detail."
     }
   ]
 }
