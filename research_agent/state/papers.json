@@ -2796,23 +2796,25 @@
       "venue": "arXiv:2602.11072 / ICML 2026",
       "url": "https://arxiv.org/abs/2602.11072",
       "source": "websearch",
-      "status": "found",
+      "status": "extracted",
       "summary": "",
       "key_findings": [],
-      "relevant_to": []
+      "relevant_to": [],
+      "extraction_method_cycle118": "arxiv.org WebFetch returned ENOTFOUND (EGRESS_BLOCKED, same block as every prior cycle per PLAYBOOK.md's EXTRACT_PAPERS note) -- fell back to WebSearch with an exact-title query, which surfaced the ICML/ar5iv listing pages plus a concrete abstract-level summary (not primary PDF/HTML text). Extracted claims: system named Hibiki-Zero (Labiausse, Fabre, Esteve, Defossez, Zeghidour); avoids word-level aligned data by first training on sentence-level aligned data (high latency), then applying GRPO (RL) to cut latency while preserving quality; reports SOTA accuracy/latency/voice-transfer/naturalness on 5 X-to-English tasks (FR/ES/PT/DE/+1 -> EN, not EN-JA); claims adaptable to a new input language with <1000h of speech; self-hosted ~3B model + weights/code/benchmark released, no API-based deployment path. Sources disagree on eval benchmark size (45h arXiv/paper vs 15h ICML poster listing) -- treat as unresolved, not load-bearing for any hypothesis."
     },
     {
       "id": "kim2026-facet-wmt26-eval-task",
       "title": "FACET at WMT 2026 Automated Translation Quality Evaluation Task",
       "authors": "Kim, Park, Kim",
       "year": 2026,
-      "venue": "arXiv:2610.00096 / WMT 2026",
+      "venue": "arXiv:2610.00096 / WMT 2026 (ACL Anthology 2026.wmt-main.100, pp. 1667-1677)",
       "url": "https://arxiv.org/abs/2610.00096",
       "source": "websearch",
-      "status": "found",
+      "status": "extracted",
       "summary": "",
       "key_findings": [],
-      "relevant_to": []
+      "relevant_to": [],
+      "extraction_method_cycle118": "arxiv.org WebFetch returned ENOTFOUND (EGRESS_BLOCKED) -- fell back to WebSearch, which surfaced the ACL Anthology abstract and a papers.cool arXiv mirror summary (abstract-level, not primary PDF text). Extracted claims: reference-free MT quality evaluation; decomposes judging into 3 passes -- Fluency, Accuracy, Consistency -- each pass given only the context its error type needs; one fixed LLM model prompted 3 times (no trained components), merged error spans produce the final score; FACET-C variant omits the Consistency pass; reported system-level ranking puts post-edited human translation first; the Consistency pass changes ~1/10 of segment-level scores while leaving overall ranking nearly unchanged. No EN-JA-specific numbers surfaced. Directly on-topic for this repo's active reference-free/decomposed-judge-methodology thread (same family as the already-tested h-judge-rubric-decomposition-* / h-judge-holistic-vs-decomposed-* lines) -- a 3-pass fluency/accuracy/consistency split is a concretely different decomposition axis than what this repo has tested so far."
     },
     {
       "id": "zhao2026-discox-metric-s-discourse-eval",
@@ -2822,10 +2824,11 @@
       "venue": "arXiv:2511.10984 / ICLR 2026",
       "url": "https://arxiv.org/abs/2511.10984",
       "source": "websearch",
-      "status": "found",
+      "status": "extracted",
       "summary": "",
       "key_findings": [],
-      "relevant_to": []
+      "relevant_to": [],
+      "extraction_method_cycle118": "arxiv.org WebFetch returned ENOTFOUND (EGRESS_BLOCKED) -- fell back to WebSearch, which surfaced the ICLR proceedings page, arXiv listing, and HuggingFace dataset card (abstract-level, not primary PDF text). Extracted claims: argues segment-level accuracy/fluency metrics miss coherence/terminology demands of expert-domain translation; introduces DiscoX, a discourse-level ZH-EN (both directions) benchmark, 200 items, ~1.7k chars/passage avg, cc-by-4.0; companion reference-free metric Metric-S gives fine-grained accuracy/fluency/appropriateness scoring; reports even the most advanced LLMs still trail human experts on these discourse-level/expert-domain tasks (no single headline correlation number surfaced in search results, despite a different websearch-reported 70.3% vs 34.7%-vs-XCOMET-QE figure attributed to this paper in the cycle-118 SEARCH_PAPERS note -- that figure could NOT be re-confirmed from this cycle's actual sources and should be treated as unverified, not quoted as fact, until a session with working arxiv.org/HTML access checks the primary text). ZH-EN only, not EN-JA, but same reference-free-decomposed-judge family as FACET above -- relevant to this repo's judge-methodology thread as a second discourse/coherence-focused decomposition angle, distinct from FACET's fluency/accuracy/consistency split."
     }
   ],
   "_websearch_note_cycle107": "SEARCH_PAPERS cycle 107 (2026-11-30, scheduled run): ran 3 WebSearch queries on fresh angles (cascade-vs-e2e update, EN-JA disfluency repair via LLM prompting, context-window-retention follow-up to InfiniSST) rather than another judge-pairwise-noise variant, since the judge-reliability thread already got 2 new papers last cycle (rogan2026/fiedler2026) and the backlog is capped at 6/6 anyway. 1 genuinely new stub added: kumar2026-mind-the-pause-disfluency-aware-objective-tuning (see its own _found_note_cycle107 for the full reasoning and the 2 candidates deliberately NOT stubbed). All other candidates confirmed as pre-existing duplicates by URL/arXiv id, not just title, per the cycle-82 lesson. Advancing to EXTRACT_PAPERS for this 1 new stub.",
