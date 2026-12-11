@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 53,
-  "last_updated": "2026-12-11T00:12:48.683589+00:00",
+  "last_updated": "2026-12-11T12:08:04.694759+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4391,6 +4391,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-11T00:12:48.683564+00:00",
       "note": "cycle 118 -> 119: backlog still full (6/6), still blocked the same way (4 network, 1 human-time/file). FACET's separate-call decomposition angle found but not addable without exceeding cap. Advancing to SEARCH_PAPERS, same reasoning as cycles 105-117."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-11T12:08:04.694739+00:00",
+      "note": "cycle 119: 1 new paper stub found (ORBIT/Beyond Prompts, arXiv:2610.33741)"
     }
   ]
 }
