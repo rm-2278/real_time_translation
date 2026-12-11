@@ -7767,3 +7767,80 @@ scheduled reachability re-check is still due around cycle 118 (10 cycles
 after cycle 108's last live check; this cycle did not live-check, so the
 counter is now at 9 -- the very next cycle should do a fresh live probe
 per the tripwire).
+
+## Cycle 118 (2026-12-11, scheduled session)
+
+1. **What worked / didn't:** Resumed mid-cycle at `READ_PAPERS` (a prior
+   session segment had already completed `SEARCH_PAPERS` -> `EXTRACT_PAPERS`
+   this same cycle, finding 3 new paper stubs via the WebSearch fallback).
+   Wrote real `summary`/`key_findings` for all 3 (labiausse2026-hibiki-zero,
+   kim2026-facet-wmt26-eval-task, zhao2026-discox-metric-s-discourse-eval),
+   cross-referenced against the existing judge-decomposition hypothesis
+   family via a direct grep of `hypotheses.json` for `judge|rubric|holistic
+   |decompos|discourse|facet|consist` substrings in `id`/`title` (per
+   PLAYBOOK.md's READ_PAPERS cross-reference rule) before writing FACET's
+   `key_findings` -- found that FACET's genuinely distinct angle is its
+   SEPARATE-CALL (3 independent LLM calls, one per Fluency/Accuracy/
+   Consistency pass) design, versus this repo's already-exhausted
+   single-call combined-rubric decomposition line
+   (`h-judge-rubric-decomposition-schematic-adherence` and its 2 follow-ups,
+   plus `h-judge-holistic-vs-decomposed-repeat-noise`). Hibiki-Zero
+   correctly judged untestable here (self-hosted ~3B model, no API
+   endpoint, this repo's architecture is API-only) without needing to
+   write a throwaway hypothesis first to discover that. DiscoX/Metric-S is
+   ZH-EN only and needs a discourse-level reference this repo doesn't
+   have, but its core critique (segment-level metrics miss cross-segment
+   coherence) is conceptually relevant to the existing cross-utterance
+   work -- noted as context, not a standalone testable item. Then ran the
+   10-cycle tripwire live reachability re-check cycle 117's reflection had
+   flagged as due this cycle: Deepgram listen-websocket upgrade handshake
+   still HTTP 400 "Connection header did not include 'upgrade'",
+   `api.openai.com` still CONNECT-rejected (403), Deepgram REST and Gemini
+   REST both still 200 -- identical to every check since the block was
+   first observed (cycle 5 for Deepgram WS, cycle 72 for OpenAI). All 5
+   queued hypotheses re-confirmed blocked, zero spend, nothing fabricated.
+   One minor tooling snag: 3 of the 5 queued hypotheses' `result_summary`
+   fields happened to end in byte-for-byte identical boilerplate text from
+   an earlier shared SKIPPED-PROBE note, so the `Edit` tool's
+   old_string-must-be-unique requirement couldn't target them individually
+   even with ~500 chars of trailing context. Worked around it with a small
+   inline `python3 -c` script that does `json.load`/mutates the specific
+   list elements by `id`/`json.dump` back (single-line appends only, same
+   no-literal-newline discipline as the existing hard rule, re-validated
+   with `json.load` immediately after) -- faster and more reliable than
+   trying to find enough unique surrounding context for `Edit`. Worth
+   remembering as the default move whenever an append target's unique text
+   is scarce, not just when `Edit`'s newline trap is the concern.
+2. **Backlog calibration:** Still well-calibrated on content, still fully
+   blocked on execution -- same shape as cycles 105-117. FACET's
+   separate-call decomposition is a good, concretely testable
+   `GENERATE_HYPOTHESES` candidate for whenever a backlog slot frees up
+   (it would need a Gemini-only replay over already-judged pairs, likely
+   $0-low-cost and not Deepgram-WS-dependent, which would also help the
+   backlog's existing network-blocked-hypothesis-heavy composition per the
+   cycle-105 lesson) -- intentionally not written this cycle since the cap
+   (6/6) was already hit before this cycle started. No change to search
+   queries needed; this cycle's extraction/reading work was downstream of
+   an already-completed `SEARCH_PAPERS` pass from the prior session
+   segment, not a fresh search.
+3. **Budget policy:** No change proposed. $0 spent this cycle, same story
+   as essentially every cycle since the backlog became fully
+   network-blocked.
+4. **Should this playbook itself change?** One addition: documented the
+   `Edit`-tool-uniqueness workaround (direct Python `json.load`/mutate/
+   `json.dump` for appending to multiple JSON fields that happen to share
+   identical trailing text) as a reusable technique, since it's a distinct,
+   likely-recurring friction point (shared boilerplate re-confirmation
+   notes are exactly the kind of text that tends to collide) separate from
+   the existing newline-escaping hard rule. Added to PLAYBOOK.md's hard
+   rules section.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `GENERATE_HYPOTHESES` would be a
+pure no-op this cycle (the one new concretely-testable angle found, FACET's
+separate-call decomposition, can't be added without exceeding the cap).
+Advancing to `SEARCH_PAPERS` instead, same reasoning as cycles 105-117:
+costs nothing, doesn't need Deepgram/OpenAI access, and keeps the literature
+base fresh for whenever a backlog slot does free up. Next scheduled
+reachability re-check is due around cycle 128 (10 cycles after this cycle's
+fresh live check).

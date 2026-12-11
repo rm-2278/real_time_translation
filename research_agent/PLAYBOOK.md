@@ -962,3 +962,20 @@ working memory, not a human-facing report) answering honestly:
   any `research_agent/state/*.json` file with free-text content, before
   committing -- this catches the mistake immediately, cheaply, every
   time.
+- **When appending the same (or very similar) boilerplate re-confirmation
+  note to several hypotheses/papers in one cycle** (found cycle 118,
+  2026-12-11): a shared cached-block-signature note (e.g. several
+  hypotheses blocked by the same Deepgram-WS/OpenAI check, re-confirmed
+  with near-identical wording) can leave their `result_summary`/
+  `blocked_reason` fields ending in byte-for-byte identical text, which
+  defeats the `Edit` tool's requirement that `old_string` be unique in the
+  file -- even several hundred characters of trailing context can still
+  collide. Don't spend time hunting for enough unique context; instead
+  write a small inline `python3 -c`/heredoc script that does
+  `json.load(open(path))`, finds each target hypothesis/paper by `id` in
+  the parsed structure, appends the note to the right field (as a single
+  line, space-joined, never a literal newline -- same discipline as the
+  rule above), then `json.dump`s back and immediately re-validates with a
+  fresh `json.load`. This is the more reliable default whenever several
+  JSON entries need the same or similar text appended in one pass, not
+  only as a last resort after `Edit` fails.
