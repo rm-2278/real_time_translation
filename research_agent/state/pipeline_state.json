@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 52,
-  "last_updated": "2026-12-11T00:08:36.247532+00:00",
+  "last_updated": "2026-12-11T00:08:52.066710+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4361,6 +4361,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-11T00:08:36.247514+00:00",
       "note": "cycle 118: backlog already at cap (6/6 queued+proposed, confirmed via explicit count including both statuses per PLAYBOOK's cycle-56 lesson), no proposed entry with approval still null -- no new hypothesis added this cycle. FACET's 3-separate-call fluency/accuracy/consistency decomposition (read this cycle) is a genuinely untested angle vs. this repo's existing single-call decomposed-rubric hypothesis family and is a good GENERATE_HYPOTHESES candidate once a backlog slot frees up; noting here rather than writing it now to respect the cap."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-11T00:08:52.066692+00:00",
+      "note": "cycle 118: checked all hypotheses for approval still unset or status=proposed -- only h-judge-repeat-independent-batches-corrected-design matches (proposed), but its approval is already needs_human (set in an earlier cycle, terminal per PLAYBOOK.md WAITING_APPROVAL section, no human signal since). Nothing new to approve this cycle. 5 hypotheses already queued with approval != needs_human (h-judge-cross-model-agreement-check, h-review-short-acronym-keyterm-false-positive, h-continuous-rating-cps-calibration, h-dictionary-demonstration-augmented-prompt, h-context-window-size-retention-increase), so advancing per the rule."
     }
   ]
 }
