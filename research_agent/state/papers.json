@@ -2796,11 +2796,16 @@
       "venue": "arXiv:2602.11072 / ICML 2026",
       "url": "https://arxiv.org/abs/2602.11072",
       "source": "websearch",
-      "status": "extracted",
-      "summary": "",
-      "key_findings": [],
-      "relevant_to": [],
-      "extraction_method_cycle118": "arxiv.org WebFetch returned ENOTFOUND (EGRESS_BLOCKED, same block as every prior cycle per PLAYBOOK.md's EXTRACT_PAPERS note) -- fell back to WebSearch with an exact-title query, which surfaced the ICML/ar5iv listing pages plus a concrete abstract-level summary (not primary PDF/HTML text). Extracted claims: system named Hibiki-Zero (Labiausse, Fabre, Esteve, Defossez, Zeghidour); avoids word-level aligned data by first training on sentence-level aligned data (high latency), then applying GRPO (RL) to cut latency while preserving quality; reports SOTA accuracy/latency/voice-transfer/naturalness on 5 X-to-English tasks (FR/ES/PT/DE/+1 -> EN, not EN-JA); claims adaptable to a new input language with <1000h of speech; self-hosted ~3B model + weights/code/benchmark released, no API-based deployment path. Sources disagree on eval benchmark size (45h arXiv/paper vs 15h ICML poster listing) -- treat as unresolved, not load-bearing for any hypothesis."
+      "status": "read",
+      "summary": "Hibiki-Zero (Kyutai) trains a simultaneous speech-to-speech translation system without word-level aligned data: it first trains on sentence-level aligned data (which gives high latency because the model must wait for full-sentence alignment), then uses GRPO (an RL method) to cut latency while preserving quality, removing the need for the word-level forced-alignment data most streaming S2S pipelines rely on. It reports state-of-the-art accuracy/latency/voice-transfer/naturalness on 5 X-to-English directions (FR/ES/PT/DE/+1, not EN-JA) and claims the recipe adapts to a new input language with under 1000h of speech. It is a self-hosted ~3B model released with weights/code/benchmark, not an API-based deployment this repo's cascade architecture could call.",
+      "key_findings": [
+        "Core technique: train on sentence-level (not word-level) aligned data first, then apply GRPO (RL) post-training specifically to reduce latency while holding quality roughly constant -- a way to get low-latency streaming behavior without ever needing word-level alignment supervision.",
+        "Reports SOTA numbers on 5 X-to-English speech-to-speech pairs (not EN-JA, and not cascade ASR->text-MT like this repo -- it is end-to-end speech-to-speech).",
+        "Self-hosted ~3B parameter model with released weights/code/benchmark; no API endpoint. This repo's architecture (Deepgram ASR + Gemini/OpenAI LLM translation, both API-based, no local GPU model hosting) cannot directly adopt or replicate this system -- not concretely testable here.",
+        "Sources disagreed on the eval benchmark's size (45h in the arXiv paper vs. 15h on the ICML poster listing) -- this detail could not be resolved via WebSearch abstract-level access and should be treated as unverified if it ever matters.",
+        "Not groundable in a testable hypothesis for this repo: the RL-for-latency-reduction idea is conceptually interesting but requires model training/fine-tuning access this repo's API-only architecture does not have, same category as exposst2026/sasst2026 (already noted in PLAYBOOK.md as untestable here)."
+      ],
+      "relevant_to": []
     },
     {
       "id": "kim2026-facet-wmt26-eval-task",
@@ -2810,11 +2815,15 @@
       "venue": "arXiv:2610.00096 / WMT 2026 (ACL Anthology 2026.wmt-main.100, pp. 1667-1677)",
       "url": "https://arxiv.org/abs/2610.00096",
       "source": "websearch",
-      "status": "extracted",
-      "summary": "",
-      "key_findings": [],
-      "relevant_to": [],
-      "extraction_method_cycle118": "arxiv.org WebFetch returned ENOTFOUND (EGRESS_BLOCKED) -- fell back to WebSearch, which surfaced the ACL Anthology abstract and a papers.cool arXiv mirror summary (abstract-level, not primary PDF text). Extracted claims: reference-free MT quality evaluation; decomposes judging into 3 passes -- Fluency, Accuracy, Consistency -- each pass given only the context its error type needs; one fixed LLM model prompted 3 times (no trained components), merged error spans produce the final score; FACET-C variant omits the Consistency pass; reported system-level ranking puts post-edited human translation first; the Consistency pass changes ~1/10 of segment-level scores while leaving overall ranking nearly unchanged. No EN-JA-specific numbers surfaced. Directly on-topic for this repo's active reference-free/decomposed-judge-methodology thread (same family as the already-tested h-judge-rubric-decomposition-* / h-judge-holistic-vs-decomposed-* lines) -- a 3-pass fluency/accuracy/consistency split is a concretely different decomposition axis than what this repo has tested so far."
+      "status": "read",
+      "summary": "FACET is a reference-free MT quality evaluation method that decomposes judging into 3 separate LLM passes -- Fluency, Accuracy, Consistency -- each pass given only the context its error type actually needs, using one fixed LLM prompted 3 times (no trained/fine-tuned components); the merged error spans across passes produce the final score. A FACET-C variant omits the Consistency pass entirely. At WMT 2026 it ranked post-edited human translation first at the system level, and the Consistency pass changed roughly 1 in 10 segment-level scores while leaving the overall system ranking nearly unchanged -- i.e. Consistency matters for individual segments more than for aggregate ranking. No EN-JA-specific numbers were available via WebSearch.",
+      "key_findings": [
+        "Decomposes judging into 3 SEPARATE LLM calls (Fluency / Accuracy / Consistency), each given only the context relevant to that error type, rather than one combined call asking for all sub-scores at once -- a concretely different decomposition axis than this repo's already-tested h-judge-rubric-decomposition-schematic-adherence (which used named sub-criteria scores + overall score inside a SINGLE call).",
+        "Consistency pass changes ~10% of segment-level scores but barely moves system-level ranking -- suggests consistency-type errors are real but small/local, not something that would flip an aggregate A/B comparison.",
+        "System-level ranking puts post-edited human translation first (expected, a sanity check that the method isn't degenerate).",
+        "Cross-reference against this repo's existing work: already extensively tested via h-judge-rubric-decomposition-schematic-adherence, h-judge-schematic-adherence-knowncost-resample, h-judge-schematic-adherence-sliding-context-windows, and h-judge-holistic-vs-decomposed-repeat-noise (grep of hypotheses.json, cycle 118 READ_PAPERS) -- all tested the single-call decomposed-rubric idea and whether decomposition adds score-collapse/noise. FACET's genuinely untested angle for this repo is the SEPARATE-CALL, type-specific-context design (3 independent LLM calls instead of 1), which could reduce the rubric-collapse pattern this repo's prior single-call decomposition attempts found, since each pass isn't competing for attention with the others in one prompt."
+      ],
+      "relevant_to": []
     },
     {
       "id": "zhao2026-discox-metric-s-discourse-eval",
@@ -2824,11 +2833,15 @@
       "venue": "arXiv:2511.10984 / ICLR 2026",
       "url": "https://arxiv.org/abs/2511.10984",
       "source": "websearch",
-      "status": "extracted",
-      "summary": "",
-      "key_findings": [],
-      "relevant_to": [],
-      "extraction_method_cycle118": "arxiv.org WebFetch returned ENOTFOUND (EGRESS_BLOCKED) -- fell back to WebSearch, which surfaced the ICLR proceedings page, arXiv listing, and HuggingFace dataset card (abstract-level, not primary PDF text). Extracted claims: argues segment-level accuracy/fluency metrics miss coherence/terminology demands of expert-domain translation; introduces DiscoX, a discourse-level ZH-EN (both directions) benchmark, 200 items, ~1.7k chars/passage avg, cc-by-4.0; companion reference-free metric Metric-S gives fine-grained accuracy/fluency/appropriateness scoring; reports even the most advanced LLMs still trail human experts on these discourse-level/expert-domain tasks (no single headline correlation number surfaced in search results, despite a different websearch-reported 70.3% vs 34.7%-vs-XCOMET-QE figure attributed to this paper in the cycle-118 SEARCH_PAPERS note -- that figure could NOT be re-confirmed from this cycle's actual sources and should be treated as unverified, not quoted as fact, until a session with working arxiv.org/HTML access checks the primary text). ZH-EN only, not EN-JA, but same reference-free-decomposed-judge family as FACET above -- relevant to this repo's judge-methodology thread as a second discourse/coherence-focused decomposition angle, distinct from FACET's fluency/accuracy/consistency split."
+      "status": "read",
+      "summary": "DiscoX argues that segment-level accuracy/fluency metrics miss the coherence and terminology demands of discourse-level, expert-domain translation, and introduces a ZH<->EN benchmark (200 items, ~1.7k chars/passage average, cc-by-4.0) to measure this directly. Its companion reference-free metric, Metric-S, gives fine-grained accuracy/fluency/appropriateness scoring at the passage level. The paper reports that even the most advanced LLMs still trail human experts on these discourse-level/expert-domain tasks, though no single headline correlation number could be confirmed via WebSearch abstract-level access.",
+      "key_findings": [
+        "Benchmark and metric both operate at the PASSAGE/discourse level (~1.7k chars), not the single-segment level -- a different unit of analysis than this repo's existing per-span/per-batch judge calls.",
+        "ZH<->EN only, no EN-JA numbers; the benchmark itself is not directly usable here (this repo has no discourse-level EN-JA reference set), but the underlying critique (segment-level metrics miss coherence/terminology that only shows up across multiple segments) is directly relevant to this repo's cross-utterance/cross-batch coherence work (e.g. h-cross-utterance-flicker, the dictionary-term-compliance line).",
+        "A specific numeric claim (70.3% vs. 34.7% vs. XCOMET-QE) surfaced in this cycle's SEARCH_PAPERS note could NOT be re-confirmed from this cycle's actual WebSearch sources -- treat as UNVERIFIED, do not quote it as fact in any future hypothesis or report until a session with working arxiv.org/HTML access checks the primary text directly.",
+        "Same reference-free-decomposed-judge family as FACET (kim2026-facet-wmt26-eval-task, read this same cycle), but a distinct decomposition axis (discourse/coherence-focused passage-level scoring vs. FACET's fluency/accuracy/consistency per-segment split) -- another angle on this repo's active judge-methodology thread, though less directly testable than FACET's since it needs a discourse-level, not segment-level, rubric redesign and this repo has no existing multi-segment discourse-level human-labeled reference to validate against."
+      ],
+      "relevant_to": []
     }
   ],
   "_websearch_note_cycle107": "SEARCH_PAPERS cycle 107 (2026-11-30, scheduled run): ran 3 WebSearch queries on fresh angles (cascade-vs-e2e update, EN-JA disfluency repair via LLM prompting, context-window-retention follow-up to InfiniSST) rather than another judge-pairwise-noise variant, since the judge-reliability thread already got 2 new papers last cycle (rogan2026/fiedler2026) and the backlog is capped at 6/6 anyway. 1 genuinely new stub added: kumar2026-mind-the-pause-disfluency-aware-objective-tuning (see its own _found_note_cycle107 for the full reasoning and the 2 candidates deliberately NOT stubbed). All other candidates confirmed as pre-existing duplicates by URL/arXiv id, not just title, per the cycle-82 lesson. Advancing to EXTRACT_PAPERS for this 1 new stub.",
