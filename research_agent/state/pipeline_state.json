@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 52,
-  "last_updated": "2026-12-10T12:09:17.512475+00:00",
+  "last_updated": "2026-12-11T00:08:20.244486+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4349,6 +4349,12 @@
       "to": "READ_PAPERS",
       "at": "2026-12-10T12:09:17.512459+00:00",
       "note": "cycle 118 EXTRACT_PAPERS: 3 new stubs extracted via WebSearch fallback (arxiv.org EGRESS_BLOCKED). See each paper's extraction_method_cycle118 field in papers.json."
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-11T00:08:20.244467+00:00",
+      "note": "cycle 118: read 3 extracted papers (hibiki-zero, FACET, DiscoX/Metric-S), cross-referenced FACET's 3-separate-call decomposition against existing judge-rubric hypothesis family (distinct, untested angle); hibiki-zero not groundable (self-hosted model, API-only repo); DiscoX not directly testable (no EN-JA discourse benchmark) but conceptually relevant"
     }
   ]
 }
