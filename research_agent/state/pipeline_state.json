@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 52,
-  "last_updated": "2026-12-11T00:08:20.244486+00:00",
+  "last_updated": "2026-12-11T00:08:36.247532+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4355,6 +4355,12 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2026-12-11T00:08:20.244467+00:00",
       "note": "cycle 118: read 3 extracted papers (hibiki-zero, FACET, DiscoX/Metric-S), cross-referenced FACET's 3-separate-call decomposition against existing judge-rubric hypothesis family (distinct, untested angle); hibiki-zero not groundable (self-hosted model, API-only repo); DiscoX not directly testable (no EN-JA discourse benchmark) but conceptually relevant"
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-11T00:08:36.247514+00:00",
+      "note": "cycle 118: backlog already at cap (6/6 queued+proposed, confirmed via explicit count including both statuses per PLAYBOOK's cycle-56 lesson), no proposed entry with approval still null -- no new hypothesis added this cycle. FACET's 3-separate-call fluency/accuracy/consistency decomposition (read this cycle) is a genuinely untested angle vs. this repo's existing single-call decomposed-rubric hypothesis family and is a good GENERATE_HYPOTHESES candidate once a backlog slot frees up; noting here rather than writing it now to respect the cap."
     }
   ]
 }
