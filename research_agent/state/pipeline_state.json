@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "WRITE_REPORT",
-  "cycle": 53,
-  "last_updated": "2026-12-13T00:09:29.947601+00:00",
+  "current_state": "SEARCH_PAPERS",
+  "cycle": 54,
+  "last_updated": "2026-12-13T00:10:07.026854+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4433,6 +4433,18 @@
       "to": "WRITE_REPORT",
       "at": "2026-12-13T00:09:29.947587+00:00",
       "note": "cycle 119 WRITE_REPORT: Japanese per-cycle report written to research_agent/reports/20261213_cycle119_report.md"
+    },
+    {
+      "from": "WRITE_REPORT",
+      "to": "REFLECT",
+      "at": "2026-12-13T00:10:06.990722+00:00",
+      "note": "cycle 119 REFLECT entry written to reflections.md"
+    },
+    {
+      "from": "REFLECT",
+      "to": "SEARCH_PAPERS",
+      "at": "2026-12-13T00:10:07.026836+00:00",
+      "note": "cycle 119 -> 120: backlog still full (6/6), no new testable angle fits without exceeding cap, advancing to SEARCH_PAPERS per reflection"
     }
   ]
 }
