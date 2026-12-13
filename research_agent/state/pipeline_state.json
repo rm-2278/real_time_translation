@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 54,
-  "last_updated": "2026-12-13T00:10:07.026854+00:00",
+  "last_updated": "2026-12-13T12:08:43.867657+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4445,6 +4445,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-13T00:10:07.026836+00:00",
       "note": "cycle 119 -> 120: backlog still full (6/6), no new testable angle fits without exceeding cap, advancing to SEARCH_PAPERS per reflection"
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-13T12:08:43.867628+00:00",
+      "note": "cycle 120: SEARCH_PAPERS found 3 new paper stubs (xia2026-mfla, ito2026-context-reference-data-augmentation-subtitle, pramodya2025-movie-subtitle-llm-metadata-prompting) after 8 WebSearch queries across the 4 gap areas; all other candidates confirmed already in papers.json via url dedup check"
     }
   ]
 }
