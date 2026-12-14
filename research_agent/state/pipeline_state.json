@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "REFLECT",
-  "cycle": 54,
-  "last_updated": "2026-12-14T12:09:40.175376+00:00",
+  "current_state": "SEARCH_PAPERS",
+  "cycle": 55,
+  "last_updated": "2026-12-14T12:10:03.762204+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4493,6 +4493,12 @@
       "to": "REFLECT",
       "at": "2026-12-14T12:09:40.175351+00:00",
       "note": "cycle 120 WRITE_REPORT complete, advancing to REFLECT"
+    },
+    {
+      "from": "REFLECT",
+      "to": "SEARCH_PAPERS",
+      "at": "2026-12-14T12:10:03.762186+00:00",
+      "note": "cycle 119 -> 120 complete, advancing to SEARCH_PAPERS (cycle counter auto-increments)"
     }
   ]
 }
