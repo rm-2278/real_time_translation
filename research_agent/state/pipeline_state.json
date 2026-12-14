@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 54,
-  "last_updated": "2026-12-14T12:07:35.117097+00:00",
+  "last_updated": "2026-12-14T12:07:58.910068+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4463,6 +4463,12 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2026-12-14T12:07:35.117082+00:00",
       "note": "cycle 120 READ_PAPERS: wrote real summaries/key_findings for 3 new papers (MFLA look-ahead ASR attention -- ASR-side, not directly implementable; subtitle data-augmentation -- training-time, not actionable in this API-only repo; movie-metadata LLM prompting -- zero-shot-compatible, genuinely untested free-text-context angle distinct from existing --domain glossary mechanism). Cross-referenced experiments/results.csv, experiments/*.json, git log -- no existing coverage of free-text session-context prompt injection. Backlog still full (5 queued + 1 proposed = 6/6) so GENERATE_HYPOTHESES will likely be a pass-through again this pass."
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-14T12:07:58.910046+00:00",
+      "note": "cycle 120 GENERATE_HYPOTHESES: no-op pass-through, backlog already at cap (5 queued + 1 proposed = 6/6, confirmed no proposed hypothesis with null approval -- the sole proposed entry h-judge-repeat-independent-batches-corrected-design already carries resolved approval=needs_human). Noted pramodya2025-movie-subtitle-llm-metadata-prompting's free-text session-context-prompt angle (read this cycle) as the next candidate once a backlog slot frees up, per its papers.json entry."
     }
   ]
 }
