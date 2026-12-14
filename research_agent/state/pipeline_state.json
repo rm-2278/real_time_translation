@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 54,
-  "last_updated": "2026-12-14T00:07:57.654564+00:00",
+  "last_updated": "2026-12-14T12:07:35.117097+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4457,6 +4457,12 @@
       "to": "READ_PAPERS",
       "at": "2026-12-14T00:07:57.654537+00:00",
       "note": "cycle 120 EXTRACT_PAPERS: extracted concrete claims for xia2026-mfla (CIF + wait-k + finite-lookahead attention, ASR-side latency/quality tradeoff, not directly implementable here since this repo uses managed Deepgram ASR), ito2026-context-reference-data-augmentation-subtitle (training-time data augmentation for style/worldview consistency, improves BLEU + human eval stylistic ratings on ~few-hundred-pair corpora, likely not actionable under this repo's API-only no-fine-tuning architecture), and pramodya2025-movie-subtitle-llm-metadata-prompting (zero-shot movie-metadata-in-prompt technique on GPT-3.5/4o/LLaMA-3, improved translation accuracy, directly actionable and analogous to this repo's existing --domain prompt context). WebFetch to arxiv.org/aclanthology.org EGRESS_BLOCKED (ENOTFOUND) this session, same as every prior cycle since cycle 14; used WebSearch abstract-fallback per playbook. All 3 set to status: extracted."
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-14T12:07:35.117082+00:00",
+      "note": "cycle 120 READ_PAPERS: wrote real summaries/key_findings for 3 new papers (MFLA look-ahead ASR attention -- ASR-side, not directly implementable; subtitle data-augmentation -- training-time, not actionable in this API-only repo; movie-metadata LLM prompting -- zero-shot-compatible, genuinely untested free-text-context angle distinct from existing --domain glossary mechanism). Cross-referenced experiments/results.csv, experiments/*.json, git log -- no existing coverage of free-text session-context prompt injection. Backlog still full (5 queued + 1 proposed = 6/6) so GENERATE_HYPOTHESES will likely be a pass-through again this pass."
     }
   ]
 }
