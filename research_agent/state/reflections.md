@@ -7921,3 +7921,69 @@ doesn't need Deepgram/OpenAI access, and keeps the literature base fresh for
 whenever a backlog slot does free up. Next scheduled reachability re-check
 is still due around cycle 128 (10 cycles after cycle 118's fresh live
 check; unchanged by this cycle, which only reused that result).
+
+
+## Cycle 120 (2026-12-14, scheduled session)
+
+1. **What worked / didn't:** Resumed cleanly from `current_state:
+   READ_PAPERS` (the prior same-day session segment had already done
+   `SEARCH_PAPERS` -> `EXTRACT_PAPERS` for 3 new paper stubs, abstract-level
+   only, and left state committed and consistent -- no interrupted
+   transition to recover from this time, unlike the cycle-68/69 pattern).
+   `READ_PAPERS` itself worked smoothly: wrote real summaries/key_findings
+   for all 3 stubs (MFLA look-ahead ASR attention, subtitle
+   data-augmentation, movie-metadata LLM prompting) and did the keyword-grep
+   + git-log cross-reference against `experiments/` the section actually
+   prescribes (not just an eyeballed directory listing), which surfaced a
+   genuinely new, concrete, zero-live-ASR-cost angle
+   (pramodya2025-movie-subtitle-llm-metadata-prompting's free-text
+   session-context prompt field, distinct from the existing
+   `--domain`/`DOMAIN_PACKS` glossary-only mechanism, confirmed by reading
+   `domain_packs.py`/`llm_translator.py` directly rather than assuming).
+   `GENERATE_HYPOTHESES` through `ANALYZE_RESULTS` were all correct no-op
+   pass-throughs, same shape as cycles 105-119: backlog still at the 6/6
+   cap, all 5 `queued` hypotheses already carry resolved approval, and the
+   reduced-cadence rule correctly skipped a fresh live reachability probe
+   (only 2 cycles since cycle 118's fresh check, well under the 10-cycle
+   tripwire due ~128) even though `DEEPGRAM_API_KEY`/`GOOGLE_API_KEY` were
+   both confirmed set and `ffmpeg` confirmed present this session -- keys/
+   binary presence is a distinct question from network reachability, and
+   this cycle correctly did not treat it as grounds to re-probe or as a
+   human signal under condition (b). Nothing fabricated, $0 spent. One
+   minor process note: `orchestrator.py advance` from `ANALYZE_RESULTS`
+   straight to `REFLECT` was attempted once and correctly rejected
+   (illegal transition) -- not a new finding, just another confirmation of
+   the cycle-81/cycle-119-documented single-step-only `advance` behavior;
+   corrected immediately with the required `ANALYZE_RESULTS -> WRITE_REPORT`
+   call first.
+2. **Backlog calibration:** Still well-calibrated on content, still fully
+   blocked on execution -- same shape as cycles 105-119. The new
+   pramodya2025-derived angle (free-text session-context prompt field) is a
+   good `GENERATE_HYPOTHESES` candidate for whenever a backlog slot frees
+   up: zero live-ASR dependency (pure LLM-prompt change, replayable over
+   already-recorded source text), which also helps the backlog's existing
+   network-blocked-hypothesis-heavy composition per the cycle-105 lesson.
+   Not written this cycle since the cap (6/6) was already hit before this
+   cycle started. Search queries: the cycle-120 SEARCH_PAPERS pass (done in
+   the prior same-day session segment) already targeted the survey's
+   flagged gaps (commit-policy/stability, LLM-as-MT prompting); no change
+   needed next time beyond continuing that same targeting.
+3. **Budget policy:** No change proposed. $0 spent this cycle, same story
+   as essentially every cycle since the backlog became fully
+   network-blocked.
+4. **Should this playbook itself change?** No change this cycle -- the
+   reduced-cadence rule, the READ_PAPERS cross-reference prescription (keyword
+   grep + git log, not just a directory listing), and the two-call-per-
+   transition `advance` behavior all worked exactly as documented, with no
+   new friction surfaced.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `GENERATE_HYPOTHESES` would again
+be a pure no-op this cycle (the cap is still hit, and the one open
+pramodya2025-derived angle can't be added without exceeding it). Advancing
+to `SEARCH_PAPERS` instead, same reasoning as cycles 105-119: costs
+nothing, doesn't need Deepgram/OpenAI access, and keeps the literature base
+fresh for whenever a backlog slot does free up. Next scheduled
+reachability re-check is still due around cycle 128 (10 cycles after cycle
+118's fresh live check; unchanged by this cycle, which only reused that
+result).
