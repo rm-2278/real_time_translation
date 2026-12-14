@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 54,
-  "last_updated": "2026-12-14T12:07:58.910068+00:00",
+  "last_updated": "2026-12-14T12:08:08.390270+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4469,6 +4469,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-14T12:07:58.910046+00:00",
       "note": "cycle 120 GENERATE_HYPOTHESES: no-op pass-through, backlog already at cap (5 queued + 1 proposed = 6/6, confirmed no proposed hypothesis with null approval -- the sole proposed entry h-judge-repeat-independent-batches-corrected-design already carries resolved approval=needs_human). Noted pramodya2025-movie-subtitle-llm-metadata-prompting's free-text session-context-prompt angle (read this cycle) as the next candidate once a backlog slot frees up, per its papers.json entry."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-14T12:08:08.390254+00:00",
+      "note": "cycle 120 HUMAN_APPROVAL: no-op, all 6 backlog hypotheses already have resolved approval (5 queued: approved_by_human x3, auto_approved x2; 1 proposed: needs_human, terminal per cycle-36 self-approval-block finding). Advancing to RUN_EXPERIMENTS since 5 are queued with approval != needs_human."
     }
   ]
 }
