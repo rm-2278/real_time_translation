@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 54,
-  "last_updated": "2026-12-13T12:08:43.867657+00:00",
+  "last_updated": "2026-12-14T00:07:57.654564+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4451,6 +4451,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-13T12:08:43.867628+00:00",
       "note": "cycle 120: SEARCH_PAPERS found 3 new paper stubs (xia2026-mfla, ito2026-context-reference-data-augmentation-subtitle, pramodya2025-movie-subtitle-llm-metadata-prompting) after 8 WebSearch queries across the 4 gap areas; all other candidates confirmed already in papers.json via url dedup check"
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-14T00:07:57.654537+00:00",
+      "note": "cycle 120 EXTRACT_PAPERS: extracted concrete claims for xia2026-mfla (CIF + wait-k + finite-lookahead attention, ASR-side latency/quality tradeoff, not directly implementable here since this repo uses managed Deepgram ASR), ito2026-context-reference-data-augmentation-subtitle (training-time data augmentation for style/worldview consistency, improves BLEU + human eval stylistic ratings on ~few-hundred-pair corpora, likely not actionable under this repo's API-only no-fine-tuning architecture), and pramodya2025-movie-subtitle-llm-metadata-prompting (zero-shot movie-metadata-in-prompt technique on GPT-3.5/4o/LLaMA-3, improved translation accuracy, directly actionable and analogous to this repo's existing --domain prompt context). WebFetch to arxiv.org/aclanthology.org EGRESS_BLOCKED (ENOTFOUND) this session, same as every prior cycle since cycle 14; used WebSearch abstract-fallback per playbook. All 3 set to status: extracted."
     }
   ]
 }
