@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "ANALYZE_RESULTS",
+  "current_state": "WRITE_REPORT",
   "cycle": 54,
-  "last_updated": "2026-12-14T12:08:46.916039+00:00",
+  "last_updated": "2026-12-14T12:09:40.017470+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4481,6 +4481,12 @@
       "to": "ANALYZE_RESULTS",
       "at": "2026-12-14T12:08:46.916001+00:00",
       "note": "cycle 120 ANALYZE_RESULTS: nothing to analyze, pass-through (no new experiment ran)."
+    },
+    {
+      "from": "ANALYZE_RESULTS",
+      "to": "WRITE_REPORT",
+      "at": "2026-12-14T12:09:40.017448+00:00",
+      "note": "cycle 120 WRITE_REPORT: Japanese report written (research_agent/reports/20261214_cycle120_report.md)."
     }
   ]
 }
