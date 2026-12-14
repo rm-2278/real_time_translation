@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 54,
-  "last_updated": "2026-12-14T12:08:08.390270+00:00",
+  "last_updated": "2026-12-14T12:08:46.916039+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4475,6 +4475,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-12-14T12:08:08.390254+00:00",
       "note": "cycle 120 HUMAN_APPROVAL: no-op, all 6 backlog hypotheses already have resolved approval (5 queued: approved_by_human x3, auto_approved x2; 1 proposed: needs_human, terminal per cycle-36 self-approval-block finding). Advancing to RUN_EXPERIMENTS since 5 are queued with approval != needs_human."
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-12-14T12:08:46.916001+00:00",
+      "note": "cycle 120 ANALYZE_RESULTS: nothing to analyze, pass-through (no new experiment ran)."
     }
   ]
 }
