@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 55,
-  "last_updated": "2026-12-15T00:08:37.375536+00:00",
+  "last_updated": "2026-12-15T12:08:52.132440+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4505,6 +4505,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-15T00:08:37.375515+00:00",
       "note": "cycle 121: 2 new found-status stubs (assemblyai2026-realtime-stt-latency-benchmark-voice-agents, pipecat2026-23-model-realtime-stt-benchmark) ready for abstract-level extraction"
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-15T12:08:52.132416+00:00",
+      "note": "cycle 121: extracted pipecat2026-23-model-realtime-stt-benchmark (ready for READ_PAPERS) and resolved assemblyai2026-realtime-stt-latency-benchmark-voice-agents as a 3rd-time duplicate of vendor-benchmarks-2026-hamming-livelingo (folded in, set to read directly)"
     }
   ]
 }
