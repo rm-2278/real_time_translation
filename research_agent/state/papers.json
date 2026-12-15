@@ -1205,7 +1205,7 @@
       "authors": "vendor/secondary",
       "year": 2026,
       "venue": "vendor blogs",
-      "url": "",
+      "url": "https://www.assemblyai.com/blog/real-time-stt-latency-benchmarks-voice-agents",
       "source": "human_report",
       "status": "read",
       "extraction_note": "Added 2026-09-24 (cycle 22, GENERATE_HYPOTHESES) from a human-pasted research report ('Real-Time English->Japanese Speech-to-Subtitle Translation with LLM APIs'). Claims/numbers are as quoted in that report and were NOT independently re-fetched this session.",
@@ -1213,7 +1213,8 @@
       "key_findings": [
         "The ASR latency gap (~200ms P50) is small next to this pipeline's ~6s commit-to-display lag. Switching ASR vendor is not the bottleneck; commit policy and MT queueing are.",
         "Mentions NCNE (Normalized Click-N-Edit, Levenshtein-based) as a refinement of NE for visual instability. Not adopted: this repo's NE is already ~0 within a batch, and cross-batch NE is measured separately.",
-        "Treat all numbers as indicative, since the report itself flags them as vendor-commissioned."
+        "Treat all numbers as indicative, since the report itself flags them as vendor-commissioned.",
+        "Reconfirmed a third time at cycle 121 (first catalogued cycle 22, reconfirmed-but-not-written-up cycle 119): AssemblyAI's own English voice-agent benchmark also reports Universal-3.6 Pro Realtime WER 5.19% vs Deepgram Flux EN 13.50% and Deepgram Nova-3 8.64% -- consistent in direction (AssemblyAI favorable) with the existing 307ms-vs-516ms latency gap already on record here, still vendor-run/promotional, still secondary to the pipeline's own ~6s commit-to-display lag per this entry's existing key_findings."
       ],
       "relevant_to": []
     },
@@ -2945,7 +2946,16 @@
       "venue": "AssemblyAI blog, Oct 2026",
       "url": "https://www.assemblyai.com/blog/real-time-stt-latency-benchmarks-voice-agents",
       "source": "websearch",
-      "status": "found"
+      "status": "read",
+      "extraction_method_cycle121": "WebFetch to www.assemblyai.com ENOTFOUND (EGRESS_BLOCKED); fell back to WebSearch per playbook workaround.",
+      "summary": "AssemblyAI vendor blog arguing that 'latency' for real-time STT needs multiple metrics (emission latency for partials, TTCT for voice-agent responsiveness; TTFT from LLM evaluation does not transfer well to STT). On AssemblyAI's own English voice-agent benchmark, Universal-3.6 Pro Realtime reports 5.19% WER vs Deepgram Flux EN 13.50% WER and Deepgram Nova-3 8.64% WER. A related DEV Community repost cites Hamming.ai data showing 307ms vs 516ms median word-emission latency and 1,012ms vs 1,907ms P99 for the same comparison. This Hamming.ai-sourced number set DUPLICATES the already-catalogued vendor-benchmarks-2026-hamming-livelingo entry (added cycle 22) and was already flagged as a reconfirmation-not-new-finding once before, at cycle 119 (_websearch_note_cycle119) -- that flag just never got written into papers.json itself, so cycle 121's SEARCH_PAPERS re-stubbed it under this third id. Treating this entry as a duplicate pointer, not an independent paper: see vendor-benchmarks-2026-hamming-livelingo for the merged key_findings, and see this entry's own key_findings below for the one genuinely additional data point (Universal-3.6 Pro's 5.19% WER / Flux EN's 13.50% WER, not present in the original cycle-22 entry).",
+      "key_findings": [
+        "DUPLICATE of vendor-benchmarks-2026-hamming-livelingo (same Hamming.ai-sourced 307ms vs 516ms median / 1,012ms vs 1,907ms P99 word-emission-latency numbers); do not count this as independent confirming evidence in any future analysis.",
+        "One genuinely new data point not in the original entry: Deepgram Flux EN WER 13.50% and Deepgram Nova-3 WER 8.64%, against AssemblyAI Universal-3.6 Pro Realtime's own 5.19% WER, on AssemblyAI's own (vendor, promotional) English voice-agent benchmark -- folded into vendor-benchmarks-2026-hamming-livelingo's key_findings rather than kept here.",
+        "Confirms (again) that all these vendor streaming-ASR latency/WER numbers are vendor-run, not independently reproduced -- same caveat already on record since cycle 22."
+      ],
+      "relevant_to": [],
+      "_duplicate_note_cycle121": "cycle 121 EXTRACT_PAPERS: WebFetch to www.assemblyai.com returned ENOTFOUND (EGRESS_BLOCKED, same class of host block documented since cycle 14); fell back to WebSearch per the playbook's documented workaround. Extracted claims: on AssemblyAI's own English voice-agent benchmark, Universal-3.6 Pro Realtime posts 5.19% WER vs Deepgram Flux EN 13.50% WER and Deepgram Nova-3 8.64% WER (vendor's own benchmark, promotional). A DEV Community repost (sourced from Hamming.ai data) gives AssemblyAI 41% faster median word-emission latency (307ms vs 516ms) and ~2x faster P99 (1,012ms vs 1,907ms) than an unnamed comparator; AssemblyAI's own P95 claim is 354ms. IMPORTANT DUPLICATE FINDING: this 307ms/516ms/1,012ms/1,907ms Hamming.ai-sourced number set is the SAME underlying benchmark already catalogued under vendor-benchmarks-2026-hamming-livelingo (added cycle 22, 2026-09-24, from a human-pasted report) and already re-confirmed as a duplicate once before at cycle 119 (see papers.json's _websearch_note_cycle119: 'resurfaced an AssemblyAI Oct 2026 number set (307ms P50, Nova-3 8.64% WER, Flux EN 13.50% WER) that is the same underlying benchmark already catalogued under vendor-benchmarks-2026-hamming-livelingo ... not a new stub, just a reconfirmation'). Cycle 121's SEARCH_PAPERS re-stubbed it a THIRD time under yet another id, because the original vendor-benchmarks-2026-hamming-livelingo entry has url:\"\" (a human-pasted-report entry, no URL to dedupe against) and the cycle-119 reconfirmation was only noted in a _websearch_note, not propagated into papers.json's own entries to block a future re-stub. This is a near-miss of the cycle-82 dedup lesson: a URL-only dedupe check cannot catch this case because the pre-existing entry has no URL at all. Resolution: NOT treating this as new evidence -- folding it into vendor-benchmarks-2026-hamming-livelingo's existing key_findings instead of writing a fresh independent summary for this id in READ_PAPERS, and setting status directly to 'read' with an explicit duplicate note rather than carrying a parallel 'extracted' entry forward. Flagging in REFLECT: vendor-benchmarks-2026-hamming-livelingo's url field should be backfilled with this AssemblyAI blog URL so a future SEARCH_PAPERS url-grep actually catches this next time."
     },
     {
       "id": "pipecat2026-23-model-realtime-stt-benchmark",
@@ -2955,7 +2965,12 @@
       "venue": "HackerNoon (Pipecat benchmark writeup)",
       "url": "https://hackernoon.com/pipecat-benchmarked-23-real-time-stt-models-for-voice-agents-there-isnt-one-winner",
       "source": "websearch",
-      "status": "found"
+      "status": "extracted",
+      "extraction_method_cycle121": "WebFetch to hackernoon.com not attempted directly; WebFetch to the primary source (raw.githubusercontent.com/pipecat-ai/stt-benchmark/main/README.md) succeeded directly (GitHub raw content, not egress-blocked) and returned the full methodology and results table -- better source than the HackerNoon writeup itself.",
+      "extracted_abstract": "Pipecat's open-source STT benchmark (github.com/pipecat-ai/stt-benchmark), latest run measured from AWS us-west-2, 23-26 Nov 2026. Methodology: 1,000 English-utterance samples from pipecat-ai/smart-turn-data-v3.1-train, each run through a real Pipecat pipeline with Silero VAD (CLI example uses --vad-stop-secs 0.3) so every service's own turn-detection is excluded from the measurement -- only the service's transcription speed is timed. TTFS (Time To Final Segment) = time from VAD-detected speech-end to the last TranscriptionFrame for that turn; a service that signals its own completion lets the agent act at its median TTFS, one that doesn't must wait roughly its P99 (the page does not state which category Deepgram falls into). WER is semantic WER judged by an LLM (Claude Sonnet 5.5), with human-reviewed Gemini-generated ground truth. Deepgram's only listed model, nova-3-general: 100.0% transcripts returned, 80.9% perfect, WER mean 1.27%, pooled WER 1.23%, TTFS median 284ms, P95 350ms, P99 364ms. The page notes same-service cross-session median can drift ~10ms, so differences under ~15ms between services are not meaningful. HEADLINE CAVEAT (from the HackerNoon writeup, not the raw README): 'there isn't one winner' across the 23 benchmarked models -- useful for shortlisting, not for a single ranking, and swapping the VAD/wait-period moves every number.",
+      "summary": "",
+      "key_findings": [],
+      "relevant_to": []
     }
   ],
   "_websearch_note_cycle107": "SEARCH_PAPERS cycle 107 (2026-11-30, scheduled run): ran 3 WebSearch queries on fresh angles (cascade-vs-e2e update, EN-JA disfluency repair via LLM prompting, context-window-retention follow-up to InfiniSST) rather than another judge-pairwise-noise variant, since the judge-reliability thread already got 2 new papers last cycle (rogan2026/fiedler2026) and the backlog is capped at 6/6 anyway. 1 genuinely new stub added: kumar2026-mind-the-pause-disfluency-aware-objective-tuning (see its own _found_note_cycle107 for the full reasoning and the 2 candidates deliberately NOT stubbed). All other candidates confirmed as pre-existing duplicates by URL/arXiv id, not just title, per the cycle-82 lesson. Advancing to EXTRACT_PAPERS for this 1 new stub.",
