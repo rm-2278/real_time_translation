@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 55,
-  "last_updated": "2026-12-14T12:10:03.762204+00:00",
+  "last_updated": "2026-12-15T00:08:37.375536+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4499,6 +4499,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-14T12:10:03.762186+00:00",
       "note": "cycle 119 -> 120 complete, advancing to SEARCH_PAPERS (cycle counter auto-increments)"
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-15T00:08:37.375515+00:00",
+      "note": "cycle 121: 2 new found-status stubs (assemblyai2026-realtime-stt-latency-benchmark-voice-agents, pipecat2026-23-model-realtime-stt-benchmark) ready for abstract-level extraction"
     }
   ]
 }
