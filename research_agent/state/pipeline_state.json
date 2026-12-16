@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 55,
-  "last_updated": "2026-12-15T12:08:52.132440+00:00",
+  "last_updated": "2026-12-16T00:07:35.305428+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4511,6 +4511,12 @@
       "to": "READ_PAPERS",
       "at": "2026-12-15T12:08:52.132416+00:00",
       "note": "cycle 121: extracted pipecat2026-23-model-realtime-stt-benchmark (ready for READ_PAPERS) and resolved assemblyai2026-realtime-stt-latency-benchmark-voice-agents as a 3rd-time duplicate of vendor-benchmarks-2026-hamming-livelingo (folded in, set to read directly)"
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-16T00:07:35.305412+00:00",
+      "note": "cycle 121 READ_PAPERS: wrote summary/key_findings for pipecat2026-23-model-realtime-stt-benchmark (status extracted -> read). Cross-referenced experiments/results.csv, experiments/*.json (grep nova-3/TTFS/VAD/semantic WER) and recent git log -- no existing cross-vendor STT comparison in this repo (always uses Deepgram), so no overlap concern. assemblyai2026-realtime-stt-latency-benchmark-voice-agents already resolved to read/duplicate in the prior EXTRACT_PAPERS commit."
     }
   ]
 }
