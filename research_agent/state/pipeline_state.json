@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 55,
-  "last_updated": "2026-12-16T12:08:13.478111+00:00",
+  "last_updated": "2026-12-16T12:08:19.516249+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4523,6 +4523,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-16T12:08:13.478093+00:00",
       "note": "GENERATE_HYPOTHESES cycle 121: backlog already at cap (6/6: 5 queued + 1 proposed), all with approval already resolved (3 approved_by_human, 2 auto_approved, 1 needs_human/terminal per WAITING_APPROVAL precedent). Wrote zero new hypotheses this cycle to avoid exceeding the cap, per playbook's GENERATE_HYPOTHESES section. No unresolved-approval (null/proposed-without-decision) entries found."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-16T12:08:19.516233+00:00",
+      "note": "HUMAN_APPROVAL cycle 121: no null/unresolved-approval entries to process. 5 hypotheses queued with approval already resolved (approved_by_human x3, auto_approved x2) and approval != needs_human, so advancing to RUN_EXPERIMENTS per playbook. The 6th entry (h-judge-repeat-independent-batches-corrected-design) stays proposed/needs_human, untouched -- self-approval block precedent (reflections.md cycle 36), no human signal received."
     }
   ]
 }
