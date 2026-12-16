@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "ANALYZE_RESULTS",
+  "current_state": "WRITE_REPORT",
   "cycle": 55,
-  "last_updated": "2026-12-16T12:08:41.426495+00:00",
+  "last_updated": "2026-12-16T12:08:43.838995+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4535,6 +4535,12 @@
       "to": "ANALYZE_RESULTS",
       "at": "2026-12-16T12:08:41.426474+00:00",
       "note": "RUN_EXPERIMENTS cycle 121: nothing runnable. All 5 queued hypotheses re-confirmed blocked via reduced-cadence reuse (4 network: 3 Deepgram-WS, 1 OpenAI; 1 human-viewing-time). Zero API spend. Pass-through to ANALYZE_RESULTS per playbook (no direct RUN_EXPERIMENTS->WRITE_REPORT transition allowed)."
+    },
+    {
+      "from": "ANALYZE_RESULTS",
+      "to": "WRITE_REPORT",
+      "at": "2026-12-16T12:08:43.838974+00:00",
+      "note": "ANALYZE_RESULTS cycle 121: nothing to analyze, no new experiment data this cycle. Pass-through per playbook."
     }
   ]
 }
