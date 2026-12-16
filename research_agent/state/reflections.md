@@ -7987,3 +7987,60 @@ fresh for whenever a backlog slot does free up. Next scheduled
 reachability re-check is still due around cycle 128 (10 cycles after cycle
 118's fresh live check; unchanged by this cycle, which only reused that
 result).
+
+## Cycle 121 (2026-12-16, scheduled session)
+
+1. **What worked / didn't:** Resumed cleanly from `current_state:
+   GENERATE_HYPOTHESES` (the prior same-day session segment had already
+   done `SEARCH_PAPERS` -> `EXTRACT_PAPERS` -> `READ_PAPERS` for 2 new
+   vendor-STT-benchmark stubs and left state committed and consistent --
+   no interrupted transition to recover from). Repo was checked out
+   detached HEAD on `main` at session start; switched to
+   `feat/rm2278/async-containers` per Step 0, same recurring first move as
+   several prior cycles. `GENERATE_HYPOTHESES` through `ANALYZE_RESULTS`
+   were all correct no-op pass-throughs, same shape as cycles 105-120:
+   backlog still at the 6/6 cap, all 5 `queued` hypotheses already carry
+   resolved approval, and the reduced-cadence rule correctly skipped a
+   fresh live reachability probe (only 3 cycles since cycle 118's fresh
+   check, well under the 10-cycle tripwire due ~128) even though
+   `DEEPGRAM_API_KEY`/`GOOGLE_API_KEY`/`OPENAI_API_KEY` were all confirmed
+   set and `ffmpeg` confirmed present this session. Also re-confirmed via
+   `find` that `h-continuous-rating-cps-calibration`'s named source video
+   file is still absent (same as every cycle since 90) -- appended that
+   check explicitly to its `blocked_reason` this time since the cycle-120
+   report mentioned the file-absence angle but my first reduced-cadence
+   note for that hypothesis only mentioned the viewing-time blocker;
+   caught and fixed within this same cycle before writing the report, not
+   left inconsistent. Nothing fabricated, $0 spent.
+2. **Backlog calibration:** Still well-calibrated on content, still fully
+   blocked on execution -- same shape as cycles 105-120. The two papers
+   read this cycle (Pipecat 23-model STT benchmark, AssemblyAI dup-merge)
+   turned out to be pure external reference material (vendor/third-party
+   cross-STT latency numbers) with no actionable, testable angle against
+   this repo's own code -- correctly not forced into a hypothesis just to
+   have something new; the backlog cap wasn't the limiting factor here,
+   the material itself didn't warrant one. No change needed to search
+   queries beyond continuing the existing 4-gap-area targeting; the
+   vendor-latency gap area in particular is clearly richly covered at this
+   point (multiple cycles now resurfacing the same Hamming.ai-sourced
+   numbers under different wrappers) and may be worth deprioritizing in
+   favor of the other 3 gap areas in a future SEARCH_PAPERS pass, though
+   not change the playbook over on the strength of one cycle's observation.
+3. **Budget policy:** No change proposed. $0 spent this cycle, same story
+   as essentially every cycle since the backlog became fully
+   network-blocked (cycle ~105 onward).
+4. **Should this playbook itself change?** No change this cycle -- the
+   reduced-cadence rule, the dedup-by-url-not-title EXTRACT_PAPERS
+   discipline (caught the AssemblyAI/Hamming.ai third-time duplicate), and
+   the two-call-per-transition `advance` behavior all worked exactly as
+   documented, with no new friction surfaced.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `GENERATE_HYPOTHESES` would again
+be a pure no-op this cycle (the cap is still hit, and this cycle's 2 new
+papers didn't yield a testable angle anyway). Advancing to `SEARCH_PAPERS`
+instead, same reasoning as cycles 105-120: costs nothing, doesn't need
+Deepgram/OpenAI access, and keeps the literature base fresh for whenever a
+backlog slot does free up. Next scheduled reachability re-check is still
+due around cycle 128 (10 cycles after cycle 118's fresh live check;
+unchanged by this cycle, which only reused that result).
