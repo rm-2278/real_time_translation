@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-17",
   "spent_today_usd": 0.0,
   "daily_cap_usd": 7.0,
   "per_batch_cap_usd": 3.0,
@@ -464,6 +464,11 @@
       "at": "2026-12-14T12:08:42.857586+00:00",
       "amount_usd": 0.0,
       "note": "cycle 120 RUN_EXPERIMENTS: no new experiment run, all 5 queued hypotheses reconfirmed blocked (4 network via reduced-cadence reuse of cycle 118's probe -- 2 cycles old, well under 10-cycle tripwire due ~cycle 128; 1 human-time/missing-file)"
+    },
+    {
+      "at": "2026-12-17T00:09:43.212131+00:00",
+      "amount_usd": 0.0,
+      "note": "cycle 122 RUN_EXPERIMENTS: zero new experiments. DEEPGRAM_API_KEY/GOOGLE_API_KEY/OPENAI_API_KEY all set and ffmpeg present this session, but per reduced-cadence rule (4 cycles since cycle 118's last live check, under the 10-cycle tripwire due ~128) reused cycle 118's cached blocked results instead of re-probing: Deepgram listen-websocket upgrade handshake still mangled (3 queued hypotheses), api.openai.com still CONNECT-rejected (1 queued hypothesis). h-continuous-rating-cps-calibration remains blocked on human viewing time + a still-missing local video file. No live experiment run, zero spend."
     }
   ]
 }
