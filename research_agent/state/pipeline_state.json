@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 56,
-  "last_updated": "2026-12-17T00:08:02.463366+00:00",
+  "last_updated": "2026-12-17T00:08:31.886221+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4559,6 +4559,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-17T00:08:02.463351+00:00",
       "note": "SEARCH_PAPERS cycle 122: 1 new paper found (kharatyan2025-clin34-cascaded-vs-e2e-comparative-eval), deprioritized vendor-latency gap per cycle 121 reflection, all other candidates already present or excluded by precedent. Advancing to extract."
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-17T00:08:31.886209+00:00",
+      "note": "EXTRACT_PAPERS cycle 122: extracted kharatyan2025-clin34 via WebSearch fallback (WebFetch to clin34.leidenuniv.nl ENOTFOUND, host not in session's allowed network domains). Got abstract-level claims: human-eval 58.1/32.8/9.2 cascade/e2e/tie split, equal resource consumption, open question on automatic-metric reliability for ST."
     }
   ]
 }
