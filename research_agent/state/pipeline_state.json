@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 57,
-  "last_updated": "2026-12-17T12:09:32.473985+00:00",
+  "last_updated": "2026-12-17T12:09:36.969425+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4631,6 +4631,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-17T12:09:32.473973+00:00",
       "note": "Cycle 123: backlog already at cap (5 queued + 1 proposed/needs_human = 6/6 per PLAYBOOK counting rule), no new papers read this cycle to ground a new hypothesis in anyway -- no new hypotheses written, prioritizing depth over breadth per PLAYBOOK"
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-17T12:09:36.969410+00:00",
+      "note": "Cycle 123: no new proposed hypotheses this cycle to check-budget. pending_approval.json's single needs_human entry (h-judge-repeat-independent-batches-corrected-design, asked_at 2026-10-20) remains terminal per the documented self-approval-block precedent (reflections.md cycle 36) -- no human signal since. 5 hypotheses already queued (approval != needs_human) from prior cycles, satisfying the advance condition."
     }
   ]
 }
