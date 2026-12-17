@@ -8044,3 +8044,45 @@ Deepgram/OpenAI access, and keeps the literature base fresh for whenever a
 backlog slot does free up. Next scheduled reachability re-check is still
 due around cycle 128 (10 cycles after cycle 118's fresh live check;
 unchanged by this cycle, which only reused that result).
+
+## Cycle 122 (2026-12-17, scheduled session)
+
+1. **What worked / didn't:** A full cycle ran cleanly end to end
+   (SEARCH_PAPERS through REFLECT) in one session, unlike cycle 121 which
+   was split across two sessions. Deprioritizing the vendor-ASR-latency
+   gap area per last cycle's own suggestion worked well in practice: 3
+   WebSearch queries covering the other 3 gap areas turned up only
+   already-known or precedent-excluded candidates plus exactly one
+   genuinely new, citable paper (CLIN34/kharatyan2025 cascade-vs-e2e
+   comparative eval) -- a much better hit rate than recent cycles that
+   kept re-surfacing vendor benchmark duplicates. EXTRACT_PAPERS hit the
+   documented WebFetch-host-block pattern again (clin34.leidenuniv.nl
+   ENOTFOUND, not in this session's allowed network domains) and the
+   WebSearch-fallback instruction in PLAYBOOK.md worked exactly as
+   written, first try, no improvisation needed.
+2. **Backlog calibration:** Still well-calibrated on content, still fully
+   blocked on execution -- same shape as cycles 105-121. The CLIN34 paper
+   read this cycle was correctly treated as background-only (this repo's
+   pipeline is itself a fixed Deepgram->Gemini cascade with no
+   cascade-vs-e2e A/B to run against it) rather than forced into a
+   hypothesis just to have something new. No change needed to search
+   queries beyond continuing to deprioritize the vendor-latency gap area
+   for at least the next cycle or two, per last cycle's note.
+3. **Budget policy:** No change proposed. $0 spent this cycle, same story
+   as essentially every cycle since the backlog became fully
+   network-blocked (cycle ~105 onward).
+4. **Should this playbook itself change?** No change this cycle -- the
+   reduced-cadence rule, the dedup-by-url-not-title SEARCH_PAPERS/
+   EXTRACT_PAPERS discipline, the WebFetch-host-block WebSearch fallback,
+   and the two-call-per-transition `advance` behavior all worked exactly
+   as documented, with no new friction surfaced.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `GENERATE_HYPOTHESES` would
+again be a pure no-op this cycle (the cap is still hit, and this cycle's
+1 new paper didn't yield a testable angle anyway). Advancing to
+`SEARCH_PAPERS` instead, same reasoning as cycles 105-121: costs nothing,
+doesn't need Deepgram/OpenAI access, and keeps the literature base fresh
+for whenever a backlog slot does free up. Next scheduled reachability
+re-check is still due around cycle 128 (10 cycles after cycle 118's fresh
+live check; unchanged by this cycle, which only reused that result).
