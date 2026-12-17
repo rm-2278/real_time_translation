@@ -8086,3 +8086,53 @@ doesn't need Deepgram/OpenAI access, and keeps the literature base fresh
 for whenever a backlog slot does free up. Next scheduled reachability
 re-check is still due around cycle 128 (10 cycles after cycle 118's fresh
 live check; unchanged by this cycle, which only reused that result).
+
+## Cycle 123 (2026-12-17, scheduled session)
+
+1. **What worked / what didn't:** Full cycle completed in one session again
+   (SEARCH_PAPERS through REFLECT), same shape as cycles 105-122. Every
+   mechanical step (dedup-by-url-not-title, WebFetch-host-block handling,
+   reduced-cadence reuse, two-call-per-transition advance) worked exactly
+   as documented -- zero new friction this cycle. The one thing that
+   didn't work well was the literature search itself: 3 WebSearch queries
+   across the 3 non-deprioritized gap areas returned ONLY things already
+   in papers.json (by URL, confirmed, not just by title/topic similarity)
+   or aclanthology ids WebSearch couldn't resolve to a title/abstract at
+   all (and which this session correctly declined to stub speculatively).
+   Net: zero new papers, down from cycle 122's one genuine find (CLIN34).
+2. **Backlog calibration:** Still well-calibrated on content (6/6, same 5
+   queued + 1 needs_human composition as cycles 105-122), still fully
+   blocked on execution for the same two reasons (Deepgram WS mangling,
+   OpenAI CONNECT-reject) plus the one human-time/missing-file case. No
+   change needed to search queries' topical focus, but two consecutive
+   cycles (122, 123) of declining new-paper yield across the same 3 gap
+   areas suggests those areas may be approaching the same "well covered,
+   diminishing returns" state the vendor-ASR-latency area hit before it
+   was deprioritized. If cycle 124 or 125 also comes up empty on these
+   same 3 areas, that would be the trigger to apply the playbook's own
+   pivot-angle technique (mine never-cited papers in papers.json via
+   grounded_in) as the next cycle's search starting point instead of
+   repeating the same 3 queries a third/fourth time -- noted here as a
+   forward pointer, not acted on yet since one more data point is cheap
+   and this cycle alone isn't strong enough evidence to change tack.
+3. **Budget policy:** No change proposed. $0 spent this cycle, same as
+   essentially every cycle since the backlog became fully network-blocked
+   (cycle ~105 onward).
+4. **Should this playbook itself change?** No change this cycle -- every
+   documented rule (reduced-cadence cadence math, the aclanthology
+   WebFetch block's WebSearch-title fallback failing gracefully when even
+   that can't resolve an id, the JSON-append-via-python-script discipline
+   for several hypotheses sharing near-identical boilerplate text) worked
+   as written, with no new friction surfaced worth recording.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file), and this cycle's search added nothing new to
+read. Advancing to `GENERATE_HYPOTHESES` would again be a pure no-op (cap
+still hit, no new paper to ground anything in). Advancing to
+`SEARCH_PAPERS` instead, same reasoning as cycles 105-122: costs nothing,
+doesn't need Deepgram/OpenAI access, and keeps the literature base fresh
+for whenever a backlog slot does free up -- but see point 2 above re:
+switching to the pivot-angle (never-cited-papers) technique if the next
+cycle or two also comes up empty on the same 3 gap-area queries. Next
+scheduled reachability re-check is still due around cycle 128 (unchanged
+by this cycle, which only reused cycle 118's result).
