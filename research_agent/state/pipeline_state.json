@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 56,
-  "last_updated": "2026-12-17T00:09:11.811030+00:00",
+  "last_updated": "2026-12-17T00:09:18.421959+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4577,6 +4577,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-17T00:09:11.811017+00:00",
       "note": "GENERATE_HYPOTHESES cycle 122: backlog already at cap (5 queued + 1 proposed = 6/6). kharatyan2025-clin34 read this cycle yielded no new testable code-level angle (background-only, this repo's pipeline is itself a fixed cascade architecture with no cascade-vs-e2e A/B to run). No new hypotheses added per playbook depth-over-breadth rule; all 6 backlog entries already have approval resolved except h-judge-repeat-independent-batches-corrected-design (needs_human, unchanged, self-approval block precedent). Advancing to HUMAN_APPROVAL to re-check nothing new."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-17T00:09:18.421946+00:00",
+      "note": "HUMAN_APPROVAL cycle 122: no null/unresolved-approval entries to process (same as cycle 121). 5 hypotheses queued with approval already resolved (approved_by_human x3, auto_approved x2) and approval != needs_human, advancing to RUN_EXPERIMENTS per playbook. h-judge-repeat-independent-batches-corrected-design stays proposed/needs_human, untouched -- self-approval block precedent, no human signal received."
     }
   ]
 }
