@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 57,
-  "last_updated": "2026-12-17T12:09:23.662942+00:00",
+  "last_updated": "2026-12-17T12:09:28.164724+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4613,6 +4613,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-17T12:09:23.662925+00:00",
       "note": "Cycle 123: zero new 'found'-status papers from this cycle's SEARCH_PAPERS pass (all candidates already known/unconfirmable, see papers.json _websearch_note_cycle123); nothing to extract, pass through"
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-17T12:09:28.164706+00:00",
+      "note": "Cycle 123: nothing extracted this cycle (no found-status papers), nothing to read, pass through"
     }
   ]
 }
