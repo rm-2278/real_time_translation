@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 57,
-  "last_updated": "2026-12-17T12:09:28.164724+00:00",
+  "last_updated": "2026-12-17T12:09:28.287481+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4619,6 +4619,12 @@
       "to": "READ_PAPERS",
       "at": "2026-12-17T12:09:28.164706+00:00",
       "note": "Cycle 123: nothing extracted this cycle (no found-status papers), nothing to read, pass through"
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-17T12:09:28.287467+00:00",
+      "note": "Cycle 123: nothing read this cycle, pass through"
     }
   ]
 }
