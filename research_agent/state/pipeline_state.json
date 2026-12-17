@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 56,
-  "last_updated": "2026-12-17T00:09:18.421959+00:00",
+  "last_updated": "2026-12-17T00:09:54.320811+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4583,6 +4583,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-12-17T00:09:18.421946+00:00",
       "note": "HUMAN_APPROVAL cycle 122: no null/unresolved-approval entries to process (same as cycle 121). 5 hypotheses queued with approval already resolved (approved_by_human x3, auto_approved x2) and approval != needs_human, advancing to RUN_EXPERIMENTS per playbook. h-judge-repeat-independent-batches-corrected-design stays proposed/needs_human, untouched -- self-approval block precedent, no human signal received."
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-12-17T00:09:54.320771+00:00",
+      "note": "RUN_EXPERIMENTS cycle 122: nothing runnable. All 5 queued hypotheses re-confirmed blocked via reduced-cadence reuse (3 Deepgram-WS, 1 OpenAI, 1 human-viewing-time+missing-file). Zero API spend. Pass-through to ANALYZE_RESULTS per playbook (no direct RUN_EXPERIMENTS->WRITE_REPORT transition allowed)."
     }
   ]
 }
