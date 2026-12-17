@@ -469,6 +469,11 @@
       "at": "2026-12-17T00:09:43.212131+00:00",
       "amount_usd": 0.0,
       "note": "cycle 122 RUN_EXPERIMENTS: zero new experiments. DEEPGRAM_API_KEY/GOOGLE_API_KEY/OPENAI_API_KEY all set and ffmpeg present this session, but per reduced-cadence rule (4 cycles since cycle 118's last live check, under the 10-cycle tripwire due ~128) reused cycle 118's cached blocked results instead of re-probing: Deepgram listen-websocket upgrade handshake still mangled (3 queued hypotheses), api.openai.com still CONNECT-rejected (1 queued hypothesis). h-continuous-rating-cps-calibration remains blocked on human viewing time + a still-missing local video file. No live experiment run, zero spend."
+    },
+    {
+      "at": "2026-12-17T12:09:41.987365+00:00",
+      "amount_usd": 0.0,
+      "note": "cycle 123 RUN_EXPERIMENTS: zero new experiments. DEEPGRAM_API_KEY/GOOGLE_API_KEY set and ffmpeg present this session (checked directly), but per reduced-cadence rule (5 cycles since cycle 118's last live probe, under the 10-cycle tripwire due ~128) reused cycle 118's cached blocked results instead of re-probing: Deepgram listen-websocket upgrade handshake still mangled (4 queued hypotheses: h-review-short-acronym-keyterm-false-positive, h-dictionary-demonstration-augmented-prompt, h-context-window-size-retention-increase, plus the needs_human-blocked h-judge-repeat-independent-batches-corrected-design), api.openai.com still CONNECT-rejected (1 queued hypothesis: h-judge-cross-model-agreement-check). h-continuous-rating-cps-calibration remains blocked on human viewing time + a still-missing local video file. No live experiment run, zero spend."
     }
   ]
 }
