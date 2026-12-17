@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 56,
-  "last_updated": "2026-12-16T12:10:06.390765+00:00",
+  "last_updated": "2026-12-17T00:08:02.463366+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4553,6 +4553,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-16T12:10:06.390751+00:00",
       "note": "REFLECT cycle 121 -> cycle 122: backlog still full (6/6), still fully blocked (4 network, 1 human-time/file). Advancing to SEARCH_PAPERS (costs nothing, no Deepgram/OpenAI dependency) rather than a no-op GENERATE_HYPOTHESES pass, same reasoning as cycles 105-120."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-17T00:08:02.463351+00:00",
+      "note": "SEARCH_PAPERS cycle 122: 1 new paper found (kharatyan2025-clin34-cascaded-vs-e2e-comparative-eval), deprioritized vendor-latency gap per cycle 121 reflection, all other candidates already present or excluded by precedent. Advancing to extract."
     }
   ]
 }
