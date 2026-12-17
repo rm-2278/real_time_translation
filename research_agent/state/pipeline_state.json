@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 57,
-  "last_updated": "2026-12-17T00:10:59.641920+00:00",
+  "last_updated": "2026-12-17T12:09:23.662942+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4607,6 +4607,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-17T00:10:59.641905+00:00",
       "note": "REFLECT cycle 122 -> cycle 123: backlog still full (6/6), still fully blocked (4 network, 1 human-time/file). Advancing to SEARCH_PAPERS (costs nothing, no Deepgram/OpenAI dependency) rather than a no-op GENERATE_HYPOTHESES pass, same reasoning as cycles 105-121."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-17T12:09:23.662925+00:00",
+      "note": "Cycle 123: zero new 'found'-status papers from this cycle's SEARCH_PAPERS pass (all candidates already known/unconfirmable, see papers.json _websearch_note_cycle123); nothing to extract, pass through"
     }
   ]
 }
