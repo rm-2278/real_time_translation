@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 58,
-  "last_updated": "2026-12-18T00:08:37.716205+00:00",
+  "last_updated": "2026-12-18T12:08:41.234718+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4667,6 +4667,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-18T00:08:37.716189+00:00",
       "note": "Cycle 124: SEARCH_PAPERS done, 1 new paper stub (li2308-e2e-evaluation-low-latency-simulst, arXiv:2308.03415) added; 2 of 3 gap-area queries came up empty (duplicates only). arxiv.org WebFetch confirmed host-blocked again this session."
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-18T12:08:41.234692+00:00",
+      "note": "cycle 124: li2308-e2e-evaluation-low-latency-simulst extracted via WebSearch fallback (arxiv/ar5iv/aclanthology all ENOTFOUND this session)"
     }
   ]
 }
