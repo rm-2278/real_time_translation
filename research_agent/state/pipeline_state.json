@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 58,
-  "last_updated": "2026-12-18T12:08:41.234718+00:00",
+  "last_updated": "2026-12-18T12:09:41.039128+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4673,6 +4673,12 @@
       "to": "READ_PAPERS",
       "at": "2026-12-18T12:08:41.234692+00:00",
       "note": "cycle 124: li2308-e2e-evaluation-low-latency-simulst extracted via WebSearch fallback (arxiv/ar5iv/aclanthology all ENOTFOUND this session)"
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-18T12:09:41.039107+00:00",
+      "note": "cycle 124: READ_PAPERS complete (li2308-e2e-evaluation-low-latency-simulst summarized/cross-referenced, not transferable). Hypothesis backlog already full (5 queued + 1 proposed/needs_human = 6/6 per playbook cap); per GENERATE_HYPOTHESES rule, not adding new hypotheses this pass -- advancing pointer only, no new content written in this state. Next session should process the existing backlog (HUMAN_APPROVAL/RUN_EXPERIMENTS) rather than write more hypotheses."
     }
   ]
 }
