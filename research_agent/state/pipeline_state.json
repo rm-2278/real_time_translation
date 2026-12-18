@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 58,
-  "last_updated": "2026-12-17T12:10:53.414445+00:00",
+  "last_updated": "2026-12-18T00:08:37.716205+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4661,6 +4661,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-17T12:10:53.414430+00:00",
       "note": "Cycle 123 REFLECT complete: backlog full (6/6), still fully blocked, no new papers this cycle -- advancing to SEARCH_PAPERS for cycle 124 per reflections.md (same reasoning as cycles 105-122), with a forward-note to consider the pivot-angle (never-cited-papers) technique if the next cycle or two also comes up empty"
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-18T00:08:37.716189+00:00",
+      "note": "Cycle 124: SEARCH_PAPERS done, 1 new paper stub (li2308-e2e-evaluation-low-latency-simulst, arXiv:2308.03415) added; 2 of 3 gap-area queries came up empty (duplicates only). arxiv.org WebFetch confirmed host-blocked again this session."
     }
   ]
 }
