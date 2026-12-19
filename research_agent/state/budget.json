@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-19",
   "spent_today_usd": 0.0,
   "daily_cap_usd": 7.0,
   "per_batch_cap_usd": 3.0,
@@ -474,6 +474,11 @@
       "at": "2026-12-17T12:09:41.987365+00:00",
       "amount_usd": 0.0,
       "note": "cycle 123 RUN_EXPERIMENTS: zero new experiments. DEEPGRAM_API_KEY/GOOGLE_API_KEY set and ffmpeg present this session (checked directly), but per reduced-cadence rule (5 cycles since cycle 118's last live probe, under the 10-cycle tripwire due ~128) reused cycle 118's cached blocked results instead of re-probing: Deepgram listen-websocket upgrade handshake still mangled (4 queued hypotheses: h-review-short-acronym-keyterm-false-positive, h-dictionary-demonstration-augmented-prompt, h-context-window-size-retention-increase, plus the needs_human-blocked h-judge-repeat-independent-batches-corrected-design), api.openai.com still CONNECT-rejected (1 queued hypothesis: h-judge-cross-model-agreement-check). h-continuous-rating-cps-calibration remains blocked on human viewing time + a still-missing local video file. No live experiment run, zero spend."
+    },
+    {
+      "at": "2026-12-19T12:09:06.077540+00:00",
+      "amount_usd": 0.0,
+      "note": "cycle 124 RUN_EXPERIMENTS: zero new experiments. DEEPGRAM_API_KEY/GOOGLE_API_KEY/OPENAI_API_KEY all set and ffmpeg present this session (checked directly), but per reduced-cadence rule (last fresh probe cycle 118, only 6 cycles ago, under the 10-cycle tripwire) no new live probe was run. Reused cycle 118's results: Deepgram listen-websocket still HTTP 400 upgrade-mangled, api.openai.com still CONNECT-rejected. All 5 queued hypotheses remain blocked (4 network, 1 human-viewing-time)."
     }
   ]
 }
