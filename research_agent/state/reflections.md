@@ -8136,3 +8136,71 @@ switching to the pivot-angle (never-cited-papers) technique if the next
 cycle or two also comes up empty on the same 3 gap-area queries. Next
 scheduled reachability re-check is still due around cycle 128 (unchanged
 by this cycle, which only reused cycle 118's result).
+
+## Cycle 124 (2026-12-19, scheduled session)
+
+1. **What worked / what didn't:** Picked up mid-cycle (session started at
+   `HUMAN_APPROVAL`, with `SEARCH_PAPERS`->`GENERATE_HYPOTHESES` already
+   done by the prior invocation) and completed `HUMAN_APPROVAL` through
+   `REFLECT` in one session, same shape as cycles 105-123. Every
+   mechanical step worked as documented: the lone `proposed` hypothesis
+   was correctly recognized as already-escalated (no attempt to
+   self-approve it), the reduced-cadence rule correctly avoided a fresh
+   live probe (only 6 cycles since cycle 118, well under the 10-cycle
+   tripwire), and the python-script JSON-append discipline for the 4
+   environment-blocked hypotheses' shared boilerplate note worked cleanly
+   on the first try. One process note worth recording: this session
+   initially advanced `HUMAN_APPROVAL -> RUN_EXPERIMENTS` and committed
+   before remembering to call `orchestrator.py log-cost 0.0` for the
+   zero-spend pass -- caught by comparing against cycle 123's report,
+   which explicitly mentions a `log-cost` call, before writing the
+   cycle-124 report. Logged it as a separate follow-up commit. Worth
+   flagging for a future session: the RUN_EXPERIMENTS section of
+   PLAYBOOK.md doesn't explicitly say to call `log-cost` for a *zero*-spend
+   pass, only "never skip log-cost after an experiment that used real API
+   calls" -- but the established convention across cycles 116-123 is to
+   log a `$0.0` entry every cycle regardless, for a clean audit trail of
+   "checked and spent nothing" vs. "never checked". Not changing the
+   playbook text for this since it's a minor convention, not a correctness
+   issue, but noting it here so a future session doesn't have to
+   re-discover it from the budget.json history.
+2. **Backlog calibration:** Still well-calibrated on content (6/6, same 5
+   queued + 1 needs_human composition as cycles 105-123), still fully
+   blocked on execution for the same two network reasons (Deepgram WS
+   mangling, OpenAI CONNECT-reject) plus the one human-time/missing-file
+   case. On search queries: cycle 123's reflection flagged that 2
+   consecutive empty/low-yield cycles (122, 123) on the same 3 gap-area
+   queries would be the trigger to switch to the playbook's pivot-angle
+   (never-cited-papers) technique. Cycle 124 (handled by the prior
+   invocation before this session started) found 1 new paper
+   (`li2308-e2e-evaluation-low-latency-simulst`) but it turned out to be
+   an evaluation-framework/benchmarking paper with nothing transferable
+   into this repo's own code -- not a true zero, but not a useful hit
+   either. Combined with cycle 123's genuine zero, that's now 2
+   consecutive cycles of effectively no new testable ground truth from the
+   same 3 queries. Recommending the next `SEARCH_PAPERS` pass (whenever
+   the pipeline next reaches it) switch to the pivot-angle technique
+   (grep `papers.json` for paper ids never referenced in any hypothesis's
+   `grounded_in`) instead of repeating the same 3 gap-area queries a
+   third/fourth time.
+3. **Budget policy:** No change proposed. $0 spent this cycle, same as
+   essentially every cycle since the backlog became fully network-blocked
+   (cycle ~105 onward).
+4. **Should this playbook itself change?** No change to PLAYBOOK.md text
+   this cycle. Considered adding an explicit "log a $0.0 cost entry even
+   for a no-spend RUN_EXPERIMENTS pass" line per point 1 above, but this
+   is already consistently the de facto convention (visible in
+   budget.json's cost_log across cycles 116-123) and codifying it felt
+   like scope creep for a cycle with no other friction -- flagging it here
+   instead in case a future session finds the same gap repeatedly and
+   decides it's worth a one-line playbook addition then.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `GENERATE_HYPOTHESES` would
+again be a pure no-op (cap still hit). Advancing to `SEARCH_PAPERS`
+instead, same reasoning as cycles 105-123 -- but per point 2 above, the
+next `SEARCH_PAPERS` pass should use the pivot-angle (never-cited-papers)
+technique rather than repeating the same 3 gap-area queries a third time,
+since 2 consecutive cycles (123, 124) have yielded nothing testable from
+them. Next scheduled reachability re-check is still due around cycle 128
+(unchanged by this cycle, which only reused cycle 118's result).
