@@ -8204,3 +8204,59 @@ technique rather than repeating the same 3 gap-area queries a third time,
 since 2 consecutive cycles (123, 124) have yielded nothing testable from
 them. Next scheduled reachability re-check is still due around cycle 128
 (unchanged by this cycle, which only reused cycle 118's result).
+
+## Cycle 125 (2026-12-20, scheduled session)
+
+1. **What worked / didn't:** Resumed cleanly from cycle 124's committed
+   state (current_state=EXTRACT_PAPERS, one `found` paper waiting:
+   vaugrante2610-judge-design-choices-systematic-comparison, found via
+   cycle 124's changed-search-angle pass). Extraction followed the
+   established arxiv.org-EGRESS_BLOCKED -> WebSearch-fallback workaround
+   cleanly (roboticscenter.ai secondary-summary mirror was also
+   ENOTFOUND, consistent with this sandbox's narrow network allowlist).
+   Combined EXTRACT_PAPERS+READ_PAPERS into one pass (status jumped
+   found -> read directly), matching the de-facto precedent set by every
+   other paper in this corpus -- PLAYBOOK.md's literal text describes an
+   intermediate "extracted" status that, empirically, no paper has ever
+   actually sat in. Not flagging this as a playbook defect worth editing
+   this cycle (it's a harmless simplification, not a source of confusion
+   or wasted work), but noting it here in case a future session wants to
+   tidy the wording.
+2. **Backlog calibration:** Unchanged -- still 6/6 (5 queued + 1
+   proposed/needs_human), still fully blocked on execution (4 by the
+   same two long-standing network blocks, 1 by human-time + a missing
+   local file). The new paper (vaugrante2610) didn't suggest a new
+   testable angle distinct from what's already queued or already tested
+   in the judge-reliability-thread -- it's corroborating evidence for
+   the already-tested cross-model-agreement line, not a fresh hypothesis
+   seed. On search queries: cycle 124's forward note (switch to the
+   pivot-angle/never-cited-papers technique after 2 consecutive thin
+   gap-area-query cycles) was already acted on by the prior session for
+   this cycle's SEARCH_PAPERS pass and found this one paper -- a modest
+   hit, not a zero, but also not a new actionable angle for THIS repo's
+   own code. Given the backlog is capped and blocked regardless of how
+   many more papers are read, the next SEARCH_PAPERS pass should keep
+   using the pivot-angle (never-cited papers in `grounded_in`) technique
+   rather than returning to the stale gap-area queries, but there's
+   genuinely limited marginal value in reading more papers at all until
+   either (a) the backlog has room (it won't, until a queued hypothesis
+   actually gets tested) or (b) a paper surfaces a hypothesis needing
+   zero live API access, which would bypass the current execution
+   block entirely.
+3. **Budget policy:** No change proposed. $0 spent this cycle, same as
+   every cycle since the backlog became fully network-blocked
+   (cycle ~105 onward).
+4. **Should this playbook itself change?** No edit this cycle. See
+   point 1 above for a minor, non-blocking wording gap (the literal
+   "extracted" intermediate status) noted for a future tidy-up pass, not
+   acted on now since it isn't causing any actual confusion or rework.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `GENERATE_HYPOTHESES` would
+again be a pure no-op (cap still hit, and the one new paper read this
+cycle doesn't suggest an executable-now hypothesis). Advancing to
+`SEARCH_PAPERS` instead, same reasoning as cycles 105-124 -- next
+`SEARCH_PAPERS` pass should continue the pivot-angle (never-cited-papers)
+technique per point 2 above. Next scheduled Deepgram-WS/OpenAI
+reachability re-check is still due around cycle 128 (unchanged by this
+cycle, which only reused cycle 118's result).
