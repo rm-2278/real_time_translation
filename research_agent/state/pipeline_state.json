@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 59,
-  "last_updated": "2026-12-20T12:09:53.000202+00:00",
+  "last_updated": "2026-12-20T12:10:00.314005+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4733,6 +4733,12 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2026-12-20T12:09:53.000180+00:00",
       "note": "cycle 125: READ_PAPERS done for vaugrante2610. Cross-referenced against results.csv judge-reliability-thread; no duplicate test needed, complements already-tested cross-model-agreement line."
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-20T12:10:00.313973+00:00",
+      "note": "cycle 125: GENERATE_HYPOTHESES no-op - backlog already at cap (5 queued + 1 proposed = 6/6), proposed entry already has approval=needs_human set (not unfinished HUMAN_APPROVAL work). No new hypotheses added per PLAYBOOK.md backlog-depth-over-breadth rule."
     }
   ]
 }
