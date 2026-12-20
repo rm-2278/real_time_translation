@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 59,
-  "last_updated": "2026-12-19T12:10:21.278822+00:00",
+  "last_updated": "2026-12-20T00:09:00.130750+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4715,6 +4715,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-19T12:10:21.278802+00:00",
       "note": "Cycle 124 REFLECT complete: backlog full (6/6), still fully blocked, zero API spend. Advancing to SEARCH_PAPERS for cycle 125 per reflections.md, with a forward-note to switch to the pivot-angle (never-cited-papers) technique next search pass since cycles 123-124 both yielded nothing testable from the same 3 gap-area queries."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-20T00:09:00.130732+00:00",
+      "note": "Cycle 125 SEARCH_PAPERS complete: 1 new paper stubbed (vaugrante2610-judge-design-choices-systematic-comparison, arXiv:2610.05094), found via a changed search angle (LLM-judge rating-scale design, following up on the never-cited li2601 paper) per cycle-124 reflections.md's forward note to stop repeating the 3 stale gap-area queries. Backlog unaffected (SEARCH_PAPERS does not touch hypotheses.json); still 6/6 full and network-blocked per cycle 124. Advancing to EXTRACT_PAPERS for the 1 new stub."
     }
   ]
 }
