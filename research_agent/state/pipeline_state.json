@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 59,
-  "last_updated": "2026-12-20T00:09:00.130750+00:00",
+  "last_updated": "2026-12-20T12:09:53.000202+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4721,6 +4721,18 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-20T00:09:00.130732+00:00",
       "note": "Cycle 125 SEARCH_PAPERS complete: 1 new paper stubbed (vaugrante2610-judge-design-choices-systematic-comparison, arXiv:2610.05094), found via a changed search angle (LLM-judge rating-scale design, following up on the never-cited li2601 paper) per cycle-124 reflections.md's forward note to stop repeating the 3 stale gap-area queries. Backlog unaffected (SEARCH_PAPERS does not touch hypotheses.json); still 6/6 full and network-blocked per cycle 124. Advancing to EXTRACT_PAPERS for the 1 new stub."
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-20T12:09:38.636334+00:00",
+      "note": "cycle 125: extracted + read vaugrante2610-judge-design-choices-systematic-comparison via WebSearch fallback (arxiv.org WebFetch EGRESS_BLOCKED); summary+key_findings written, status=read. Combined EXTRACT_PAPERS+READ_PAPERS in one pass per established precedent (no paper has ever been left sitting at status=extracted)."
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-20T12:09:53.000180+00:00",
+      "note": "cycle 125: READ_PAPERS done for vaugrante2610. Cross-referenced against results.csv judge-reliability-thread; no duplicate test needed, complements already-tested cross-model-agreement line."
     }
   ]
 }
