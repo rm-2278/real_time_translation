@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 60,
-  "last_updated": "2026-12-21T00:08:32.532869+00:00",
+  "last_updated": "2026-12-21T12:08:43.985799+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4775,6 +4775,18 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-21T00:08:32.532847+00:00",
       "note": "cycle 126: found 2 new judge-reliability papers (koupaei2026-inlg language-neutrality, koupaei2610-prompting-strategy-depends-on-judge) via fresh WebSearch pass; ~15 other candidate URLs already in corpus, checked by URL not title"
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-21T12:08:39.571002+00:00",
+      "note": "cycle 126: 2 found papers (koupaei2026-inlg cross-lingual judge, koupaei2610/Mehrabi prompting-strategy-x-judge) extracted via WebSearch fallback and read; summary+key_findings written; cross-referenced vs experiments/results.csv+judge-* JSONs, no existing experiment tests either paper's specific angle"
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-21T12:08:43.985784+00:00",
+      "note": "cycle 126: advancing to GENERATE_HYPOTHESES per playbook; backlog already at cap (6/6: 5 queued + 1 needs_human), expect pass-through"
     }
   ]
 }
