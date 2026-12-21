@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "REFLECT",
-  "cycle": 60,
-  "last_updated": "2026-12-21T12:10:30.110482+00:00",
+  "current_state": "SEARCH_PAPERS",
+  "cycle": 61,
+  "last_updated": "2026-12-21T12:11:05.055375+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4817,6 +4817,12 @@
       "to": "REFLECT",
       "at": "2026-12-21T12:10:30.110463+00:00",
       "note": "cycle 126: Japanese report written, advancing to REFLECT"
+    },
+    {
+      "from": "REFLECT",
+      "to": "SEARCH_PAPERS",
+      "at": "2026-12-21T12:11:05.055356+00:00",
+      "note": "cycle 126 REFLECT: backlog still full (6/6) and still blocked (4 network, 1 human-time/file); GENERATE_HYPOTHESES would be a no-op. Advancing to SEARCH_PAPERS for cycle 127, same reasoning as cycles 105-125. Next pass should continue judge-reliability gap-area queries (found 2 hits this cycle) or the pivot-angle never-cited-papers technique. Next Deepgram-WS/OpenAI reachability re-check due ~cycle 128."
     }
   ]
 }
