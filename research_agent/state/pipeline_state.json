@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 60,
-  "last_updated": "2026-12-20T12:11:54.174163+00:00",
+  "last_updated": "2026-12-21T00:08:32.532869+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4769,6 +4769,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-20T12:11:54.174126+00:00",
       "note": "cycle 125 -> 126: backlog still full (6/6) and blocked (4 network, 1 human-time/file); vaugrante2610 corroborated the already-tested cross-model-agreement line without suggesting a new executable-now hypothesis. Next SEARCH_PAPERS pass should continue the pivot-angle (never-cited-papers) technique."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-21T00:08:32.532847+00:00",
+      "note": "cycle 126: found 2 new judge-reliability papers (koupaei2026-inlg language-neutrality, koupaei2610-prompting-strategy-depends-on-judge) via fresh WebSearch pass; ~15 other candidate URLs already in corpus, checked by URL not title"
     }
   ]
 }
