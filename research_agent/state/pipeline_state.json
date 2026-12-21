@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "WRITE_REPORT",
   "cycle": 60,
-  "last_updated": "2026-12-21T12:09:05.233964+00:00",
+  "last_updated": "2026-12-21T12:09:52.380697+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4799,6 +4799,18 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-12-21T12:09:05.233946+00:00",
       "note": "cycle 126 HUMAN_APPROVAL: pass-through, all hypotheses already have approval set (approved_by_human x3, auto_approved x2, needs_human x1), nothing new to process. Advancing with 5 queued+approvable hypotheses."
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-12-21T12:09:52.342046+00:00",
+      "note": "cycle 126: no new experiment data to analyze (RUN_EXPERIMENTS was a pure blocked pass-through), passing straight through per playbook's RUN_EXPERIMENTS-blocked procedure"
+    },
+    {
+      "from": "ANALYZE_RESULTS",
+      "to": "WRITE_REPORT",
+      "at": "2026-12-21T12:09:52.380680+00:00",
+      "note": "cycle 126: nothing to analyze, advancing to write the Japanese cycle report"
     }
   ]
 }
