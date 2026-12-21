@@ -8260,3 +8260,62 @@ cycle doesn't suggest an executable-now hypothesis). Advancing to
 technique per point 2 above. Next scheduled Deepgram-WS/OpenAI
 reachability re-check is still due around cycle 128 (unchanged by this
 cycle, which only reused cycle 118's result).
+
+## Cycle 126 (2026-12-21, scheduled session)
+
+1. **What worked / didn't:** Resumed cleanly from cycle 125's committed
+   state (current_state=EXTRACT_PAPERS, two `found` papers waiting from
+   cycle 125's SEARCH_PAPERS pass). Both extractions hit the same
+   aclanthology.org/arxiv.org EGRESS_BLOCKED/ENOTFOUND pattern as every
+   prior cycle and fell back to WebSearch cleanly. Combined EXTRACT_PAPERS
+   + READ_PAPERS into one pass again (found -> read directly), same
+   de-facto simplification cycle 125 already noted as harmless and not
+   worth a playbook edit.
+2. **Backlog calibration:** Unchanged -- still 6/6 (5 queued + 1
+   proposed/needs_human), still fully blocked on execution. Both new
+   papers this cycle are corroborating/extending literature for the
+   judge-reliability thread, not fresh executable angles: both would need
+   a *second* live judge call (a non-EN-JA target language, or a second
+   judge model) to actually test their specific claims against this
+   repo's own judge, which is new API spend under conditions already
+   blocked (Deepgram-WS) or at minimum untested-but-plausible
+   (api.openai.com, already CONNECT-rejected; a second Gemini model would
+   dodge that but still needs live reachability, already used up by the
+   existing queued h-judge-cross-model-agreement-check). Correctly did
+   NOT force a new hypothesis onto an already-capped backlog just because
+   two new papers were read -- folded them as supporting literature
+   instead, per the explicit PLAYBOOK.md guidance to prioritize backlog
+   processing over backlog growth.
+3. **Budget policy:** No change proposed. $0 spent this cycle, same as
+   every cycle since the backlog became fully network-blocked
+   (cycle ~105 onward).
+4. **Should this playbook itself change?** No edit this cycle, but
+   flagging one minor, non-blocking observation for a future tidy-up:
+   the SEARCH_PAPERS-stage stub for koupaei2610-prompting-strategy-
+   depends-on-judge-multilingual had `authors: "unconfirmed"` and an id
+   prefix (`koupaei2610`) that visually suggests the same author as the
+   OTHER new paper found the same cycle (koupaei2026-inlg...), purely
+   because both searches surfaced in the same pass and the id was
+   assigned before author verification. EXTRACT_PAPERS this cycle
+   confirmed they are unrelated papers (actual authors Mehrabi/
+   Aliannejadi/Siro) -- no harm done since PLAYBOOK.md's existing
+   SEARCH_PAPERS dedup note already says to compare by `url`, not title/
+   id, but a reader skimming `papers.json` ids alone could be misled into
+   assuming common authorship. Not editing the playbook for a first
+   occurrence (per this file's own established bar of writing down a
+   technique/pitfall only once it's recurred), just noting it here in
+   case a future session wants to add "don't let an unverified id imply
+   authorship" to the SEARCH_PAPERS dedup note if this pattern recurs.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `GENERATE_HYPOTHESES` would
+again be a pure no-op (cap still hit, and neither paper read this cycle
+suggests an executable-now hypothesis). Advancing to `SEARCH_PAPERS`
+instead, same reasoning as cycles 105-125 -- next `SEARCH_PAPERS` pass
+should keep using the pivot-angle (never-cited-papers in `grounded_in`)
+technique, or continue the judge-reliability gap-area queries that found
+two papers this cycle (a better hit rate than the two thin cycles before
+it), whichever a fresh look suggests is more promising. Next scheduled
+Deepgram-WS/OpenAI reachability re-check is still due around cycle 128
+(2 cycles from now; unchanged by this cycle, which only reused cycle
+118's result).
