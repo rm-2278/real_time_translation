@@ -8319,3 +8319,49 @@ it), whichever a fresh look suggests is more promising. Next scheduled
 Deepgram-WS/OpenAI reachability re-check is still due around cycle 128
 (2 cycles from now; unchanged by this cycle, which only reused cycle
 118's result).
+
+## Cycle 127 (2026-12-22, scheduled session)
+
+1. **What worked / didn't:** The full pipeline ran cleanly end-to-end
+   (SEARCH_PAPERS -> ... -> REFLECT) in one pass, consistent with every
+   cycle since the network block set in. SEARCH_PAPERS correctly
+   re-confirmed the cycle-110 rejection of Rating Roulette (2510.27106)
+   and applied the same non-MT-specific filtering criterion to a new
+   candidate (2608.24419, construct validity) rather than stubbing it
+   just because it was new. Nothing broke; no JSON corruption; ruff not
+   invoked since no code was written this cycle (no experiment ran).
+2. **Backlog calibration:** Still full (6/6: 5 queued + 1
+   proposed/needs_human), still blocked the same way as every cycle
+   since ~105 (4 network-dependent, 1 human-time/missing-file). Correctly
+   did NOT force a new hypothesis onto an already-capped, already-blocked
+   backlog just because a SEARCH_PAPERS pass ran -- there was nothing new
+   to ground one in anyway. Search queries were reasonable (judge-
+   reliability gap area plus a direct kappa-ceiling-effect follow-up) but
+   yielded nothing new; worth trying a genuinely different angle next
+   time (e.g. vendor ASR latency benchmark refresh, or the never-cited-
+   papers pivot technique) rather than repeating the same judge-
+   reliability query verbatim, since that angle has now returned "nothing
+   new" for several consecutive cycles (110, ~118-126, 127).
+3. **Budget policy:** No change proposed. $0 spent this cycle, same as
+   every cycle since the backlog became fully network-blocked
+   (cycle ~105 onward). Total spend remains unchanged at ~$4.29.
+4. **Should this playbook itself change?** No edit this cycle. One
+   observation worth flagging for a future session rather than acting on
+   now: the reduced-cadence tripwire (10 cycles since last live probe,
+   last live-checked cycle 118) will come due next cycle (128) per the
+   running count every recent cycle's blocked_reason notes have kept.
+   The playbook's existing cadence logic already handles this correctly
+   without needing a change -- just flagging so cycle 128 actually does
+   the fresh probe rather than defaulting to another reuse out of habit.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file), and this cycle's SEARCH_PAPERS pass found
+nothing new to ground a hypothesis on. Advancing to `GENERATE_HYPOTHESES`
+would again be a pure no-op. Advancing to `SEARCH_PAPERS` instead, same
+reasoning as cycles 105-126 -- next `SEARCH_PAPERS` pass should try a
+genuinely different angle (vendor ASR latency benchmark refresh, or the
+never-cited-papers-in-grounded_in pivot technique) rather than repeating
+the same judge-reliability query that has now returned nothing new for
+several cycles running. Next Deepgram-WS/OpenAI reachability re-check is
+due next cycle (128) per the 10-cycle tripwire (last live-checked cycle
+118).
