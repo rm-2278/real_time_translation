@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 61,
-  "last_updated": "2026-12-22T00:07:53.711741+00:00",
+  "last_updated": "2026-12-22T00:08:07.200975+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4829,6 +4829,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-22T00:07:53.711718+00:00",
       "note": "cycle 127 SEARCH_PAPERS: 4 WebSearch queries, zero new on-topic/testable papers found (literature base saturated, consistent with cycle 91/110). Re-confirmed Rating Roulette (2510.27106) stays unstubbed per cycle-110 decision; evaluated and rejected one new general-judge candidate (2608.24419, construct validity) on the same non-MT-specific filtering criterion. Nothing to extract -- pure pass-through to EXTRACT_PAPERS."
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-22T00:08:07.200938+00:00",
+      "note": "cycle 127 EXTRACT_PAPERS: no 'found'-status papers exist (0 found, 135 read, 2 duplicate) -- pass-through, nothing to extract."
     }
   ]
 }
