@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "spent_today_usd": 0.0,
   "daily_cap_usd": 7.0,
   "per_batch_cap_usd": 3.0,
@@ -489,6 +489,11 @@
       "at": "2026-12-21T12:09:47.630370+00:00",
       "amount_usd": 0.0,
       "note": "cycle 126 RUN_EXPERIMENTS: no experiment run - all 5 queued hypotheses blocked (4 network: Deepgram-WS/OpenAI, reused cycle 118 result per reduced-cadence rule, 8 cycles since last live probe, tripwire due ~128; 1 human-time+missing-file: h-continuous-rating-cps-calibration). Zero spend."
+    },
+    {
+      "at": "2026-12-22T00:09:26.737313+00:00",
+      "amount_usd": 0.0,
+      "note": "cycle 127: zero-spend, all 5 queued hypotheses blocked (4 network per reduced-cadence reuse of cycle-118 result, 1 human-viewing-time + missing source file)"
     }
   ]
 }
