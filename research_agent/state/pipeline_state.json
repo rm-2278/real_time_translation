@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 62,
-  "last_updated": "2026-12-22T00:10:26.555429+00:00",
+  "last_updated": "2026-12-22T12:08:23.312686+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4877,6 +4877,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-22T00:10:26.555407+00:00",
       "note": "cycle 127 REFLECT: backlog still full (6/6) and still blocked (4 network, 1 human-time/file); this cycle's SEARCH_PAPERS pass found nothing new. GENERATE_HYPOTHESES would be a no-op. Advancing to SEARCH_PAPERS for cycle 128, same reasoning as cycles 105-126, but next pass should try a different angle (vendor ASR latency benchmark refresh, or never-cited-papers pivot) since the judge-reliability query has returned nothing new for several cycles. Next Deepgram-WS/OpenAI reachability re-check is due next cycle (128, 10-cycle tripwire since cycle 118)."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-22T12:08:23.312658+00:00",
+      "note": "cycle 128 SEARCH_PAPERS: stubbed 1 new paper (koudounas2026-compass-s2st-benchmark, arXiv:2606.03241, cascade-vs-e2e S2ST benchmark). Gemini 4 Live Translate / LiveLingo vendor news and ReSCUE sign-language paper surfaced, rejected as off-topic/non-actionable."
     }
   ]
 }
