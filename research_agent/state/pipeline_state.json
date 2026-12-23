@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 62,
-  "last_updated": "2026-12-23T12:07:58.895396+00:00",
+  "last_updated": "2026-12-23T12:08:08.077375+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4901,6 +4901,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-23T12:07:58.895367+00:00",
       "note": "cycle 128 GENERATE_HYPOTHESES: backlog still at cap (6/6: 5 queued + 1 proposed/needs_human). Not adding new hypotheses per PLAYBOOK backlog-cap rule, even though READ_PAPERS surfaced a plausible new zero-cost angle (metric-redundancy analysis inspired by koudounas2026-compass-s2st-benchmark) -- that angle is noted for a future cycle once the backlog has room, not written up now. Prioritizing processing the existing queue instead."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-23T12:08:08.077346+00:00",
+      "note": "cycle 128 HUMAN_APPROVAL: pass-through, all hypotheses already have approval set (approved_by_human/auto_approved x5 queued, needs_human x1 terminal per WAITING_APPROVAL self-approval-block precedent, confirmed still in pending_approval.json). Nothing new to process. Advancing with 5 queued+approvable hypotheses."
     }
   ]
 }
