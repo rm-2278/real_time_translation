@@ -8365,3 +8365,60 @@ the same judge-reliability query that has now returned nothing new for
 several cycles running. Next Deepgram-WS/OpenAI reachability re-check is
 due next cycle (128) per the 10-cycle tripwire (last live-checked cycle
 118).
+
+## Cycle 128 (2026-12-23, scheduled session)
+
+1. **What worked / what didn't:** The vendor-benchmark-style SEARCH_PAPERS
+   angle tried this cycle (per cycle 127's own suggestion) found one
+   genuinely new paper, koudounas2026-compass-s2st-benchmark (arXiv:2606.03241),
+   via WebSearch fallback (arxiv.org WebFetch still ENOTFOUND, unchanged from
+   every prior cycle). READ_PAPERS went cleanly this time: cross-referencing
+   against experiments/results.csv and git log confirmed no overlap with
+   prior work, and the paper's correlation-filtering/metric-reduction
+   methodology (not its TTS/naturalness findings, which don't apply -- this
+   repo has no speech-out component) surfaced a concrete, novel, zero-cost
+   retroactive-analysis angle: checking whether this repo's own metric set
+   (chrF, fidelity-judge, flicker/erasure) is as redundant/correlated as
+   COMPASS found its 46 S2ST metrics to be. What didn't work: the backlog
+   was already at cap (6/6) going into GENERATE_HYPOTHESES, so this new
+   angle could not be written up as a hypothesis this cycle -- it's recorded
+   in this cycle's Japanese report and here instead, for whenever the
+   backlog has room.
+2. **Backlog calibration:** Still stuck at the 6/6 cap with the same
+   composition as cycles 119-127 (5 queued, all network/human-blocked; 1
+   proposed/needs_human, self-approval-blocked). The cap itself isn't the
+   problem -- the real bottleneck is that nothing in the backlog can
+   actually be *tested* (RUN_EXPERIMENTS) to free up a slot, since 4/5
+   queued hypotheses need live Deepgram-WS or OpenAI access and the 5th
+   needs a human. This is a structural stall, not a hypothesis-quality
+   problem: the backlog is reasonably well-calibrated in content, just
+   unable to drain. SEARCH_PAPERS queries should keep rotating angles
+   (vendor refresh this cycle; try the never-cited-papers-in-grounded_in
+   pivot technique next, since it hasn't been used since cycle 65) so that
+   when the network block eventually lifts (or a human frees up the
+   self-approval-blocked entry, or provides the missing video file), there
+   is a ready, varied set of grounded candidates rather than a pile of
+   near-duplicates.
+3. **Budget policy:** No change proposed. $0 spent this cycle (confirmed via
+   a fresh live probe, not just a cadence-reused figure). Total spend
+   remains unchanged at ~$4.29.
+4. **Should this playbook itself change?** No edit this cycle. The
+   reduced-cadence tripwire worked exactly as designed: it correctly forced
+   a fresh probe this cycle (10 cycles since cycle 118) rather than another
+   silent reuse, and the fresh probe reproduced the identical block on both
+   Deepgram-WS and OpenAI -- no false positive, no missed environment
+   change. Nothing to fix here.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). This cycle's READ_PAPERS pass did surface a
+new, concrete, $0 hypothesis angle (metric-redundancy, grounded in
+koudounas2026-compass-s2st-benchmark), so GENERATE_HYPOTHESES is not
+starved for ideas -- it's starved for backlog room, which only draining
+(via a successful RUN_EXPERIMENTS or a human signal) can fix, not another
+SEARCH_PAPERS pass. Advancing to `SEARCH_PAPERS` anyway for cycle 129, same
+reasoning as cycles 105-127 (keep the literature pipeline moving so ideas
+are ready whenever room opens up), but next pass should try the
+never-cited-papers-in-grounded_in pivot technique (unused since cycle 65)
+rather than another vendor/benchmark-style query. Next Deepgram-WS/OpenAI
+reachability re-check is due cycle 138 per the 10-cycle tripwire (last
+live-checked this cycle, 128).
