@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 62,
-  "last_updated": "2026-12-23T12:07:45.707294+00:00",
+  "last_updated": "2026-12-23T12:07:58.895396+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4895,6 +4895,12 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2026-12-23T12:07:45.707270+00:00",
       "note": "cycle 128 READ_PAPERS: summarized koudounas2026-compass-s2st-benchmark (offline S2ST metric-reduction benchmark), marked read. Cross-referenced against experiments/results.csv, experiments/*.json, and git log: no existing hypothesis tests multi-metric correlation/redundancy among this repo's own metrics, and the repo has no TTS/speech-out component so the paper's architecture/naturalness findings don't transfer -- only its correlation-filtering methodology is a plausible new zero-cost angle."
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-23T12:07:58.895367+00:00",
+      "note": "cycle 128 GENERATE_HYPOTHESES: backlog still at cap (6/6: 5 queued + 1 proposed/needs_human). Not adding new hypotheses per PLAYBOOK backlog-cap rule, even though READ_PAPERS surfaced a plausible new zero-cost angle (metric-redundancy analysis inspired by koudounas2026-compass-s2st-benchmark) -- that angle is noted for a future cycle once the backlog has room, not written up now. Prioritizing processing the existing queue instead."
     }
   ]
 }
