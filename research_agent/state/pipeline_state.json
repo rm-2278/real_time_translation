@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 62,
-  "last_updated": "2026-12-22T12:08:23.312686+00:00",
+  "last_updated": "2026-12-23T00:08:38.216627+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4883,6 +4883,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-22T12:08:23.312658+00:00",
       "note": "cycle 128 SEARCH_PAPERS: stubbed 1 new paper (koudounas2026-compass-s2st-benchmark, arXiv:2606.03241, cascade-vs-e2e S2ST benchmark). Gemini 4 Live Translate / LiveLingo vendor news and ReSCUE sign-language paper surfaced, rejected as off-topic/non-actionable."
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-23T00:08:38.216594+00:00",
+      "note": "Cycle 128 EXTRACT_PAPERS: extracted koudounas2026-compass-s2st-benchmark via WebSearch fallback (arxiv.org WebFetch ENOTFOUND, same egress block as every prior cycle). Pulled concrete numbers: 46 metrics/8 dimensions/1248 configs on FLEURS+CVSS, >30pct best-worst gap on naturalness/speaker-preservation but few-point gap on translation quality, 46->10 metric reduction preserving rankings (~2.5x faster eval), human-validation rho>=0.90 for top domain metrics. Flagged caveat: this is an offline S2ST (speech-out/TTS) benchmark, not streaming/simultaneous and not text-only -- applicability to this repo's cascade ASR->LLM-text pipeline needs assessment during READ_PAPERS cross-reference, not assumed from the SEARCH_PAPERS stub alone."
     }
   ]
 }
