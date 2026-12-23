@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "spent_today_usd": 0.0,
   "daily_cap_usd": 7.0,
   "per_batch_cap_usd": 3.0,
@@ -494,6 +494,11 @@
       "at": "2026-12-22T00:09:26.737313+00:00",
       "amount_usd": 0.0,
       "note": "cycle 127: zero-spend, all 5 queued hypotheses blocked (4 network per reduced-cadence reuse of cycle-118 result, 1 human-viewing-time + missing source file)"
+    },
+    {
+      "at": "2026-12-23T12:09:14.863408+00:00",
+      "amount_usd": 0.0,
+      "note": "cycle 128 RUN_EXPERIMENTS: fresh live reachability probe (10-cycle tripwire due this cycle) - deepgram REST 200, gemini REST 200, openai CONNECT-rejected 403, Deepgram listen-WS still HTTP 400 upgrade-mangled. No experiment run - all 5 queued hypotheses blocked (4 network: Deepgram-WS/OpenAI; 1 human-time+missing-file: h-continuous-rating-cps-calibration). Zero spend."
     }
   ]
 }
