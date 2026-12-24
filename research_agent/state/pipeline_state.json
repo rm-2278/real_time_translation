@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 63,
-  "last_updated": "2026-12-24T12:07:45.319206+00:00",
+  "last_updated": "2026-12-24T12:08:53.445470+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4961,6 +4961,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-12-24T12:07:45.319193+00:00",
       "note": "cycle 129 HUMAN_APPROVAL: pass-through, all hypotheses already have approval set (approved_by_human x3, auto_approved x2 queued, needs_human x1 terminal per WAITING_APPROVAL self-approval block, already recorded in pending_approval.json). Nothing new to process."
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-12-24T12:08:53.445458+00:00",
+      "note": "cycle 129: no new experiment data to analyze (RUN_EXPERIMENTS was a pure blocked pass-through, reused cycle 128's fresh reachability result per reduced-cadence rule). All 5 queued hypotheses remain blocked (4 network, 1 file/human-time). Passing straight through per playbook's RUN_EXPERIMENTS-blocked procedure."
     }
   ]
 }
