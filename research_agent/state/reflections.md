@@ -8422,3 +8422,70 @@ never-cited-papers-in-grounded_in pivot technique (unused since cycle 65)
 rather than another vendor/benchmark-style query. Next Deepgram-WS/OpenAI
 reachability re-check is due cycle 138 per the 10-cycle tripwire (last
 live-checked this cycle, 128).
+
+## Cycle 129 (2026-12-24, scheduled session)
+
+1. **What worked / didn't:** Resumed cleanly from the prior scheduled
+   firing's committed state (SEARCH_PAPERS -> EXTRACT_PAPERS already done,
+   zero new paper stubs). This session ran EXTRACT_PAPERS through REFLECT
+   in one sitting, committing after every state transition per the hard
+   rule. EXTRACT_PAPERS/READ_PAPERS were both genuine no-op pass-throughs
+   (0 'found'-status papers in papers.json, same as cycles 123/127).
+   GENERATE_HYPOTHESES stayed a no-op too (backlog unchanged at 6/6).
+   RUN_EXPERIMENTS correctly applied the reduced-cadence rule this time:
+   cycle 128 had just run a fresh live Deepgram-WS/OpenAI probe (both
+   confirmed blocked), and only 1 cycle had elapsed since then (next
+   live re-check not due until cycle 138), so this cycle reused that
+   result instead of re-probing -- exactly the behavior the rule is
+   designed to produce, with no ambiguity about whether a fresh check was
+   warranted. Appended dated re-confirmation notes (via the inline
+   python-script method, not the Edit tool, since several hypotheses
+   already shared near-identical trailing boilerplate from past cycles)
+   to all 5 queued hypotheses' blocked_reason fields: 4 citing the reused
+   network result, 1 (h-continuous-rating-cps-calibration) citing a fresh
+   but cheap local check (video/ directory still absent) that is not
+   covered by the reduced-cadence rule at all, since that rule is
+   specifically about host reachability checks, not local file-existence
+   checks. Nothing went wrong this cycle; no near-misses to report.
+2. **Backlog calibration:** Still stuck at the 6/6 cap with the same
+   composition as cycles 119-128 (5 queued, all network/human-blocked; 1
+   proposed/needs_human, self-approval-blocked). This cycle's own
+   SEARCH_PAPERS pass (logged in papers.json's `_websearch_note_cycle129`)
+   used the standard gap-area queries again rather than the never-cited-
+   papers-in-grounded_in pivot technique that cycle 128's reflection
+   explicitly flagged as worth trying next (unused since cycle 65) -- and,
+   predictably, came up with zero new testable candidates, the same
+   saturation result as cycles 91/110/123/127 on these same query angles.
+   That pivot suggestion is still outstanding and should actually be tried
+   next SEARCH_PAPERS pass rather than deferred again; repeating the same
+   gap-area queries a 5th time (91, 110, 123, 127, 129) without trying the
+   flagged alternative is the kind of thing this section exists to catch.
+   The deeper bottleneck is unchanged from cycle 128's diagnosis: the
+   backlog cannot drain because 4/5 queued hypotheses need live
+   Deepgram-WS or OpenAI access and the 5th needs a human, so even a
+   successful literature search cannot free a slot by itself.
+3. **Budget policy:** No change proposed. $0 spent this cycle (via the
+   reused cycle-128 result, not a fresh probe -- consistent with the
+   reduced-cadence rule's intent that reuse is itself zero-cost and
+   zero-risk when the tripwire conditions aren't met). Total spend
+   remains unchanged at ~$4.29.
+4. **Should this playbook itself change?** No edit this cycle. The
+   reduced-cadence rule, the WAITING_APPROVAL self-approval-block
+   precedent, and the EXTRACT_PAPERS/READ_PAPERS pass-through pattern all
+   worked exactly as documented, with no new edge case surfacing. The one
+   actionable gap is procedural, not a playbook defect: this cycle's own
+   SEARCH_PAPERS pass should have used the never-cited-papers pivot
+   technique per cycle 128's forward note and didn't -- noted above in
+   point 2 as a direct instruction for next cycle's SEARCH_PAPERS, not a
+   playbook wording problem.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `SEARCH_PAPERS` for cycle 130,
+same reasoning as cycles 105-129 (keep the literature pipeline moving so
+ideas are ready whenever room opens up), but next cycle's SEARCH_PAPERS
+pass should actually use the never-cited-papers-in-grounded_in pivot
+technique (flagged by cycle 128, restated here after cycle 129 again
+skipped it) instead of another standard gap-area query pass. Next
+Deepgram-WS/OpenAI reachability re-check remains due cycle 138 per the
+10-cycle tripwire (last live-checked cycle 128, unchanged by this cycle's
+reuse).
