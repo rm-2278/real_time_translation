@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 63,
-  "last_updated": "2026-12-24T12:07:39.256886+00:00",
+  "last_updated": "2026-12-24T12:07:45.319206+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4955,6 +4955,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-24T12:07:39.256875+00:00",
       "note": "cycle 129 GENERATE_HYPOTHESES: backlog still at cap (6/6: 5 queued + 1 proposed/needs_human). No new papers read this cycle to ground a new hypothesis anyway. Not adding new hypotheses per PLAYBOOK backlog-cap rule."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-24T12:07:45.319193+00:00",
+      "note": "cycle 129 HUMAN_APPROVAL: pass-through, all hypotheses already have approval set (approved_by_human x3, auto_approved x2 queued, needs_human x1 terminal per WAITING_APPROVAL self-approval block, already recorded in pending_approval.json). Nothing new to process."
     }
   ]
 }
