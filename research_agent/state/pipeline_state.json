@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 63,
-  "last_updated": "2026-12-24T12:07:26.032452+00:00",
+  "last_updated": "2026-12-24T12:07:33.989343+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4943,6 +4943,12 @@
       "to": "READ_PAPERS",
       "at": "2026-12-24T12:07:26.032436+00:00",
       "note": "cycle 129 EXTRACT_PAPERS: no 'found'-status papers exist (0 found, 136 read, 2 duplicate) -- pass-through, nothing to extract."
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-24T12:07:33.989328+00:00",
+      "note": "cycle 129 READ_PAPERS: no papers in found/extracted status to read -- pass-through."
     }
   ]
 }
