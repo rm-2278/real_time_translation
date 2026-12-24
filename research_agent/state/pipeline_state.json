@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 63,
-  "last_updated": "2026-12-24T00:08:48.364371+00:00",
+  "last_updated": "2026-12-24T12:07:26.032452+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4937,6 +4937,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-24T00:08:48.364343+00:00",
       "note": "cycle 129 SEARCH_PAPERS complete, zero new paper stubs found (literature base saturated on standard gap-area queries); nothing new to extract this cycle but advancing per state machine. Stopping here per this firing's one-bounded-unit-of-work instruction."
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-24T12:07:26.032436+00:00",
+      "note": "cycle 129 EXTRACT_PAPERS: no 'found'-status papers exist (0 found, 136 read, 2 duplicate) -- pass-through, nothing to extract."
     }
   ]
 }
