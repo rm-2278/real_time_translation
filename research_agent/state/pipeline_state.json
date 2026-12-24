@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 63,
-  "last_updated": "2026-12-24T12:07:33.989343+00:00",
+  "last_updated": "2026-12-24T12:07:39.256886+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4949,6 +4949,12 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2026-12-24T12:07:33.989328+00:00",
       "note": "cycle 129 READ_PAPERS: no papers in found/extracted status to read -- pass-through."
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-24T12:07:39.256875+00:00",
+      "note": "cycle 129 GENERATE_HYPOTHESES: backlog still at cap (6/6: 5 queued + 1 proposed/needs_human). No new papers read this cycle to ground a new hypothesis anyway. Not adding new hypotheses per PLAYBOOK backlog-cap rule."
     }
   ]
 }
