@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "ANALYZE_RESULTS",
+  "current_state": "WRITE_REPORT",
   "cycle": 63,
-  "last_updated": "2026-12-24T12:08:53.445470+00:00",
+  "last_updated": "2026-12-24T12:08:57.444990+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4967,6 +4967,12 @@
       "to": "ANALYZE_RESULTS",
       "at": "2026-12-24T12:08:53.445458+00:00",
       "note": "cycle 129: no new experiment data to analyze (RUN_EXPERIMENTS was a pure blocked pass-through, reused cycle 128's fresh reachability result per reduced-cadence rule). All 5 queued hypotheses remain blocked (4 network, 1 file/human-time). Passing straight through per playbook's RUN_EXPERIMENTS-blocked procedure."
+    },
+    {
+      "from": "ANALYZE_RESULTS",
+      "to": "WRITE_REPORT",
+      "at": "2026-12-24T12:08:57.444978+00:00",
+      "note": "cycle 129: nothing to analyze, advancing to write the Japanese cycle report"
     }
   ]
 }
