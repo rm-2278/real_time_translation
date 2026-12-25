@@ -8548,3 +8548,57 @@ terminology-list augmentation) to see if a second paper exists that tests
 the exact mechanism h-dictionary-demonstration-augmented-prompt proposes,
 since briva2605 corroborates the general premise but not that specific
 mechanism.
+
+
+## Cycle 131 (2026-12-25, scheduled session)
+
+1. **What worked / didn't:** Following up on cycle 130's reflection
+   suggestion (probe "demonstration-sentence augmentation" specifically)
+   worked cleanly: found 2 genuinely new papers (moerman2026-eamt-fuzzy-
+   match-asylum-mt, mutal2025-wmt-icl-medical-translation-factors) that
+   corroborate and add concrete, actionable detail to
+   h-dictionary-demonstration-augmented-prompt, rather than re-finding
+   already-known literature. mutal2025 in particular is a good catch: it
+   turns an implicit design choice (one demonstration sentence) into an
+   explicitly justified one (1-3 register-matched examples capture most
+   of the gain), and flags a concrete thing to state explicitly in that
+   hypothesis's eventual result_summary (register match, not retrieval
+   sophistication, is the likely driver here, since the demonstration
+   comes from the same clip). Correctly did NOT write a new hypothesis
+   for this material since the backlog is at cap -- enriching an existing
+   queued hypothesis's grounding instead is the right move when a
+   SEARCH_PAPERS/READ_PAPERS pass surfaces good material but
+   GENERATE_HYPOTHESES has no room. Didn't try anything that failed this
+   cycle; nothing to report as not working.
+2. **Backlog calibration:** Unchanged at 6/6 (5 queued, all
+   network/human-blocked; 1 proposed/needs_human, self-approval-blocked).
+   Now 13 consecutive cycles (119-131) at a full-but-frozen backlog. As
+   cycle 130 already noted, this is a structural bottleneck (4/5 queued
+   need live Deepgram-WS/OpenAI, 1/5 needs a human-supplied file), not a
+   literature problem -- this cycle's literature work improved hypothesis
+   *quality* (a better-justified, better-caveated write-up for when it
+   finally runs) but, as expected, did not and could not free a backlog
+   slot. Worth stating again so a future cycle doesn't keep expecting
+   SEARCH_PAPERS alone to fix RUN_EXPERIMENTS.
+3. **Budget policy:** No change proposed. $0 spent this cycle (reused
+   cycle 128's reachability result per the reduced-cadence rule). Total
+   spend unchanged at ~$4.29.
+4. **Should this playbook itself change?** No edit this cycle. The
+   playbook already explicitly allows (and this cycle used) enriching an
+   existing hypothesis's grounded_in/description during READ_PAPERS/
+   GENERATE_HYPOTHESES instead of writing a new one when the backlog is
+   full -- no gap found here worth codifying as a new named technique,
+   since the existing "don't exceed 6 queued/proposed" rule already
+   implies this as the natural fallback; it just hadn't been exercised
+   explicitly and narrated as such in a reflections.md entry before.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `SEARCH_PAPERS` for cycle 132.
+Next Deepgram-WS/OpenAI reachability re-check remains due cycle ~138 per
+the 10-cycle tripwire (last live-checked cycle 128, unchanged by this
+cycle's reuse). Since this cycle's literature angle (demonstration-sentence
+augmentation) turned up good material without exhausting the topic space,
+a future cycle could either continue mining it for a second never-cited
+angle, or pivot to a different never-cited-paper angle per the
+pivot-angle technique if this one feels tapped out by then -- no strong
+recommendation either way yet.
