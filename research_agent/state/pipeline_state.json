@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 64,
-  "last_updated": "2026-12-24T12:10:19.437152+00:00",
+  "last_updated": "2026-12-25T00:09:19.120471+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4985,6 +4985,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-24T12:10:19.437139+00:00",
       "note": "cycle 129 REFLECT: backlog still full (6/6), still blocked (4 network, 1 human-time/file). Next SEARCH_PAPERS pass should use the never-cited-papers-in-grounded_in pivot technique (flagged cycle 128, skipped again this cycle) instead of repeating standard gap-area queries."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-25T00:09:19.120454+00:00",
+      "note": "2 new found-status papers from cycle 130 never-cited-pivot search (briva2605-glossary-augmented-gemini-vs-nmt-rockart, subtitlecpu2607-deployment-driven-idle-prefill)"
     }
   ]
 }
