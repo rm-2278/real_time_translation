@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 65,
-  "last_updated": "2026-12-25T00:12:46.493428+00:00",
+  "last_updated": "2026-12-25T12:08:13.774212+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5039,6 +5039,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-25T00:12:46.493407+00:00",
       "note": "cycle 131 begins; backlog still full, reasoning per cycle 130 reflections.md"
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-25T12:08:13.774196+00:00",
+      "note": "cycle 131: SEARCH_PAPERS continued the demonstration-sentence-augmentation angle flagged by cycle 130's reflection. Added 2 new paper stubs not already in papers.json: moerman2026-eamt-fuzzy-match-asylum-mt, mutal2025-wmt-icl-medical-translation-factors. Confirmed domainknowledge2025 (already read/grounding h-dictionary-demonstration-augmented-prompt) remains the best match for the specific mechanism; a broader SimulST architecture search found nothing new/usable. Advancing to EXTRACT_PAPERS."
     }
   ]
 }
