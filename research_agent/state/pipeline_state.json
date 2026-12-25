@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 64,
-  "last_updated": "2026-12-25T00:10:59.933577+00:00",
+  "last_updated": "2026-12-25T00:11:13.069420+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5009,6 +5009,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-25T00:10:59.933556+00:00",
       "note": "cycle 130 GENERATE_HYPOTHESES: backlog at 6/6 cap (5 queued + 1 proposed/needs_human), no new hypothesis written per cap rule; the 2 new papers read this cycle (briva2605, subtitlecpu2607) are catalogued for whenever a slot opens"
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-25T00:11:13.069399+00:00",
+      "note": "cycle 130 HUMAN_APPROVAL: no new hypotheses proposed this cycle (cap full); 5 hypotheses already queued with approval != needs_human (auto_approved/approved_by_human), advancing per playbook rule"
     }
   ]
 }
