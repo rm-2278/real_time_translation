@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 65,
-  "last_updated": "2026-12-25T12:09:37.258702+00:00",
+  "last_updated": "2026-12-25T12:10:09.074429+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5069,6 +5069,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-12-25T12:09:37.258685+00:00",
       "note": "cycle 131: HUMAN_APPROVAL - re-checked all 6 backlog entries; no approval still unset/proposed-without-decision (the 1 proposed entry is already needs_human, terminal per WAITING_APPROVAL). 5 hypotheses queued with approval != needs_human. Advancing to RUN_EXPERIMENTS."
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-12-25T12:10:09.074413+00:00",
+      "note": "cycle 131: RUN_EXPERIMENTS re-confirm blocked (reused cycle 128 reachability result per reduced-cadence rule, 3 cycles elapsed, tripwire due ~138). All 5 queued hypotheses blocked (4 network: Deepgram-WS/OpenAI; 1 human-time+missing-file). Nothing to analyze, pass through to ANALYZE_RESULTS."
     }
   ]
 }
