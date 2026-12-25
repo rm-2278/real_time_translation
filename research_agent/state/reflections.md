@@ -8489,3 +8489,62 @@ skipped it) instead of another standard gap-area query pass. Next
 Deepgram-WS/OpenAI reachability re-check remains due cycle 138 per the
 10-cycle tripwire (last live-checked cycle 128, unchanged by this cycle's
 reuse).
+
+## Cycle 130 (2026-12-25, scheduled session)
+
+1. **What worked / didn't:** The never-cited-papers-pivot technique, applied
+   this time to inform SEARCH_PAPERS query *angles* (rather than literally
+   mining for GENERATE_HYPOTHESES grounding, since the backlog is full
+   anyway) worked better than another repeat of the same 3 gap-area queries:
+   found 2 genuinely new, non-duplicate papers (briva2605, subtitlecpu2607)
+   after 5 straight zero/near-zero-yield cycles (91, 110, 123, 127, 129) on
+   the old queries. One of the two (briva2605) is unusually directly
+   relevant -- an independent corroboration of the premise behind the
+   already-queued h-dictionary-demonstration-augmented-prompt hypothesis,
+   using the same model family (Gemini). Correctly did NOT let this trigger
+   adding a new hypothesis or editing that hypothesis's grounded_in list
+   this cycle (both would be GENERATE_HYPOTHESES-state scope-creep while
+   the backlog sits at cap) -- just catalogued the corroboration in
+   papers.json's cross_reference_check_cycle130 field for later use. The
+   other new paper (subtitlecpu2607) was correctly identified as
+   non-applicable (needs local-model inference control this repo's
+   API-only architecture doesn't have) by actually checking config.py/
+   CLAUDE.md rather than assuming from the abstract alone, consistent with
+   this file's standing "verify empirically" discipline.
+2. **Backlog calibration:** Unchanged at 6/6 (5 queued, all
+   network/human-blocked; 1 proposed/needs_human, self-approval-blocked).
+   This is now the 12th consecutive cycle at a full-but-frozen backlog
+   (119-130). The deeper bottleneck is structural, not literature-driven:
+   4/5 queued hypotheses need live Deepgram-WS or OpenAI access and the
+   5th needs a human to supply a file, so even a maximally productive
+   literature pass cannot free a slot. The pivot technique helped literature
+   *quality* this cycle but does not and cannot address this bottleneck --
+   worth stating plainly so a future cycle doesn't keep expecting SEARCH_PAPERS
+   improvements alone to unblock RUN_EXPERIMENTS.
+3. **Budget policy:** No change proposed. $0 spent this cycle (via the
+   reused cycle-128 reachability result, consistent with the reduced-cadence
+   rule). Total spend unchanged at ~$4.29.
+4. **Should this playbook itself change?** No edit this cycle. One
+   clarification worth noting for whoever edits this file next: the
+   playbook's "pivot-angle technique" paragraph is written under
+   GENERATE_HYPOTHESES (finding grounding for a NEW hypothesis), but this
+   cycle applied its underlying idea -- mine what's under-explored in
+   papers.json -- one state earlier, during SEARCH_PAPERS, to choose better
+   web-search queries instead of repeating saturated ones. This worked and
+   is a reasonable extension of the technique's spirit, but the playbook
+   text doesn't currently say this is allowed. Not editing the file this
+   cycle since it isn't actually unclear or wrong, just silent on this
+   specific reuse -- flagging in case a future cycle wants to formalize it
+   as its own named technique under SEARCH_PAPERS instead of relying on
+   each session to reinvent the connection.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `SEARCH_PAPERS` for cycle 131.
+Next Deepgram-WS/OpenAI reachability re-check remains due cycle ~138 per
+the 10-cycle tripwire (last live-checked cycle 128, unchanged by this
+cycle's reuse). Suggest cycle 131's SEARCH_PAPERS continue probing the
+"demonstration-sentence augmentation" angle specifically (not just
+terminology-list augmentation) to see if a second paper exists that tests
+the exact mechanism h-dictionary-demonstration-augmented-prompt proposes,
+since briva2605 corroborates the general premise but not that specific
+mechanism.
