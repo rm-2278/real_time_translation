@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 64,
-  "last_updated": "2026-12-25T00:09:19.120471+00:00",
+  "last_updated": "2026-12-25T00:10:59.933577+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -4991,6 +4991,24 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-25T00:09:19.120454+00:00",
       "note": "2 new found-status papers from cycle 130 never-cited-pivot search (briva2605-glossary-augmented-gemini-vs-nmt-rockart, subtitlecpu2607-deployment-driven-idle-prefill)"
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-25T00:10:03.493529+00:00",
+      "note": "cycle 130: 2 papers extracted (briva2605 directly relevant to queued h-dictionary-demonstration-augmented-prompt; subtitlecpu2607 low applicability, API-only arch has no local-prefill lever)"
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-25T00:10:53.936148+00:00",
+      "note": "cycle 130: 2 papers read (briva2605 corroborates already-queued h-dictionary-demonstration-augmented-prompt premise but doesn't pre-answer it; subtitlecpu2607 confirmed non-applicable, API-only arch has no local-prefill lever)"
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-25T00:10:59.933556+00:00",
+      "note": "cycle 130 GENERATE_HYPOTHESES: backlog at 6/6 cap (5 queued + 1 proposed/needs_human), no new hypothesis written per cap rule; the 2 new papers read this cycle (briva2605, subtitlecpu2607) are catalogued for whenever a slot opens"
     }
   ]
 }
