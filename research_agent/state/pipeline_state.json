@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 65,
-  "last_updated": "2026-12-25T12:08:37.044258+00:00",
+  "last_updated": "2026-12-25T12:09:18.469459+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5051,6 +5051,12 @@
       "to": "READ_PAPERS",
       "at": "2026-12-25T12:08:37.044242+00:00",
       "note": "cycle 131: EXTRACT_PAPERS - pulled concrete claims for both new paper stubs via WebSearch-abstract fallback (aclanthology.org WebFetch still ENOTFOUND). Advancing to READ_PAPERS."
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-25T12:09:18.469444+00:00",
+      "note": "cycle 131: READ_PAPERS - summaries/key_findings for 2 new papers, cross-referenced experiments/ (no near-miss, demonstration-sentence mechanism genuinely untried). Advancing to GENERATE_HYPOTHESES."
     }
   ]
 }
