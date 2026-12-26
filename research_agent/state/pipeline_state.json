@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 66,
-  "last_updated": "2026-12-26T00:09:09.331669+00:00",
+  "last_updated": "2026-12-26T00:09:18.174726+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5111,6 +5111,12 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2026-12-26T00:09:09.331648+00:00",
       "note": "cycle 132 READ_PAPERS: wrote summary+key_findings for duan2506-dat and epa2309, both status=read. Cross-referenced experiments/results.csv and git log for demonstration/paraphrase-augmentation coverage -- none found, no duplication risk. Enriched h-dictionary-demonstration-augmented-prompt's grounded_in (backlog at cap, no new hypothesis written) rather than proposing a new one."
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2026-12-26T00:09:18.174701+00:00",
+      "note": "cycle 132 GENERATE_HYPOTHESES: backlog at 6/6 cap (5 queued + 1 proposed/needs_human), no new hypothesis written per playbook cap rule. Enrichment of h-dictionary-demonstration-augmented-prompt already done during READ_PAPERS."
     }
   ]
 }
