@@ -8602,3 +8602,50 @@ a future cycle could either continue mining it for a second never-cited
 angle, or pivot to a different never-cited-paper angle per the
 pivot-angle technique if this one feels tapped out by then -- no strong
 recommendation either way yet.
+
+
+## Cycle 132 (2026-12-26, scheduled session)
+
+1. **What worked / didn't:** Continued cycle 131's suggested angle
+   (demonstration-sentence augmentation) and found 2 more genuinely new,
+   relevant papers (duan2506-dat, epa2309-easy-prompt-augmentation) via
+   WebSearch, URL-deduped against the existing 142-entry papers.json before
+   stubbing (caught several re-surfacing near-duplicates -- nemo-iwslt2026,
+   pinchast2026, alibastr2025, koshkin2026-hikari -- confirming the
+   dedup-by-url discipline this playbook already calls for works correctly
+   and is worth the extra grep). WebFetch on arxiv.org was EGRESS_BLOCKED
+   again this session (ENOTFOUND, consistent with cycle 14/131's
+   aclanthology.org block, now also covering arxiv.org directly); the
+   WebSearch abstract-fallback worked cleanly for both papers, no blocker
+   there. Nothing failed outright this cycle.
+2. **Backlog calibration:** Still 6/6 (5 queued, 1 proposed/needs_human) --
+   now 14 consecutive cycles (119-132) at a full-but-frozen backlog. As
+   both cycle 130 and 131 already noted, this is a structural bottleneck
+   (4/5 queued need live Deepgram-WS/OpenAI, 1/5 needs a human-supplied
+   file + viewing time), not a literature problem. This cycle's literature
+   work again improved an existing hypothesis's grounding/justification
+   rather than freeing a backlog slot, which is the correct and expected
+   outcome given the cap -- a third consecutive cycle demonstrating the
+   "enrich instead of add" fallback is now a well-worn, reliable pattern,
+   not something that needs further documentation.
+3. **Budget policy:** No change proposed. $0 spent this cycle (reused
+   cycle 128's reachability result per the reduced-cadence rule, only 4
+   cycles elapsed, tripwire due ~138). Total spend unchanged at ~$4.29.
+4. **Should this playbook itself change?** No edit this cycle. Found
+   nothing unclear or wrong in the playbook text while executing this
+   cycle -- the reduced-cadence rule, the GENERATE_HYPOTHESES cap-priority
+   rule, and the WebFetch-blocked fallback all applied cleanly and exactly
+   as written, with no ambiguity encountered.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `SEARCH_PAPERS` for cycle 133.
+Next Deepgram-WS/OpenAI reachability re-check remains due cycle ~138 per
+the 10-cycle tripwire (last live-checked cycle 128, unchanged by this
+cycle's reuse). The demonstration-sentence-augmentation literature angle
+has now been mined across cycles 98/105?/131/132 -- a future cycle should
+consider checking whether it still has untapped material, or pivot to a
+different never-cited-paper angle per the pivot-angle technique if it
+feels exhausted by then (86 papers are currently never-cited in
+grounded_in, though per the playbook's own caveat most of those are
+already-read papers simply not yet grounding a hypothesis because the
+backlog is full, not necessarily fresh search targets).
