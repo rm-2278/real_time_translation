@@ -3186,10 +3186,16 @@
       "url": "https://arxiv.org/abs/2506.00507",
       "venue": "ACL 2025 Findings",
       "year": 2025,
-      "status": "extracted",
+      "status": "read",
       "source": "websearch_cycle132",
       "extracted_via": "websearch_fallback_cycle132_egress_blocked_arxiv",
-      "extracted_claims": "DAT (Demonstration Augmentation for Translation, Lee et al., ACL 2025 Findings, KAIST): prior in-context demo selection methods assume a human-annotated demonstration pool, impractical for low-resource languages. DAT instead has the LLM generate its own in-context example pairs using only its own generative/linguistic ability, no external vocab or monolingual corpora needed. Reported superior translation quality vs baselines specifically on low-resource language pairs where human-annotated pairs are scarce. Code public at github.com/aiclaudev/DAT."
+      "extracted_claims": "DAT (Demonstration Augmentation for Translation, Lee et al., ACL 2025 Findings, KAIST): prior in-context demo selection methods assume a human-annotated demonstration pool, impractical for low-resource languages. DAT instead has the LLM generate its own in-context example pairs using only its own generative/linguistic ability, no external vocab or monolingual corpora needed. Reported superior translation quality vs baselines specifically on low-resource language pairs where human-annotated pairs are scarce. Code public at github.com/aiclaudev/DAT.",
+      "summary": "Proposes DAT (Demonstration Augmentation for Translation): instead of requiring a human-annotated demonstration pool (hard for low-resource language pairs), the LLM generates its own in-context source/target example pairs using only its own generative and linguistic ability, with no external vocabulary or monolingual corpus. Evaluated on low-resource MT directions; reports better translation quality than baselines that either skip demonstrations or rely on scarce human-annotated pools.",
+      "key_findings": [
+        "Self-generated demonstrations can outperform having no demonstration pool at all, specifically for low-resource directions where a human-annotated pool is scarce.",
+        "Framed as an alternative to retrieval when no real demonstration pool exists -- but does not claim to beat a REAL retrieved demonstration when one is actually available, which is this repos situation (a real ground-truth JA sentence already exists in experiments/refs/).",
+        "Relevant caveat for h-dictionary-demonstration-augmented-prompt: this paper is evidence for the retrieval-vs-generation tradeoff only in the low-resource/no-pool case, not a counter-argument to the already-grounded domainknowledge2025 retrieval-beats-generation finding this repos hypothesis relies on, since a real retrieved pair is available here."
+      ]
     },
     {
       "id": "epa2309-easy-prompt-augmentation-multi-source-target",
@@ -3197,10 +3203,16 @@
       "url": "https://arxiv.org/abs/2309.04725",
       "venue": "arXiv preprint",
       "year": 2023,
-      "status": "extracted",
+      "status": "read",
       "source": "websearch_cycle132",
       "extracted_via": "websearch_fallback_cycle132_egress_blocked_arxiv",
-      "extracted_claims": "EPA (Easy Prompt Augmentation, Lu and Lam, CUHK, arXiv 2309.04725): addresses the cost of hand-writing few-shot demonstrations. Generates paraphrased versions of demonstrations to create multiple sources and multiple targets that paraphrase each other, rather than reusing one fixed demonstration verbatim. Reports gains on both understanding and generation tasks including MT across many languages. Relevant caution for this repos one-demonstration design: copying a single fixed demonstration risks overfitting/brittleness that paraphrase-based variation is meant to avoid."
+      "extracted_claims": "EPA (Easy Prompt Augmentation, Lu and Lam, CUHK, arXiv 2309.04725): addresses the cost of hand-writing few-shot demonstrations. Generates paraphrased versions of demonstrations to create multiple sources and multiple targets that paraphrase each other, rather than reusing one fixed demonstration verbatim. Reports gains on both understanding and generation tasks including MT across many languages. Relevant caution for this repos one-demonstration design: copying a single fixed demonstration risks overfitting/brittleness that paraphrase-based variation is meant to avoid.",
+      "summary": "EPA generates paraphrased versions of few-shot demonstrations (multiple sources and multiple targets that paraphrase each other) instead of reusing one fixed hand-written demonstration verbatim, to reduce the cost of writing demonstrations and reduce overfitting to a single fixed example. Reports gains on both understanding and generation tasks including MT across many languages.",
+      "key_findings": [
+        "Motivation: a single fixed, verbatim demonstration risks the model overfitting/pattern-matching to that exact example rather than generalizing the underlying terminology rule.",
+        "Fix: generate several paraphrased source/target variants of the same demonstration and present multiple variants rather than one fixed pair.",
+        "Relevant caveat for h-dictionary-demonstration-augmented-prompt: that hypothesis currently plans exactly one fixed real demonstration sentence. EPAs finding suggests a possible follow-up variant (if the single-demonstration version shows a real effect but a human later wants to push further) of adding 1-2 paraphrased variants of the same real sentence rather than only the single verbatim one -- but this is a secondary refinement, not a reason to change the current already-approved, already-queued experiment design."
+      ]
     }
   ],
   "_websearch_note_cycle107": "SEARCH_PAPERS cycle 107 (2026-11-30, scheduled run): ran 3 WebSearch queries on fresh angles (cascade-vs-e2e update, EN-JA disfluency repair via LLM prompting, context-window-retention follow-up to InfiniSST) rather than another judge-pairwise-noise variant, since the judge-reliability thread already got 2 new papers last cycle (rogan2026/fiedler2026) and the backlog is capped at 6/6 anyway. 1 genuinely new stub added: kumar2026-mind-the-pause-disfluency-aware-objective-tuning (see its own _found_note_cycle107 for the full reasoning and the 2 candidates deliberately NOT stubbed). All other candidates confirmed as pre-existing duplicates by URL/arXiv id, not just title, per the cycle-82 lesson. Advancing to EXTRACT_PAPERS for this 1 new stub.",
