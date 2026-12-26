@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 66,
-  "last_updated": "2026-12-25T12:11:21.582584+00:00",
+  "last_updated": "2026-12-26T00:08:03.304144+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5093,6 +5093,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-25T12:11:21.582570+00:00",
       "note": "cycle 131: REFLECT entry written. Backlog still full (6/6), same structural block (4 network, 1 human-time/file). Literature work this cycle improved hypothesis quality (enriched h-dictionary-demonstration-augmented-prompt) without claiming to fix the RUN_EXPERIMENTS bottleneck. Advancing to SEARCH_PAPERS (cycle 132)."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-26T00:08:03.304124+00:00",
+      "note": "cycle 132 SEARCH_PAPERS: found 2 new papers via WebSearch continuing demonstration-sentence-augmentation angle (duan2506-dat, epa2309-easy-prompt-augmentation); dedup-checked against existing papers.json urls, also re-confirmed nemo-iwslt2026-cascade/pinchast2026/alibastr2025/koshkin2026-hikari were already present under different search terms (no new dup created)."
     }
   ]
 }
