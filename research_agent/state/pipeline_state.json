@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 67,
-  "last_updated": "2026-12-26T00:10:59.664829+00:00",
+  "last_updated": "2026-12-26T12:08:19.124315+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5147,6 +5147,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-26T00:10:59.664808+00:00",
       "note": "cycle 132 REFLECT: backlog still full (6/6), still blocked (4 network, 1 human-time/file). Advancing to SEARCH_PAPERS for cycle 133 per this cycle's reflections.md entry."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-26T12:08:19.124294+00:00",
+      "note": "cycle 133: 2 new papers found (choi2025-bridg-mt-sentence-bridging-gradual-mt, tang2025-afsp-adaptive-fewshot-prompting-mt), dedup-checked against all 144 existing entries"
     }
   ]
 }
