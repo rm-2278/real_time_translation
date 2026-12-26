@@ -3186,8 +3186,10 @@
       "url": "https://arxiv.org/abs/2506.00507",
       "venue": "ACL 2025 Findings",
       "year": 2025,
-      "status": "found",
-      "source": "websearch_cycle132"
+      "status": "extracted",
+      "source": "websearch_cycle132",
+      "extracted_via": "websearch_fallback_cycle132_egress_blocked_arxiv",
+      "extracted_claims": "DAT (Demonstration Augmentation for Translation, Lee et al., ACL 2025 Findings, KAIST): prior in-context demo selection methods assume a human-annotated demonstration pool, impractical for low-resource languages. DAT instead has the LLM generate its own in-context example pairs using only its own generative/linguistic ability, no external vocab or monolingual corpora needed. Reported superior translation quality vs baselines specifically on low-resource language pairs where human-annotated pairs are scarce. Code public at github.com/aiclaudev/DAT."
     },
     {
       "id": "epa2309-easy-prompt-augmentation-multi-source-target",
@@ -3195,8 +3197,10 @@
       "url": "https://arxiv.org/abs/2309.04725",
       "venue": "arXiv preprint",
       "year": 2023,
-      "status": "found",
-      "source": "websearch_cycle132"
+      "status": "extracted",
+      "source": "websearch_cycle132",
+      "extracted_via": "websearch_fallback_cycle132_egress_blocked_arxiv",
+      "extracted_claims": "EPA (Easy Prompt Augmentation, Lu and Lam, CUHK, arXiv 2309.04725): addresses the cost of hand-writing few-shot demonstrations. Generates paraphrased versions of demonstrations to create multiple sources and multiple targets that paraphrase each other, rather than reusing one fixed demonstration verbatim. Reports gains on both understanding and generation tasks including MT across many languages. Relevant caution for this repos one-demonstration design: copying a single fixed demonstration risks overfitting/brittleness that paraphrase-based variation is meant to avoid."
     }
   ],
   "_websearch_note_cycle107": "SEARCH_PAPERS cycle 107 (2026-11-30, scheduled run): ran 3 WebSearch queries on fresh angles (cascade-vs-e2e update, EN-JA disfluency repair via LLM prompting, context-window-retention follow-up to InfiniSST) rather than another judge-pairwise-noise variant, since the judge-reliability thread already got 2 new papers last cycle (rogan2026/fiedler2026) and the backlog is capped at 6/6 anyway. 1 genuinely new stub added: kumar2026-mind-the-pause-disfluency-aware-objective-tuning (see its own _found_note_cycle107 for the full reasoning and the 2 candidates deliberately NOT stubbed). All other candidates confirmed as pre-existing duplicates by URL/arXiv id, not just title, per the cycle-82 lesson. Advancing to EXTRACT_PAPERS for this 1 new stub.",
