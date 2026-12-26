@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 66,
-  "last_updated": "2026-12-26T00:09:24.561023+00:00",
+  "last_updated": "2026-12-26T00:09:59.504336+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5123,6 +5123,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-12-26T00:09:24.560995+00:00",
       "note": "cycle 132 HUMAN_APPROVAL: no new hypotheses this cycle to process (GENERATE_HYPOTHESES skipped, backlog at cap). The one proposed/needs_human entry (h-judge-repeat-independent-batches-corrected-design) remains in pending_approval.json, still unresolved -- per WAITING_APPROVAL/self-approval-block precedent (cycle 36), not re-attempting that write. 5 hypotheses already queued with approval set (approved_by_human/auto_approved), so advancing to RUN_EXPERIMENTS."
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-12-26T00:09:59.504310+00:00",
+      "note": "cycle 132 RUN_EXPERIMENTS: all 5 queued hypotheses still blocked (4 network-shared, 1 human-time/file); nothing to run. Advancing to ANALYZE_RESULTS (pass-through, per playbook's RUN_EXPERIMENTS->WRITE_REPORT illegal-transition note)."
     }
   ]
 }
