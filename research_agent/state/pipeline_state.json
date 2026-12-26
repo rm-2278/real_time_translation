@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "REFLECT",
-  "cycle": 66,
-  "last_updated": "2026-12-26T00:10:40.737918+00:00",
+  "current_state": "SEARCH_PAPERS",
+  "cycle": 67,
+  "last_updated": "2026-12-26T00:10:59.664829+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5141,6 +5141,12 @@
       "to": "REFLECT",
       "at": "2026-12-26T00:10:40.737899+00:00",
       "note": "cycle 132 WRITE_REPORT: wrote research_agent/reports/20261226_cycle132_report.md (Japanese). Pipeline shape unchanged, 00_pipeline_overview_ja.md not touched."
+    },
+    {
+      "from": "REFLECT",
+      "to": "SEARCH_PAPERS",
+      "at": "2026-12-26T00:10:59.664808+00:00",
+      "note": "cycle 132 REFLECT: backlog still full (6/6), still blocked (4 network, 1 human-time/file). Advancing to SEARCH_PAPERS for cycle 133 per this cycle's reflections.md entry."
     }
   ]
 }
