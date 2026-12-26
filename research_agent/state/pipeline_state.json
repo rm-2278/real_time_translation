@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 66,
-  "last_updated": "2026-12-26T00:09:18.174726+00:00",
+  "last_updated": "2026-12-26T00:09:24.561023+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5117,6 +5117,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-26T00:09:18.174701+00:00",
       "note": "cycle 132 GENERATE_HYPOTHESES: backlog at 6/6 cap (5 queued + 1 proposed/needs_human), no new hypothesis written per playbook cap rule. Enrichment of h-dictionary-demonstration-augmented-prompt already done during READ_PAPERS."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-26T00:09:24.560995+00:00",
+      "note": "cycle 132 HUMAN_APPROVAL: no new hypotheses this cycle to process (GENERATE_HYPOTHESES skipped, backlog at cap). The one proposed/needs_human entry (h-judge-repeat-independent-batches-corrected-design) remains in pending_approval.json, still unresolved -- per WAITING_APPROVAL/self-approval-block precedent (cycle 36), not re-attempting that write. 5 hypotheses already queued with approval set (approved_by_human/auto_approved), so advancing to RUN_EXPERIMENTS."
     }
   ]
 }
