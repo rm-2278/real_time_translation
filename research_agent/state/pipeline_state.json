@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 67,
-  "last_updated": "2026-12-27T00:07:56.050646+00:00",
+  "last_updated": "2026-12-27T12:08:14.395381+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5159,6 +5159,12 @@
       "to": "READ_PAPERS",
       "at": "2026-12-27T00:07:56.050617+00:00",
       "note": "Extracted claims for choi2025-bridg-mt (Sentence Bridging + Gradual MT, 4 LLMs tested, 7 languages, low-resource gains claimed but full results table not retrieved) and tang2025-afsp (LLM-embedding-based demonstration retrieval + reranking, illustrative Llama3-8B example BLEU-4 +0.054/COMET +0.056 from better demonstrations, main AFSP-vs-baseline table row not retrieved). WebFetch EGRESS_BLOCKED for arxiv.org this session (ENOTFOUND), consistent with long-running block; WebSearch fallback worked for both. Both papers need one more targeted search in READ_PAPERS to try to recover the numeric results tables before writing final summary/key_findings."
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2026-12-27T12:08:14.395363+00:00",
+      "note": "cycle 133 READ_PAPERS done: summaries+key_findings written for choi2025-bridg-mt-sentence-bridging-gradual-mt and tang2025-afsp-adaptive-fewshot-prompting-mt; cross-referenced against experiments/results.csv and experiments/*.json (zero hits for gradual/bridg/chain or afsp/adaptive-few/rerank/embedding-demonstration keywords) -- neither mechanism previously tested. Backlog already 6/6 full; per GENERATE_HYPOTHESES cap-priority rule this cycle should enrich an existing hypothesis's grounding rather than add a new one."
     }
   ]
 }
