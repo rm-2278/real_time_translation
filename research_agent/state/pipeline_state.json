@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 67,
-  "last_updated": "2026-12-28T00:08:25.130973+00:00",
+  "last_updated": "2026-12-28T00:09:23.115282+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5177,6 +5177,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-12-28T00:08:25.130958+00:00",
       "note": "Cycle 133 HUMAN_APPROVAL: no hypothesis has approval unset/'proposed' (only h-judge-repeat-independent-batches-corrected-design sits at needs_human, already escalated in pending_approval.json since 2026-10-20 -- terminal per WAITING_APPROVAL rule, not reprocessed). 5 hypotheses already queued with approval != needs_human (h-judge-cross-model-agreement-check, h-review-short-acronym-keyterm-false-positive, h-continuous-rating-cps-calibration, h-dictionary-demonstration-augmented-prompt, h-context-window-size-retention-increase), so advancing straight to RUN_EXPERIMENTS per policy."
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-12-28T00:09:23.115267+00:00",
+      "note": "Cycle 133: nothing to analyze (zero experiments run this cycle, all 5 queued hypotheses still blocked per reduced-cadence reuse of cycle 128's reachability result). Pass-through per playbook (RUN_EXPERIMENTS -> WRITE_REPORT is not a legal direct transition)."
     }
   ]
 }
