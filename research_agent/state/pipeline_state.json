@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 67,
-  "last_updated": "2026-12-28T00:08:04.455430+00:00",
+  "last_updated": "2026-12-28T00:08:25.130973+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5171,6 +5171,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-28T00:08:04.455412+00:00",
       "note": "Cycle 133: backlog full (6/6: 5 queued + 1 proposed/needs_human), no new hypothesis added; enriched papers.json read-cross-reference already confirmed choi2025-bridg-mt and tang2025-afsp are distinct pivot candidates, not grounding for the existing demonstration hypothesis. Proceeding to HUMAN_APPROVAL to re-check budget status for existing queued hypotheses."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-28T00:08:25.130958+00:00",
+      "note": "Cycle 133 HUMAN_APPROVAL: no hypothesis has approval unset/'proposed' (only h-judge-repeat-independent-batches-corrected-design sits at needs_human, already escalated in pending_approval.json since 2026-10-20 -- terminal per WAITING_APPROVAL rule, not reprocessed). 5 hypotheses already queued with approval != needs_human (h-judge-cross-model-agreement-check, h-review-short-acronym-keyterm-false-positive, h-continuous-rating-cps-calibration, h-dictionary-demonstration-augmented-prompt, h-context-window-size-retention-increase), so advancing straight to RUN_EXPERIMENTS per policy."
     }
   ]
 }
