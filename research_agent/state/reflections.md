@@ -8649,3 +8649,58 @@ feels exhausted by then (86 papers are currently never-cited in
 grounded_in, though per the playbook's own caveat most of those are
 already-read papers simply not yet grounding a hypothesis because the
 backlog is full, not necessarily fresh search targets).
+
+## Cycle 133 (2026-12-28, scheduled session)
+
+1. **What worked / didn't:** Picked up cleanly from cycle 132's stopping
+   point (READ_PAPERS already done, GENERATE_HYPOTHESES pending for
+   choi2025-bridg-mt and tang2025-afsp). Completed GENERATE_HYPOTHESES
+   through WRITE_REPORT this cycle. Nothing failed outright. One process
+   note: initially tried `advance WRITE_REPORT -> REFLECT` directly from
+   `ANALYZE_RESULTS` state label by mistake (muscle memory from writing
+   the report before calling `advance`) -- caught immediately by the
+   orchestrator's illegal-transition error, no state corruption, just an
+   extra `advance WRITE_REPORT` call needed. Harmless but a reminder to
+   call `advance` to each intermediate state in order, not skip straight
+   to the end state that matches the work just finished.
+2. **Backlog calibration:** Still 6/6 (5 queued + 1 proposed/needs_human)
+   -- now 15 consecutive cycles (119-133) at a full-but-frozen backlog,
+   same structural bottleneck as every recent cycle (4/5 queued need live
+   Deepgram-WS/OpenAI, 1/5 needs a human-supplied file + viewing time).
+   This cycle deliberately did NOT fold choi2025-bridg-mt/tang2025-afsp
+   into h-dictionary-demonstration-augmented-prompt's `grounded_in`
+   (unlike cycles 131/132's duan2506/epa2309 additions) because this
+   cycle's own READ_PAPERS note already established they are
+   mechanistically distinct designs (self-generated chain; embedding
+   retrieval+rerank) rather than corroborating evidence for the single
+   hand-curated-demonstration design that hypothesis actually tests --
+   forcing them in would have misrepresented what they ground. Recorded
+   them instead as the next pivot-angle hypothesis candidates for when a
+   backlog slot frees (cap is full, so writing a new hypothesis now would
+   just sit queued-but-blocked like the rest, per cycle 105's
+   cheapness-does-not-predict-runnability lesson).
+3. **Budget policy:** No change proposed. $0 spent this cycle (reused
+   cycle 128's reachability result per the reduced-cadence rule, 5 cycles
+   elapsed, tripwire due ~138). Total spend unchanged at ~$4.29.
+4. **Should this playbook itself change?** No edit this cycle. The
+   reduced-cadence rule, the GENERATE_HYPOTHESES cap-priority rule
+   (distinguishing "corroborates" from "distinct pivot candidate" when
+   deciding whether to add a paper to an existing hypothesis's
+   `grounded_in`), and the WRITE_REPORT/REFLECT state ordering all
+   applied cleanly. The only friction (the premature `advance` attempt in
+   point 1) was my own sequencing slip, not an ambiguity in the playbook
+   text, so no edit warranted for it.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file). Advancing to `SEARCH_PAPERS` for cycle 134.
+Next Deepgram-WS/OpenAI reachability re-check remains due cycle ~138 per
+the 10-cycle tripwire (last live-checked cycle 128, unchanged by this
+cycle's reuse). choi2025-bridg-mt and tang2025-afsp are now flagged
+pivot-angle candidates (zero `grounded_in` hypotheses yet) for whenever a
+backlog slot frees up; until then, more literature search cannot unblock
+the structural bottleneck, so a future cycle might consider whether
+continuing SEARCH_PAPERS every cycle is still the best use of the bounded
+unit of work, or whether REFLECT should more often jump straight to
+GENERATE_HYPOTHESES (enrichment-only) when the backlog is known to be
+full and network-blocked regardless -- no firm recommendation yet, just
+flagging the question for a future cycle to weigh.
