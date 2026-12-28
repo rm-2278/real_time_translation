@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 68,
-  "last_updated": "2026-12-28T00:10:32.544043+00:00",
+  "last_updated": "2026-12-28T12:08:03.274876+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5201,6 +5201,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-28T00:10:32.544027+00:00",
       "note": "Cycle 133 REFLECT complete: backlog still full (6/6), blocked the same way (4 network, 1 human-time/file). Advancing to SEARCH_PAPERS for cycle 134."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-28T12:08:03.274862+00:00",
+      "note": "cycle 134: 3 new found-status paper stubs added (kim2026-emnlp-why-speech..., hurdles2026-iwslt-automatic-metric..., evalcommsuccess2609-mt-conversation), all judge/fidelity-metric-thread relevant; backlog still full (6/6) so proceeding to extraction without new hypothesis"
     }
   ]
 }
