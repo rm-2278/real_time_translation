@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 68,
-  "last_updated": "2026-12-28T12:08:03.274876+00:00",
+  "last_updated": "2026-12-29T00:07:17.770373+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5207,6 +5207,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2026-12-28T12:08:03.274862+00:00",
       "note": "cycle 134: 3 new found-status paper stubs added (kim2026-emnlp-why-speech..., hurdles2026-iwslt-automatic-metric..., evalcommsuccess2609-mt-conversation), all judge/fidelity-metric-thread relevant; backlog still full (6/6) so proceeding to extraction without new hypothesis"
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2026-12-29T00:07:17.770351+00:00",
+      "note": "cycle 134 EXTRACT_PAPERS complete: extracted summary+key_findings for kim2026-emnlp, hurdles2026-iwslt, evalcommsuccess2609 via WebSearch fallback (WebFetch blocked for aclanthology.org/arxiv.org this session). All marked status: extracted."
     }
   ]
 }
