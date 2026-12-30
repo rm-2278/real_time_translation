@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 68,
-  "last_updated": "2026-12-30T00:07:30.694048+00:00",
+  "last_updated": "2026-12-30T00:07:48.604389+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5225,6 +5225,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-30T00:07:30.694034+00:00",
       "note": "cycle 134 GENERATE_HYPOTHESES complete: backlog full 6/6, no new hypothesis added, 2 pivot-angle candidates flagged for next slot"
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-30T00:07:48.604375+00:00",
+      "note": "cycle 134 HUMAN_APPROVAL: no hypothesis has approval unset/proposed (all already resolved: 5 queued auto_approved/approved_by_human, 1 proposed/needs_human already escalated in pending_approval.json since 2026-10-20). 5 hypotheses already queued with approval != needs_human, so advancing per playbook."
     }
   ]
 }
