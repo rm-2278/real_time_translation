@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 69,
-  "last_updated": "2026-12-30T00:10:25.379224+00:00",
+  "last_updated": "2026-12-30T12:07:59.116825+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5255,6 +5255,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-30T00:10:25.379207+00:00",
       "note": "cycle 134 REFLECT complete; backlog still full/blocked, advancing to SEARCH_PAPERS for cycle 135 per unchanged default routing (literature mining is zero-cost and produced usable pivot candidates this cycle)"
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-30T12:07:59.116802+00:00",
+      "note": "cycle 135: SEARCH_PAPERS found 2 new non-duplicate papers (trace2601-text-judge-reasoning-over-audio-cues, mtalkbench2508-speech-s2s-arena-rubric-transcript-vs-audio) grounding the judge-reliability pivot-angle thread; backlog remains full 6/6, no hypothesis written"
     }
   ]
 }
