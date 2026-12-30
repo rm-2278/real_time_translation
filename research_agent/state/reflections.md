@@ -8704,3 +8704,53 @@ unit of work, or whether REFLECT should more often jump straight to
 GENERATE_HYPOTHESES (enrichment-only) when the backlog is known to be
 full and network-blocked regardless -- no firm recommendation yet, just
 flagging the question for a future cycle to weigh.
+
+## Cycle 134 (2026-12-30, scheduled/unattended session)
+
+1. **What worked / didn't work:** Picked up cleanly from cycle 133's
+   SEARCH_PAPERS->EXTRACT_PAPERS->READ_PAPERS work (3 new judge-reliability
+   papers: kim2026-emnlp, hurdles2026-iwslt, evalcommsuccess2609), then ran
+   GENERATE_HYPOTHESES->HUMAN_APPROVAL->RUN_EXPERIMENTS->ANALYZE_RESULTS->
+   WRITE_REPORT->REFLECT in one session with no errors or illegal-transition
+   mistakes (checked `TRANSITIONS` behavior from cycle 81's/68's prior
+   lessons before each `advance` call). This cloud session started as a
+   fresh clone of `main` with no `research_agent/` directory at all; had to
+   `git fetch`/`checkout` `feat/rm2278/async-containers` first per Step 0's
+   own guidance, which worked without incident.
+2. **Backlog calibration:** Still well-calibrated at "full and depth-first"
+   -- 6/6 (5 queued + 1 proposed/needs_human), unchanged in composition
+   from cycle 133. Correctly did NOT add a new hypothesis. The two
+   pivot-angle candidates this cycle's READ_PAPERS note identified
+   (evalcommsuccess2609's checklist-decomposition idea building on the
+   cycle 53-55 schematic-adherence work; the speech-signal-judge-reliability
+   question) are now explicitly recorded in `_generate_hypotheses_note_cycle134`
+   for whenever a slot frees.
+3. **Budget policy:** No change proposed. $0 spent this cycle (reused
+   cycle 128's reachability result per the reduced-cadence rule, 6 cycles
+   elapsed, tripwire due ~138). Total spend unchanged at ~$4.29.
+4. **Should this playbook itself change?** No edit this cycle. Revisiting
+   the open question cycle 133's reflection raised (whether SEARCH_PAPERS
+   every cycle is still the best use of the bounded unit of work when the
+   backlog is known to be full and structurally blocked regardless): the
+   backlog has now been full-and-blocked for 16 consecutive cycles (119-134)
+   with zero human action on the one `needs_human` entry and no change in
+   the Deepgram-WS/OpenAI network block. However, SEARCH_PAPERS/EXTRACT_PAPERS/
+   READ_PAPERS cost nothing (WebSearch/WebFetch only, no API spend) and this
+   cycle's literature pass did produce two concretely useful pivot-angle
+   candidates that are ready to become real hypotheses the moment a slot
+   frees or a human resolves the pending approval -- so the thread is not
+   wasted effort, just deferred value. Decided NOT to change the playbook's
+   default REFLECT->SEARCH_PAPERS routing: the cost is zero and the backlog
+   being full doesn't mean literature-mining is useless, only that
+   GENERATE_HYPOTHESES itself must keep deferring. Not escalating this as a
+   policy question to the human either, since nothing here needs a human
+   decision beyond the one already pending.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file), unchanged for 16 cycles running. Advancing to
+`SEARCH_PAPERS` for cycle 135. Next Deepgram-WS/OpenAI reachability re-check
+remains due cycle ~138 per the 10-cycle tripwire (last live-checked cycle
+128, unchanged by this cycle's reuse). The one `needs_human` entry
+(`h-judge-repeat-independent-batches-corrected-design`) has now sat
+unresolved for over 2 months (since 2026-10-20) -- flagged again in this
+cycle's Japanese report for the human's attention, same as every cycle since.
