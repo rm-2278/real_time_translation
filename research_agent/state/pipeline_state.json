@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 69,
-  "last_updated": "2026-12-30T12:09:41.303546+00:00",
+  "last_updated": "2026-12-30T12:09:49.032803+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5279,6 +5279,12 @@
       "to": "HUMAN_APPROVAL",
       "at": "2026-12-30T12:09:41.303527+00:00",
       "note": "cycle 135: backlog still 6/6 full, no new hypothesis written; dropped speech-signal-judge-reliability pivot candidate, checklist-decomposition remains the open candidate"
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2026-12-30T12:09:49.032783+00:00",
+      "note": "cycle 135: only unresolved approval item is h-judge-repeat-independent-batches-corrected-design (proposed/needs_human, already in pending_approval.json since 2026-10-20, terminal per WAITING_APPROVAL self-approval-block precedent -- not re-attempted). 5 hypotheses already queued with approval != needs_human, so advancing directly per playbook"
     }
   ]
 }
