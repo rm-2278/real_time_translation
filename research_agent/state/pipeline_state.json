@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 69,
-  "last_updated": "2026-12-30T12:09:49.032803+00:00",
+  "last_updated": "2026-12-30T12:10:49.480193+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5285,6 +5285,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2026-12-30T12:09:49.032783+00:00",
       "note": "cycle 135: only unresolved approval item is h-judge-repeat-independent-batches-corrected-design (proposed/needs_human, already in pending_approval.json since 2026-10-20, terminal per WAITING_APPROVAL self-approval-block precedent -- not re-attempted). 5 hypotheses already queued with approval != needs_human, so advancing directly per playbook"
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2026-12-30T12:10:49.480176+00:00",
+      "note": "cycle 135: RUN_EXPERIMENTS - all 5 queued hypotheses still blocked (reused cycle 128 reachability result, reduced-cadence rule), zero spend"
     }
   ]
 }
