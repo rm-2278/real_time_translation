@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "REFLECT",
-  "cycle": 68,
-  "last_updated": "2026-12-30T00:09:33.660721+00:00",
+  "current_state": "SEARCH_PAPERS",
+  "cycle": 69,
+  "last_updated": "2026-12-30T00:10:25.379224+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5249,6 +5249,12 @@
       "to": "REFLECT",
       "at": "2026-12-30T00:09:33.660706+00:00",
       "note": "cycle 134: report written, proceeding to self-reflection"
+    },
+    {
+      "from": "REFLECT",
+      "to": "SEARCH_PAPERS",
+      "at": "2026-12-30T00:10:25.379207+00:00",
+      "note": "cycle 134 REFLECT complete; backlog still full/blocked, advancing to SEARCH_PAPERS for cycle 135 per unchanged default routing (literature mining is zero-cost and produced usable pivot candidates this cycle)"
     }
   ]
 }
