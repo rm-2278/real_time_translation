@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "REFLECT",
-  "cycle": 69,
-  "last_updated": "2026-12-30T12:11:44.871697+00:00",
+  "current_state": "SEARCH_PAPERS",
+  "cycle": 70,
+  "last_updated": "2026-12-30T12:12:07.990272+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5303,6 +5303,12 @@
       "to": "REFLECT",
       "at": "2026-12-30T12:11:44.871678+00:00",
       "note": "cycle 135: WRITE_REPORT - Japanese cycle report, dropped one pivot-angle candidate after reading 2 new judge-reliability papers"
+    },
+    {
+      "from": "REFLECT",
+      "to": "SEARCH_PAPERS",
+      "at": "2026-12-30T12:12:07.990254+00:00",
+      "note": "cycle 135: REFLECT complete, advancing to cycle 136 SEARCH_PAPERS (narrowed pivot-angle pool to 1 candidate, backlog still full-and-blocked)"
     }
   ]
 }

@@ -8754,3 +8754,71 @@ remains due cycle ~138 per the 10-cycle tripwire (last live-checked cycle
 (`h-judge-repeat-independent-batches-corrected-design`) has now sat
 unresolved for over 2 months (since 2026-10-20) -- flagged again in this
 cycle's Japanese report for the human's attention, same as every cycle since.
+
+## Cycle 135 (2026-12-30, scheduled/unattended session)
+
+1. **What worked / didn't work:** Ran the full
+   SEARCH_PAPERS->EXTRACT_PAPERS->READ_PAPERS->GENERATE_HYPOTHESES->
+   HUMAN_APPROVAL->RUN_EXPERIMENTS->ANALYZE_RESULTS->WRITE_REPORT pipeline
+   in one session with no illegal-transition mistakes. The literature pass
+   this cycle was genuinely useful despite the backlog being full: it
+   targeted one of cycle 134's own two pivot-angle candidates (the
+   speech-signal-judge-reliability question) and resolved it NEGATIVELY --
+   reading trace2601 and mtalkbench2508 closely showed both papers'
+   concrete findings (position bias, length/verbosity bias) are already
+   covered by this repo's own tested hypotheses, and TRACE's actual
+   contribution needs an acoustic-feature-extraction component this
+   repo's API-only, text-only architecture doesn't have. Caught and
+   corrected two mistakes along the way worth noting as a pattern, not
+   just a one-off: (a) a first-pass WebSearch summary overstated what
+   mtalkbench2508's abstract actually says (claimed a transcript-vs-audio
+   reliability comparison that isn't really there) -- caught during
+   EXTRACT_PAPERS by re-searching the exact title and reading the fuller
+   abstract summary, not by assuming the first search's characterization
+   was accurate; (b) TRACE's SEARCH_PAPERS-stage guessed title (from the
+   arXiv id alone) differed from its real, cited title -- same lesson,
+   verify via a second, title-specific search before finalizing an entry's
+   metadata. Both are instances of this playbook's long-standing "verify
+   empirically, don't reason from the first pass alone" discipline,
+   applied here to literature metadata/claims rather than code/data.
+2. **Backlog calibration:** Still well-calibrated at "full and depth-first"
+   -- 6/6 (5 queued + 1 proposed/needs_human), unchanged in composition
+   from cycles 133/134. Correctly did NOT add a new hypothesis. One of
+   the two cycle-134 pivot-angle candidates is now resolved/dropped
+   (speech-signal-judge-reliability); the other (evalcommsuccess2609's
+   checklist-decomposition idea, building on the landed cycle 53-55
+   schematic-adherence work) remains the single clearest candidate for
+   whenever a slot frees. choi2025-bridg-mt and tang2025-afsp (flagged
+   cycle 133) remain earmarked too, now third/fourth priority behind the
+   checklist-decomposition idea.
+3. **Budget policy:** No change proposed. $0 spent this cycle (reused
+   cycle 128's reachability result per the reduced-cadence rule, 7 cycles
+   elapsed, tripwire due ~138). Total spend unchanged at ~$4.29.
+4. **Should this playbook itself change?** No edit this cycle. The
+   backlog has now been full-and-blocked for 17 consecutive cycles
+   (119-135) with zero human action on the one `needs_human` entry (now
+   over 2 months unresolved, since 2026-10-20) and no change in the
+   Deepgram-WS/OpenAI network block. Revisiting cycle 133/134's open
+   question again: this cycle's literature pass was NOT wasted effort --
+   it concretely narrowed the pivot-angle candidate pool from 2 to 1,
+   which is real progress on "what to write next" even though nothing new
+   could be written this cycle. Reaffirming cycle 134's decision not to
+   change the default REFLECT->SEARCH_PAPERS routing: the cost is zero
+   and literature-mining keeps producing real (if deferred-value) work.
+   Not escalating the 2-month-stale pending_approval.json entry as a new
+   policy question either -- it's already flagged in every report since
+   cycle 36, a human decision is the only thing that resolves it, and
+   repeating the flag doesn't need a playbook change, just continued
+   reporting (done above in this cycle's Japanese report).
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file), unchanged for 17 cycles running, but the
+pivot-angle candidate pool is now narrower and clearer (1 candidate:
+evalcommsuccess2609 checklist-decomposition) than it was going into this
+cycle. Advancing to `SEARCH_PAPERS` for cycle 136. Next Deepgram-WS/OpenAI
+reachability re-check remains due cycle ~138 per the 10-cycle tripwire
+(last live-checked cycle 128, unchanged by this cycle's reuse). The one
+`needs_human` entry (`h-judge-repeat-independent-batches-corrected-design`)
+has now sat unresolved for over 2 months (since 2026-10-20) -- flagged
+again in this cycle's Japanese report for the human's attention, same as
+every cycle since.
