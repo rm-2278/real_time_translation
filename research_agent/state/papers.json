@@ -3377,7 +3377,9 @@
       "venue": "IWSLT 2026 (ACL Anthology 2026.iwslt-1.10)",
       "url": "https://aclanthology.org/2026.iwslt-1.10/",
       "source": "websearch",
-      "status": "found"
+      "status": "extracted",
+      "extraction_method": "websearch_fallback (WebFetch EGRESS_BLOCKED for aclanthology.org this session, per PLAYBOOK.md EXTRACT_PAPERS fallback rule)",
+      "extracted_notes": "Cascaded pipeline: ASR transcript -> standardized English text units -> Qwen3-based MT model -> post-hoc rule-based detector flags segments violating CPS (chars/sec) and CPL (chars/line) subtitle limits -> an LLM rewrites only the flagged segments to fit the limits while preserving core meaning, timing left unchanged. Official CPS limit cited for Chinese subtitles is 9 chars/sec. No exact rewrite prompt, thresholds for the English-target case, or quantitative CPS/CPL-compliance or quality scores found via WebSearch snippets alone (full PDF at aclanthology.org/2026.iwslt-1.10.pdf not fetchable this session, WebFetch EGRESS_BLOCKED)."
     },
     {
       "id": "deepgram2026-benchmarks-page-apr-vendor-latency",
@@ -3387,7 +3389,9 @@
       "venue": "Deepgram blog/benchmarks page",
       "url": "https://deepgram.com/benchmarks",
       "source": "websearch",
-      "status": "found"
+      "status": "extracted",
+      "extraction_method": "websearch_fallback (WebFetch EGRESS_BLOCKED for deepgram.com this session, per PLAYBOOK.md EXTRACT_PAPERS fallback rule)",
+      "extracted_notes": "Vendor-published (provider-reported, not independently verified) streaming benchmark: Flux-EN reported at 9.05% streaming WER on English, described by Deepgram as the only streaming model under 10% WER on English in their comparison set. Flux-Multi (multilingual) reported as leading a multilingual streaming WER aggregate across competitors by a 5.01-point gap to the nearest non-Deepgram model (exact Flux-Multi WER value not found in snippets). Deepgram Apr-29-2026 blog post (introducing-flux-multilingual) claims best-in-class WER across most supported languages on real-world production audio. Benchmarks use read speech at 16kHz per Deepgram own FAQ, which Deepgram itself flags as not representative of noisier 8kHz contact-center/conversational audio -- relevant caveat for this repos own live-conversation use case. End-of-turn and median latency numbers for Flux Multilingual are referenced but not captured in available snippets."
     }
   ],
   "_websearch_note_cycle107": "SEARCH_PAPERS cycle 107 (2026-11-30, scheduled run): ran 3 WebSearch queries on fresh angles (cascade-vs-e2e update, EN-JA disfluency repair via LLM prompting, context-window-retention follow-up to InfiniSST) rather than another judge-pairwise-noise variant, since the judge-reliability thread already got 2 new papers last cycle (rogan2026/fiedler2026) and the backlog is capped at 6/6 anyway. 1 genuinely new stub added: kumar2026-mind-the-pause-disfluency-aware-objective-tuning (see its own _found_note_cycle107 for the full reasoning and the 2 candidates deliberately NOT stubbed). All other candidates confirmed as pre-existing duplicates by URL/arXiv id, not just title, per the cycle-82 lesson. Advancing to EXTRACT_PAPERS for this 1 new stub.",
