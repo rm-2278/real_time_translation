@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 70,
-  "last_updated": "2026-12-30T12:12:07.990272+00:00",
+  "last_updated": "2026-12-31T00:08:31.677615+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5309,6 +5309,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2026-12-30T12:12:07.990254+00:00",
       "note": "cycle 135: REFLECT complete, advancing to cycle 136 SEARCH_PAPERS (narrowed pivot-angle pool to 1 candidate, backlog still full-and-blocked)"
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2026-12-31T00:08:31.677598+00:00",
+      "note": "cycle 136: SEARCH_PAPERS - 4 WebSearch queries; 2 hits already covered under different URLs (caught by dedup check), 2 genuinely new stubs added (hwtsc2026-iwslt-subtitling-cps-cpl-llm-rewrite, deepgram2026-benchmarks-page-apr-vendor-latency)"
     }
   ]
 }
