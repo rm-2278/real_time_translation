@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "RUN_EXPERIMENTS",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 70,
-  "last_updated": "2027-01-01T12:07:28.132987+00:00",
+  "last_updated": "2027-01-01T12:08:40.818571+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5339,6 +5339,12 @@
       "to": "RUN_EXPERIMENTS",
       "at": "2027-01-01T12:07:28.132968+00:00",
       "note": "cycle 136: HUMAN_APPROVAL - no hypothesis has approval unset or freshly 'proposed' to process this cycle; the only proposed/needs_human entry (h-judge-repeat-independent-batches-corrected-design) is already escalated and sitting in pending_approval.json since 2026-10-20, terminal per the documented self-approval block (reflections.md cycle 36 / PLAYBOOK WAITING_APPROVAL) -- not re-attempting that write. 5 hypotheses are queued with approval != needs_human (h-judge-cross-model-agreement-check, h-review-short-acronym-keyterm-false-positive, h-continuous-rating-cps-calibration, h-dictionary-demonstration-augmented-prompt, h-context-window-size-retention-increase), so advancing to RUN_EXPERIMENTS per PLAYBOOK."
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2027-01-01T12:08:40.818553+00:00",
+      "note": "cycle 136: RUN_EXPERIMENTS - fresh cheap local checks (DEEPGRAM_API_KEY/GOOGLE_API_KEY/OPENAI_API_KEY set, ffmpeg present, cached clip wjZofJX0v4M.webm present) confirmed ALL 5 queued hypotheses blocked this cycle: 4 (h-judge-cross-model-agreement-check, h-review-short-acronym-keyterm-false-positive, h-dictionary-demonstration-augmented-prompt, h-context-window-size-retention-increase) on the long-documented Deepgram-listen-websocket/OpenAI-CONNECT network blocks, reused from cycle 128's live probe per the reduced-cadence rule (136-128=8 cycles, still under the 10-cycle tripwire, next fresh check due ~cycle 138) rather than re-probed live; 1 (h-continuous-rating-cps-calibration) on rm-2278's own human viewing time plus the still-missing local video file, unaffected by the cadence rule. No live experiment ran; no fabricated results; zero API spend (budget.json untouched). Passing straight through ANALYZE_RESULTS (nothing to analyze) per the playbook's RUN_EXPERIMENTS-blocked procedure."
     }
   ]
 }
