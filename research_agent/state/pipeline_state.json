@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "RUN_EXPERIMENTS",
   "cycle": 70,
-  "last_updated": "2027-01-01T00:07:34.347237+00:00",
+  "last_updated": "2027-01-01T12:07:28.132987+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5327,6 +5327,18 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2027-01-01T00:07:34.347210+00:00",
       "note": "cycle 136: READ_PAPERS - summarized hwtsc2026-iwslt-subtitling-cps-cpl-llm-rewrite (detect-then-selectively-rewrite CPS/CPL approach, distinct from already-adopted prompt-budget SEAMLESS_CAPTIONS mechanism) and deepgram2026-benchmarks-page-apr-vendor-latency (Flux-EN WER conflicts with 2 other vendor sources: 7.36/9.05/13.50%; Flux integration already known out-of-scope per h-deepgram-flux-eot-availability-check). Cross-referenced against experiments/results.csv and git log, no duplicate work found."
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2027-01-01T12:07:14.197944+00:00",
+      "note": "cycle 136: GENERATE_HYPOTHESES - backlog confirmed still 6/6 full (5 queued: h-judge-cross-model-agreement-check, h-review-short-acronym-keyterm-false-positive, h-continuous-rating-cps-calibration, h-dictionary-demonstration-augmented-prompt, h-context-window-size-retention-increase; plus 1 proposed/needs_human: h-judge-repeat-independent-batches-corrected-design, unchanged in pending_approval.json since 2026-10-20) -- identical composition to cycles 133-135, nothing resolved since then -- so per PLAYBOOK policy no new hypothesis written this cycle. The two new papers read this cycle (hwtsc2026-iwslt-subtitling-cps-cpl-llm-rewrite, deepgram2026-benchmarks-page-apr-vendor-latency) were not used to ground a new hypothesis: the first is mechanistically distinct from already-adopted prompt-budget work and the second's vendor-latency numbers don't change any queued hypothesis's design. The single clearest pivot-angle candidate remains evalcommsuccess2609's checklist-decomposition idea (building on h-judge-rubric-decomposition-schematic-adherence), plus choi2025-bridg-mt and tang2025-afsp, all earmarked for whenever a backlog slot frees. No hypotheses.json status/approval fields changed."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2027-01-01T12:07:28.132968+00:00",
+      "note": "cycle 136: HUMAN_APPROVAL - no hypothesis has approval unset or freshly 'proposed' to process this cycle; the only proposed/needs_human entry (h-judge-repeat-independent-batches-corrected-design) is already escalated and sitting in pending_approval.json since 2026-10-20, terminal per the documented self-approval block (reflections.md cycle 36 / PLAYBOOK WAITING_APPROVAL) -- not re-attempting that write. 5 hypotheses are queued with approval != needs_human (h-judge-cross-model-agreement-check, h-review-short-acronym-keyterm-false-positive, h-continuous-rating-cps-calibration, h-dictionary-demonstration-augmented-prompt, h-context-window-size-retention-increase), so advancing to RUN_EXPERIMENTS per PLAYBOOK."
     }
   ]
 }
