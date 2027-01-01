@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 70,
-  "last_updated": "2026-12-31T12:07:43.559765+00:00",
+  "last_updated": "2027-01-01T00:07:34.347237+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5321,6 +5321,12 @@
       "to": "READ_PAPERS",
       "at": "2026-12-31T12:07:43.559744+00:00",
       "note": "Cycle 136 EXTRACT_PAPERS: both new 'found' stubs (hwtsc2026-iwslt-subtitling-cps-cpl-llm-rewrite, deepgram2026-benchmarks-page-apr-vendor-latency) extracted via WebSearch fallback since WebFetch was EGRESS_BLOCKED for both aclanthology.org and deepgram.com this session. Advancing to READ_PAPERS."
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2027-01-01T00:07:34.347210+00:00",
+      "note": "cycle 136: READ_PAPERS - summarized hwtsc2026-iwslt-subtitling-cps-cpl-llm-rewrite (detect-then-selectively-rewrite CPS/CPL approach, distinct from already-adopted prompt-budget SEAMLESS_CAPTIONS mechanism) and deepgram2026-benchmarks-page-apr-vendor-latency (Flux-EN WER conflicts with 2 other vendor sources: 7.36/9.05/13.50%; Flux integration already known out-of-scope per h-deepgram-flux-eot-availability-check). Cross-referenced against experiments/results.csv and git log, no duplicate work found."
     }
   ]
 }
