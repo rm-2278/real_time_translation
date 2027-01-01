@@ -8822,3 +8822,68 @@ reachability re-check remains due cycle ~138 per the 10-cycle tripwire
 has now sat unresolved for over 2 months (since 2026-10-20) -- flagged
 again in this cycle's Japanese report for the human's attention, same as
 every cycle since.
+
+## Cycle 136 (2027-01-01, scheduled/unattended session)
+
+1. **What worked / didn't:** Ran the full
+   `GENERATE_HYPOTHESES->HUMAN_APPROVAL->RUN_EXPERIMENTS->ANALYZE_RESULTS
+   ->WRITE_REPORT` sequence cleanly in one turn, picking up exactly where
+   cycle 135's `REFLECT->SEARCH_PAPERS` note left off (the prior session
+   had already done `SEARCH_PAPERS->EXTRACT_PAPERS->READ_PAPERS` in an
+   earlier turn this same cycle). Nothing new broke. The 2 new papers
+   this cycle (`hwtsc2026-iwslt-subtitling-cps-cpl-llm-rewrite`,
+   `deepgram2026-benchmarks-page-apr-vendor-latency`) were both correctly
+   judged as not opening a new testable angle (one mechanistically
+   distinct from the already-adopted prompt-budget mechanism, one a
+   vendor-benchmark number already out-of-scope per
+   `h-deepgram-flux-eot-availability-check`) -- no wasted hypothesis
+   written on either.
+2. **Backlog calibration:** Still "full and depth-first" -- 6/6 (5 queued
+   + 1 proposed/needs_human), composition byte-for-byte unchanged from
+   cycles 133-135. Correctly added no new hypothesis. The pivot-angle
+   candidate pool is unchanged from cycle 135's narrowing: 1 clearest
+   candidate (`evalcommsuccess2609`'s checklist-decomposition idea,
+   building on the landed cycle 53-55 schematic-adherence work), with
+   `choi2025-bridg-mt`/`tang2025-afsp` as secondary candidates. Nothing
+   new to re-evaluate here this cycle since no new pivot-relevant paper
+   was found.
+3. **Budget policy:** No change proposed. $0 spent this cycle (reused
+   cycle 128's reachability result per the reduced-cadence rule, 8 cycles
+   elapsed since that live probe, tripwire due ~138). Total spend
+   unchanged at ~$4.29.
+4. **Should this playbook itself change?** No edit this cycle. The
+   backlog has now been full-and-blocked for 18 consecutive cycles
+   (119-136) and the one `needs_human` entry has been unresolved for over
+   2 months (since 2026-10-20) with zero human action in that window.
+   This is a real, growing cost (every cycle's RUN_EXPERIMENTS step keeps
+   spending a few tool calls reconfirming a block that the reduced-cadence
+   rule already tells us not to re-probe, and GENERATE_HYPOTHESES keeps
+   correctly declining to add work to an already-full backlog), but the
+   playbook's existing mechanisms (reduced-cadence cadence, the 6-slot
+   cap, literature-mining as a zero-cost default routing choice) are
+   already handling this as well as an unattended session safely can --
+   the actual blocker (human approval decision + network/environment
+   state) is outside what any playbook edit here could fix. Not proposing
+   a playbook change. Considered whether to escalate the 2-month-stale
+   `pending_approval.json` entry via PushNotification this cycle instead
+   of just another report line, since "flag it in the report" has now
+   produced zero human action across roughly 15+ reports -- decided
+   against it for *this* tool-use turn specifically because nothing about
+   the situation is actually new since the last report (identical
+   blocked state, identical pending entry, no fresh deadline or risk),
+   and a notification for "still the same as yesterday" is exactly the
+   kind of noise the scheduled-task notification guidance says to avoid.
+   If a future cycle has reason to believe urgency has changed (e.g. the
+   pending entry crosses some round-number staleness threshold worth
+   flagging once, or budget.json's daily/total caps are ever approached),
+   that would be a better-justified trigger than routine re-flagging.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file), unchanged for 18 cycles running, pivot-angle
+candidate pool unchanged (1 clearest candidate). Advancing to
+`SEARCH_PAPERS` for cycle 137. Next Deepgram-WS/OpenAI reachability
+re-check remains due cycle ~138 per the 10-cycle tripwire (last
+live-checked cycle 128, unchanged by this cycle's reuse). The one
+`needs_human` entry (`h-judge-repeat-independent-batches-corrected-design`)
+remains unresolved since 2026-10-20 -- flagged again in this cycle's
+Japanese report for the human's attention, same as every cycle since.
