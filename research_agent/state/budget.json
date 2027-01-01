@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "spent_today_usd": 0.0,
   "daily_cap_usd": 7.0,
   "per_batch_cap_usd": 3.0,
@@ -529,6 +529,11 @@
       "at": "2026-12-30T12:10:43.102775+00:00",
       "amount_usd": 0.0,
       "note": "cycle 135: all 5 queued hypotheses re-confirmed blocked (4 network: Deepgram-WS HTTP 400/OpenAI CONNECT-rejected, reused cycle 128 reachability result per reduced-cadence rule; 1 human-time/file: h-continuous-rating-cps-calibration), zero spend"
+    },
+    {
+      "at": "2027-01-01T12:09:00.747252+00:00",
+      "amount_usd": 0.0,
+      "note": "cycle 136: all 5 queued hypotheses re-confirmed blocked (4 network: Deepgram-WS HTTP 400/OpenAI CONNECT-rejected, reused cycle 128 reachability result per reduced-cadence rule, 8 cycles since last live probe, still under 10-cycle tripwire due ~138; 1 human-time/file: h-continuous-rating-cps-calibration), zero spend"
     }
   ]
 }
