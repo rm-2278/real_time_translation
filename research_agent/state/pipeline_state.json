@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "READ_PAPERS",
+  "current_state": "GENERATE_HYPOTHESES",
   "cycle": 71,
-  "last_updated": "2027-01-02T00:08:43.391905+00:00",
+  "last_updated": "2027-01-02T00:09:43.754475+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5375,6 +5375,12 @@
       "to": "READ_PAPERS",
       "at": "2027-01-02T00:08:43.391887+00:00",
       "note": "cycle 137 EXTRACT_PAPERS: WebFetch was ENOTFOUND/blocked for arxiv.org this session (DNS-level, distinct signature from prior EGRESS_BLOCKED notes -- worth a fresh reachability check next cycle's RUN_EXPERIMENTS environment probe), fell back to WebSearch per playbook rule and got usable abstract-level claims for xu2026-emnlp-self-bias-llm-benchmark-themselves. While extracting, found a genuinely concrete repo-specific issue: translation_fidelity_judge.py hardcodes model=\"gemini-3.1-flash-lite\" for the judge call, which is byte-for-byte identical to config.gemini_model's own default -- directly contradicting the judge's own docstring claim of avoiding same-model grading, for any run under default config. Not yet verified how many existing experiments/*.json runs actually hit this overlap (needs a grep of models.llm_model across experiments/*.json). Deferred that verification + summary/key_findings finalization to READ_PAPERS."
+    },
+    {
+      "from": "READ_PAPERS",
+      "to": "GENERATE_HYPOTHESES",
+      "at": "2027-01-02T00:09:43.754455+00:00",
+      "note": "cycle 137 READ_PAPERS: finalized summary/key_findings for xu2026-emnlp-self-bias-llm-benchmark-themselves, status=read. Cross-referenced against experiments/*.json (grep, not just eyeballing): 11/133 experiments with a recorded llm_model used gemini-3.1-flash-lite (identical to translation_fidelity_judge.py's hardcoded judge model), but only 1 of those 11 also has judge/fidelity scoring data (experiments/20261122_h_soft_anchor_gate_exempt_utterance_end_replay.json) -- already flagged cycle 97 as a model-retirement fallback confound, not previously framed as a same-model self-bias risk. This grounds a cheap, narrow, /bin/bash retroactive candidate hypothesis, but NOT writing it this cycle: hypotheses.json backlog is already at the playbook's 6-slot cap (5 queued + 1 proposed/needs_human, unchanged composition). Noting the candidate in papers.json's key_findings for next cycle's GENERATE_HYPOTHESES (or the next time the backlog has room) instead of writing it now."
     }
   ]
 }
