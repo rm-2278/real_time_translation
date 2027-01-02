@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "GENERATE_HYPOTHESES",
+  "current_state": "HUMAN_APPROVAL",
   "cycle": 71,
-  "last_updated": "2027-01-02T00:09:43.754475+00:00",
+  "last_updated": "2027-01-02T00:10:08.155674+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5381,6 +5381,12 @@
       "to": "GENERATE_HYPOTHESES",
       "at": "2027-01-02T00:09:43.754455+00:00",
       "note": "cycle 137 READ_PAPERS: finalized summary/key_findings for xu2026-emnlp-self-bias-llm-benchmark-themselves, status=read. Cross-referenced against experiments/*.json (grep, not just eyeballing): 11/133 experiments with a recorded llm_model used gemini-3.1-flash-lite (identical to translation_fidelity_judge.py's hardcoded judge model), but only 1 of those 11 also has judge/fidelity scoring data (experiments/20261122_h_soft_anchor_gate_exempt_utterance_end_replay.json) -- already flagged cycle 97 as a model-retirement fallback confound, not previously framed as a same-model self-bias risk. This grounds a cheap, narrow, /bin/bash retroactive candidate hypothesis, but NOT writing it this cycle: hypotheses.json backlog is already at the playbook's 6-slot cap (5 queued + 1 proposed/needs_human, unchanged composition). Noting the candidate in papers.json's key_findings for next cycle's GENERATE_HYPOTHESES (or the next time the backlog has room) instead of writing it now."
+    },
+    {
+      "from": "GENERATE_HYPOTHESES",
+      "to": "HUMAN_APPROVAL",
+      "at": "2027-01-02T00:10:08.155656+00:00",
+      "note": "cycle 137 GENERATE_HYPOTHESES: backlog re-counted (queued+proposed) = 6/6, at cap, unchanged composition from cycles 133-136. Correctly added no new hypothesis despite a strong /bin/bash-retroactive candidate surfacing this cycle (judge-model self-bias, see papers.json key_findings) -- noted for a future cycle once a slot frees up. Advancing to HUMAN_APPROVAL to process existing entries (all already auto_approved/queued or approved_by_human/queued except the one long-stale needs_human entry, which cannot be resolved by this session per the WAITING_APPROVAL self-approval block)."
     }
   ]
 }
