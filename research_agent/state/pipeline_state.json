@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 71,
-  "last_updated": "2027-01-01T12:10:10.021452+00:00",
+  "last_updated": "2027-01-02T00:07:41.500910+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5363,6 +5363,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2027-01-01T12:10:10.021437+00:00",
       "note": "cycle 136: REFLECT complete, advancing to cycle 137 SEARCH_PAPERS (pivot-angle pool unchanged at 1 candidate, backlog still full-and-blocked, 18 consecutive cycles)"
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2027-01-02T00:07:41.500888+00:00",
+      "note": "cycle 137 SEARCH_PAPERS: WebSearch passes for (a) new simultaneous speech translation / streaming ASR stability literature post-survey, (b) new LLM-judge bias literature (judge-reliability thread). Found 1 genuinely new paper not already in papers.json: xu2026-emnlp-self-bias-llm-benchmark-themselves (arXiv 2509.26600 / EMNLP 2026 main.629, 'When LLMs Benchmark Themselves'), checked by URL against every existing entry before stubbing per the playbook's duplicate-check rule. Other search hits (length-bias 2510.22028, translationese-bias 2603.10351, koupaei INLG language-neutral judges) were all already-read duplicates. No new streaming-ASR/flicker-stability paper found this pass (top hits were older, already-catalogued work). Added as 'found' stub only; extraction deferred to this same session's next step."
     }
   ]
 }

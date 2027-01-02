@@ -3406,6 +3406,18 @@
         "Already-resolved by this repo's own prior work (h-deepgram-flux-eot-availability-check, tested): even if Flux's WER/EOT numbers are attractive, Flux requires the newer /v2/listen endpoint and deepgram-sdk>=7.4, two major versions ahead of this repo's pinned deepgram-sdk>=5.0.0,<6.0.0 -- a production-dependency migration, not a same-clip experiment-only swap. This paper's numbers do not change that feasibility conclusion; they only add (conflicting) WER evidence to the human-scoped 'is Flux worth a deliberate SDK-upgrade project' question already flagged in past reports.",
         "No new end-to-end latency numbers for Flux Multilingual were recoverable from available snippets (referenced but not captured) -- still a gap relative to the existing coval2026-stt-vendor-latency-benchmark entry's more complete latency comparison."
       ]
+    },
+    {
+      "id": "xu2026-emnlp-self-bias-llm-benchmark-themselves",
+      "title": "When LLMs Benchmark Themselves: Deconstructing Self-Bias in Automated Evaluation",
+      "authors": "Wenda Xu, Sweta Agrawal, Vilem Zouhar, Markus Freitag, Daniel Deutsch",
+      "year": 2026,
+      "venue": "EMNLP 2026 (ACL Anthology 2026.emnlp-main.629; arXiv preprint 2509.26600, Sep 2025)",
+      "url": "https://arxiv.org/abs/2509.26600",
+      "source": "websearch_cycle137",
+      "status": "found",
+      "relevant_to": "judge-reliability thread. Uses machine translation as its main testbed for self-bias (LLM-generated test set + LLM-as-judge bias compounding), bias strongest for low-resource-to-English directions, mitigation via a source-diversity filter. Directly relevant to this repos own judge-reliability line (h-judge-cross-model-agreement-check, h-judge-cross-gemini-model-agreement-check, etc.) IF this repos judge and/or its reference/source material share a model family with the system under test -- worth checking config.gemini_model vs the judge model in translation_fidelity_judge.judge() during EXTRACT_PAPERS/READ_PAPERS before assuming this applies, not yet verified this cycle.",
+      "found_via": "WebSearch for LLM judge translation quality evaluation bias 2026, cycle 137 SEARCH_PAPERS pass"
     }
   ],
   "_websearch_note_cycle107": "SEARCH_PAPERS cycle 107 (2026-11-30, scheduled run): ran 3 WebSearch queries on fresh angles (cascade-vs-e2e update, EN-JA disfluency repair via LLM prompting, context-window-retention follow-up to InfiniSST) rather than another judge-pairwise-noise variant, since the judge-reliability thread already got 2 new papers last cycle (rogan2026/fiedler2026) and the backlog is capped at 6/6 anyway. 1 genuinely new stub added: kumar2026-mind-the-pause-disfluency-aware-objective-tuning (see its own _found_note_cycle107 for the full reasoning and the 2 candidates deliberately NOT stubbed). All other candidates confirmed as pre-existing duplicates by URL/arXiv id, not just title, per the cycle-82 lesson. Advancing to EXTRACT_PAPERS for this 1 new stub.",
