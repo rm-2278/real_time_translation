@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "REFLECT",
-  "cycle": 71,
-  "last_updated": "2027-01-02T00:11:47.215920+00:00",
+  "current_state": "SEARCH_PAPERS",
+  "cycle": 72,
+  "last_updated": "2027-01-02T00:12:20.655599+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5411,6 +5411,12 @@
       "to": "REFLECT",
       "at": "2027-01-02T00:11:47.215902+00:00",
       "note": "cycle 137 WRITE_REPORT: wrote research_agent/reports/20270102_cycle137_report.md covering SEARCH_PAPERS through ANALYZE_RESULTS, including the judge-model self-bias finding."
+    },
+    {
+      "from": "REFLECT",
+      "to": "SEARCH_PAPERS",
+      "at": "2027-01-02T00:12:20.655582+00:00",
+      "note": "cycle 137 REFLECT complete, new cycle 138 begins at SEARCH_PAPERS. Next Deepgram-WS/OpenAI reachability re-check is due (10-cycle tripwire, last live-checked cycle 128) -- cycle 138's RUN_EXPERIMENTS should do a fresh live probe."
     }
   ]
 }

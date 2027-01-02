@@ -8887,3 +8887,74 @@ live-checked cycle 128, unchanged by this cycle's reuse). The one
 `needs_human` entry (`h-judge-repeat-independent-batches-corrected-design`)
 remains unresolved since 2026-10-20 -- flagged again in this cycle's
 Japanese report for the human's attention, same as every cycle since.
+
+## Cycle 137 (2027-01-02, scheduled/unattended session)
+
+1. **What worked / didn't:** Ran the full SEARCH_PAPERS -> ANALYZE_RESULTS
+   -> WRITE_REPORT -> REFLECT chain in one session. The literature pass
+   found exactly 1 genuinely new paper (duplicate-checked by URL against
+   all 154 prior entries before stubbing, per the playbook's rule) --
+   `xu2026-emnlp-self-bias-llm-benchmark-themselves`. What worked well
+   this cycle: instead of stopping at a generic summary during
+   READ_PAPERS, actually went and checked whether the paper's claim (LLM
+   judges inflate scores for same-model outputs) applies to THIS repo's
+   own judge, by reading `translation_fidelity_judge.py` directly and
+   grepping `experiments/*.json` for `models.llm_model`. That produced a
+   real, verified, concrete finding: the judge's hardcoded model string
+   (`gemini-3.1-flash-lite`) is byte-for-byte identical to
+   `config.gemini_model`'s own default, contradicting the judge's own
+   docstring claim -- and 11/133 recorded experiments actually share that
+   model, though only 1 of those 11 also carries judge scores (and that
+   one was already flagged cycle 97 for an unrelated reason). This is
+   exactly the "verify empirically against the actual code/data, don't
+   reason abstractly" discipline the playbook's GENERATE_HYPOTHESES/
+   ANALYZE_RESULTS sections call for, applied proactively during
+   READ_PAPERS rather than waiting for ANALYZE_RESULTS to catch it. What
+   didn't change: the structural bottleneck (5/6 backlog blocked by
+   network/human-time) persisted exactly as every cycle since 119.
+   `arxiv.org` WebFetch failed with a new signature this cycle (DNS
+   ENOTFOUND, not the prior sessions' EGRESS_BLOCKED) -- noted in
+   papers.json but not chased further since the WebSearch fallback
+   already covers this case per the playbook.
+2. **Backlog calibration:** Still "full and depth-first", 6/6, unchanged
+   composition from cycles 133-136. Correctly added no new hypothesis
+   despite having a strong, cheap ($0, purely retroactive) candidate in
+   hand (the judge-self-bias audit) -- the backlog cap rule is doing its
+   job of forcing discipline rather than stockpiling ideas. Recorded the
+   candidate in `papers.json`'s `key_findings` (not in `hypotheses.json`
+   itself, since it isn't a hypothesis yet) so it isn't lost before a
+   slot frees up. Search queries next cycle: no change needed -- the two
+   queries used this cycle (post-survey simulST/streaming-ASR literature;
+   LLM-judge bias literature) are still the right pair given the two live
+   threads (pivot-angle search, judge-reliability thread).
+3. **Budget policy:** No change proposed. $0 spent this cycle (reused
+   cycle 128's reachability result per the reduced-cadence rule, 9 cycles
+   elapsed since that live probe, tripwire due ~138, so a fresh probe is
+   due next cycle or the one after). Total spend unchanged at ~$4.29.
+4. **Should this playbook itself change?** No edit this cycle. The one
+   process thing worth naming for a future cycle: when a literature
+   finding surfaces a concrete, verifiable repo-code claim (as happened
+   here), doing the verification immediately during READ_PAPERS -- before
+   GENERATE_HYPOTHESES even runs -- is valuable and should stay the
+   default behavior; the existing playbook text already supports this
+   (the cross-reference instructions in READ_PAPERS), so no rule change
+   is needed, just continuing to follow it. The backlog-full-for-19-cycles
+   situation (via 134-136's reflections) remains accurately described as
+   "handled as well as an unattended session safely can" -- not
+   re-litigating that here. Not escalating the stale `pending_approval.json`
+   entry via PushNotification this cycle either: nothing about it is new
+   since the last several reports (same entry, same block, no new
+   deadline), and the repo's own AGENTS.md/PLAYBOOK.md conventions already
+   have this surfaced in every Japanese report for the human to see
+   whenever they next look.
+
+**Next state:** Backlog still full (6/6), still blocked the same way (4
+network, 1 human-time/file), unchanged for 19 cycles running. One new,
+well-verified pivot-angle candidate now available for the next cycle that
+has backlog room (judge-model self-bias audit, see papers.json). Advancing
+to `SEARCH_PAPERS` for cycle 138. Next Deepgram-WS/OpenAI reachability
+re-check is due cycle ~138 per the 10-cycle tripwire (last live-checked
+cycle 128) -- the very next cycle should do a fresh live probe rather than
+reuse again. The one `needs_human` entry
+(`h-judge-repeat-independent-batches-corrected-design`) remains unresolved
+since 2026-10-20 -- flagged again in this cycle's Japanese report.
