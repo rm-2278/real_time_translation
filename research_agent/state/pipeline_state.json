@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "SEARCH_PAPERS",
+  "current_state": "EXTRACT_PAPERS",
   "cycle": 72,
-  "last_updated": "2027-01-02T00:12:20.655599+00:00",
+  "last_updated": "2027-01-02T12:08:18.880325+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5417,6 +5417,12 @@
       "to": "SEARCH_PAPERS",
       "at": "2027-01-02T00:12:20.655582+00:00",
       "note": "cycle 137 REFLECT complete, new cycle 138 begins at SEARCH_PAPERS. Next Deepgram-WS/OpenAI reachability re-check is due (10-cycle tripwire, last live-checked cycle 128) -- cycle 138's RUN_EXPERIMENTS should do a fresh live probe."
+    },
+    {
+      "from": "SEARCH_PAPERS",
+      "to": "EXTRACT_PAPERS",
+      "at": "2027-01-02T12:08:18.880310+00:00",
+      "note": "cycle 138: added 4 paper stubs (FASST + 3 judge-debiasing mitigation papers), 0 duplicates after url-based dedup check"
     }
   ]
 }
