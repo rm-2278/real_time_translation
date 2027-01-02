@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "HUMAN_APPROVAL",
+  "current_state": "ANALYZE_RESULTS",
   "cycle": 71,
-  "last_updated": "2027-01-02T00:10:08.155674+00:00",
+  "last_updated": "2027-01-02T00:10:58.089131+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5387,6 +5387,18 @@
       "to": "HUMAN_APPROVAL",
       "at": "2027-01-02T00:10:08.155656+00:00",
       "note": "cycle 137 GENERATE_HYPOTHESES: backlog re-counted (queued+proposed) = 6/6, at cap, unchanged composition from cycles 133-136. Correctly added no new hypothesis despite a strong /bin/bash-retroactive candidate surfacing this cycle (judge-model self-bias, see papers.json key_findings) -- noted for a future cycle once a slot frees up. Advancing to HUMAN_APPROVAL to process existing entries (all already auto_approved/queued or approved_by_human/queued except the one long-stale needs_human entry, which cannot be resolved by this session per the WAITING_APPROVAL self-approval block)."
+    },
+    {
+      "from": "HUMAN_APPROVAL",
+      "to": "RUN_EXPERIMENTS",
+      "at": "2027-01-02T00:10:25.979276+00:00",
+      "note": "cycle 137 HUMAN_APPROVAL: no hypothesis has approval unset/proposed this cycle (the only non-terminal entry, h-judge-repeat-independent-batches-corrected-design, already carries approval=needs_human from an earlier cycle, sitting in pending_approval.json per the WAITING_APPROVAL self-approval block -- not re-processed here). 5 hypotheses are queued with approval != needs_human (4 auto_approved, 1 approved_by_human). Advancing to RUN_EXPERIMENTS."
+    },
+    {
+      "from": "RUN_EXPERIMENTS",
+      "to": "ANALYZE_RESULTS",
+      "at": "2027-01-02T00:10:58.089067+00:00",
+      "note": "cycle 137 RUN_EXPERIMENTS: nothing to run, all 5 queued hypotheses blocked (4 network per reduced-cadence reuse, 1 human-time/file). Direct RUN_EXPERIMENTS->WRITE_REPORT is not a legal transition (found cycle 81); passing through ANALYZE_RESULTS with nothing to analyze."
     }
   ]
 }
