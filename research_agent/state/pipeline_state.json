@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "current_state": "EXTRACT_PAPERS",
+  "current_state": "READ_PAPERS",
   "cycle": 71,
-  "last_updated": "2027-01-02T00:07:41.500910+00:00",
+  "last_updated": "2027-01-02T00:08:43.391905+00:00",
   "active_hypothesis_ids": [],
   "active_experiment_batch": null,
   "history": [
@@ -5369,6 +5369,12 @@
       "to": "EXTRACT_PAPERS",
       "at": "2027-01-02T00:07:41.500888+00:00",
       "note": "cycle 137 SEARCH_PAPERS: WebSearch passes for (a) new simultaneous speech translation / streaming ASR stability literature post-survey, (b) new LLM-judge bias literature (judge-reliability thread). Found 1 genuinely new paper not already in papers.json: xu2026-emnlp-self-bias-llm-benchmark-themselves (arXiv 2509.26600 / EMNLP 2026 main.629, 'When LLMs Benchmark Themselves'), checked by URL against every existing entry before stubbing per the playbook's duplicate-check rule. Other search hits (length-bias 2510.22028, translationese-bias 2603.10351, koupaei INLG language-neutral judges) were all already-read duplicates. No new streaming-ASR/flicker-stability paper found this pass (top hits were older, already-catalogued work). Added as 'found' stub only; extraction deferred to this same session's next step."
+    },
+    {
+      "from": "EXTRACT_PAPERS",
+      "to": "READ_PAPERS",
+      "at": "2027-01-02T00:08:43.391887+00:00",
+      "note": "cycle 137 EXTRACT_PAPERS: WebFetch was ENOTFOUND/blocked for arxiv.org this session (DNS-level, distinct signature from prior EGRESS_BLOCKED notes -- worth a fresh reachability check next cycle's RUN_EXPERIMENTS environment probe), fell back to WebSearch per playbook rule and got usable abstract-level claims for xu2026-emnlp-self-bias-llm-benchmark-themselves. While extracting, found a genuinely concrete repo-specific issue: translation_fidelity_judge.py hardcodes model=\"gemini-3.1-flash-lite\" for the judge call, which is byte-for-byte identical to config.gemini_model's own default -- directly contradicting the judge's own docstring claim of avoiding same-model grading, for any run under default config. Not yet verified how many existing experiments/*.json runs actually hit this overlap (needs a grep of models.llm_model across experiments/*.json). Deferred that verification + summary/key_findings finalization to READ_PAPERS."
     }
   ]
 }
